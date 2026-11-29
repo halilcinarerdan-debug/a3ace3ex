@@ -4,8 +4,11 @@
 
     İzlenen her [mermi, önceki konum, hız, doğum, HEDEF oyuncu] için önceki ve şimdiki konum arasındaki parçayı hedefin
     silah doğrusuyla test eder (TAC_fnc_hitSegDist). Mermi silinmişse (durdu / çarptı) son hız yönünde bir kare daha
-    süpürür. Süre aşımı (4 sn), uzaklık (> 400 m) ve hedefin elinde silah kalmaması izlemeyi bitirir; liste boşalınca
-    işleyici kaldırılır. İsabet kararı TAC_fnc_hitWeaponHit'te (hedef başka makinedeyse olay gider).
+    süpürür; bu süpürme ilk engelde (duvar, kum torbası, araç gövdesi: lineIntersectsSurfaces, hedefin kendisi hariç) KESİLİR,
+    böylece siperin ardındaki silah vurulmuş sayılmaz. Süre aşımı (4 sn), uzaklık (> 400 m) ve hedefin elinde silah
+    kalmaması izlemeyi bitirir; liste boşalınca işleyici kaldırılır. Bir isabet yalnızca O hedefin izlenen mermilerini
+    bitirir (aynı seride başka oyuncuya giden mermiler sürer). İsabet kararı TAC_fnc_hitWeaponHit'te (hedef başka makinedeyse
+    olay gider).
 
     Parametreler: yok
     Dönüş: yok
@@ -14,12 +17,12 @@
 private _list = missionNamespace getVariable ["TAC_hit_tracked", []];
 private _segs = createHashMap;
 private _keep = [];
-private _hit = false;
+private _hitT = [];   // bu karede silahi vurulan hedefler
 
 {
     _x params ["_proj", "_last", "_vel", "_born", "_target"];
 
-    if (!_hit && {TAC_hit_enabled} && {TAC_hit_detect != 0} && {!isNull _target} && {alive _target}) then {
+    if (!(_target in _hitT) && {TAC_hit_enabled} && {TAC_hit_detect != 0} && {!isNull _target} && {alive _target}) then {
         private _weapon = currentWeapon _target;
 
         if (!(_weapon isEqualTo "") && {_weapon in [primaryWeapon _target, handgunWeapon _target]}) then {
@@ -38,8 +41,11 @@ private _hit = false;
                 _new = getPosASL _proj;
                 _vel = velocity _proj;
             } else {
-                // mermi silindi (carpti / durdu): son hiz yonunde bir kare daha
-                _new = _last vectorAdd (_vel vectorMultiply (diag_deltaTime max 0.016));
+                // mermi silindi (carpti / durdu): son hiz yonunde bir kare daha; ilk engelde (hedefin kendisi ve bindigi arac haric) kes
+                private _ext = _last vectorAdd (_vel vectorMultiply (diag_deltaTime max 0.016));
+                private _cut = lineIntersectsSurfaces [_last, _ext, _target, objectParent _target, true, 1, "FIRE", "NONE"];
+
+                _new = if (_cut isEqualTo []) then {_ext} else {(_cut select 0) select 0};
             };
 
             private _closest = [_seg select 0, _seg select 1, _last, _new] call TAC_fnc_hitSegDist;
@@ -49,7 +55,7 @@ private _hit = false;
             };
 
             if ([_target, _closest, "izleme", _seg select 2] call TAC_fnc_hitWeaponHit) then {
-                _hit = true;
+                _hitT pushBackUnique _target;
             } else {
                 if (_alive && {(time - _born) < 4} && {(_new distance _target) < 400}) then {
                     _keep pushBack [_proj, _new, _vel, _born, _target];
@@ -59,7 +65,7 @@ private _hit = false;
     };
 } forEach _list;
 
-if (_hit) then {_keep = []};
+if !(_hitT isEqualTo []) then {_keep = _keep select {!((_x select 4) in _hitT)}};
 
 missionNamespace setVariable ["TAC_hit_tracked", _keep];
 

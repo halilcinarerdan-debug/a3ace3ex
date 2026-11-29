@@ -23,12 +23,14 @@
 
 // Silah vuruldu (baska makinede izlenen mermiden): yerel birimde silahi hasarla ve dusur
 ["TAC_hit_weapon", {
-    params ["_unit"];
+    params ["_unit", ["_hitWeapon", ""]];
 
     if (!local _unit || {!alive _unit}) exitWith {};
     if (time < (_unit getVariable ["TAC_hit_next", 0])) exitWith {};
 
+    // Olay gidene kadar (ag gecikmesi) sahibi baska silaha gectiyse vurulan silah artik elinde degil: yok say
     private _weapon = currentWeapon _unit;
+    if (!(_hitWeapon isEqualTo "") && {!(_hitWeapon isEqualTo _weapon)}) exitWith {};
 
     if (_weapon isEqualTo "" || {!(_weapon in [primaryWeapon _unit, handgunWeapon _unit])}) exitWith {};
     if (([_weapon] call TAC_fnc_wpnCategory) isEqualTo []) exitWith {};
@@ -70,7 +72,11 @@
         };
 
         if (!(_part isEqualTo "") && {_projectile isEqualType ""} && {!(_projectile isEqualTo "")}) then {
-            private _delta = _damage - (damage _unit);
+            // Secim hasari ile ayni cins eski deger: genel ("") cagri toplam hasar, kol / el secimi o secimin hasari
+            private _old = if (_selection isEqualTo "") then {damage _unit} else {_unit getHit _selection};
+            if (isNil "_old") then {_old = 0};
+
+            private _delta = _damage - _old;
             if (_delta > 0.001) then {[_unit, [[_delta, _part]], _source, _projectile] call TAC_fnc_hitOnWound};
         };
 

@@ -17,7 +17,7 @@
 
 params ["_unit", "_container", "_item"];
 
-if (!TAC_wpn_enabled || {([_item] call TAC_fnc_wpnCategory) isEqualTo []}) exitWith {};
+if (!(TAC_wpn_enabled || {TAC_hit_enabled && {TAC_hit_unusable}}) || {([_item] call TAC_fnc_wpnCategory) isEqualTo []}) exitWith {};
 
 private _key = toLower _item;
 private _payload = [_container, _unit, "w:" + _key] call TAC_fnc_stashPop;
@@ -27,7 +27,9 @@ private _optAll = _unit getVariable "TAC_opt_state";
 
 // Hasar yedek defteri: normal kayit kaybolsa bile hasarli silah hasarli kalir
 private _inherited = !(_payload isEqualTo []) && {((_payload select 0) param [10, false])};
-private _brokenFromReg = [_unit, _container, _item, _inherited] call TAC_fnc_hitBrokenTake;
+// Yalnizca normal kayit yoksa (yedek yol) ya da hasar zaten biliniyorsa (eslesen defter kaydini tuketmek icin); saglam kayitli silahta
+// defter hic sorulmaz (ayni sinif baska hasarli silah yakinda yatiyorsa saglam silah hasarli sayilmasin)
+private _brokenFromReg = if (_payload isEqualTo [] || {_inherited}) then {[_unit, _container, _item, _inherited] call TAC_fnc_hitBrokenTake} else {false};
 
 if (_payload isEqualTo []) exitWith {
     if (TAC_wpn_debug) then {systemChat format ["[TAC silah] ALINDI %1 | kayit YOK -> sifirdan basliyor%2", _item, ["", " (ama hasar defterinde: hasarli)"] select _brokenFromReg]};

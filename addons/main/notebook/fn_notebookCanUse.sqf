@@ -17,4 +17,10 @@ params ["_player"];
 TAC_notebook_enabled
 && {alive _player}
 && {!(_player getVariable ["ACE_isUnconscious", false])}
-&& {(TAC_notebook_itemClass in assignedItems _player) || {TAC_notebook_itemClass in items _player}}
+// Gerekli eşya: boş = gereksinim yok; büyük / küçük harf fark etmez (önce ucuz birebir arama, olmazsa küçük harfli)
+&& {
+    TAC_notebook_itemClass isEqualTo ""
+    || {TAC_notebook_itemClass in assignedItems _player}
+    || {TAC_notebook_itemClass in items _player}
+    || {(toLower TAC_notebook_itemClass) in (((assignedItems _player) + (items _player)) apply {toLower _x})}
+}

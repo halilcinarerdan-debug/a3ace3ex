@@ -16,7 +16,7 @@
 
 params ["_unit", "_container", "_item"];
 
-if (!TAC_wpn_enabled || {([_item] call TAC_fnc_wpnCategory) isEqualTo []}) exitWith {};
+if (!(TAC_wpn_enabled || {TAC_hit_enabled && {TAC_hit_unusable}}) || {([_item] call TAC_fnc_wpnCategory) isEqualTo []}) exitWith {};
 
 private _key = toLower _item;
 private _all = _unit getVariable "TAC_wpn_state";

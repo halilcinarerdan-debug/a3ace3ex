@@ -48,7 +48,7 @@ _unit setVariable ["TAC_nvg_charge", _charge];
 if (_charge <= 0) exitWith {
     call TAC_fnc_nvgStop;
     _unit action ["NVGogglesOff", _unit];
-    ["NVG pili bitti."] call TAC_fnc_nvgNotify;
+    ["NVG pili bitti.", true] call TAC_fnc_nvgNotify;
 };
 
 // Test modu: durum göstergesi (hintSilent yerinde güncellenir, mesaj yığılmaz)

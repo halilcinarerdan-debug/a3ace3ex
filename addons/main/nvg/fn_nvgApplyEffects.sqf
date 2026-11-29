@@ -47,12 +47,14 @@ if (_color < 0) then {
 // Parazit: [yoğunluk, keskinlik, tane boyutu, parlaklık etkisi 0, parlaklık etkisi 1, tek renk]
 if (_grain >= 0) then {
     _grain ppEffectEnable true;
+    _grain ppEffectForceInNVG true;   // NVG acikken de gorunsun
     _grain ppEffectAdjust [_severity * TAC_nvg_noiseMax, 1.5, 3, 1, 1, true];
     _grain ppEffectCommit 0.1;
 };
 
 // Kararma: siyaha karışım (alfa). Kalıcı taban + olasılıkla ani sönme.
 if (_color >= 0) then {
+    _color ppEffectForceInNVG true;   // NVG acikken de gorunsun
     private _alpha = _severity * TAC_nvg_flickerMax * 0.35;
 
     if (random 1 < (0.2 + (0.6 * _severity))) then {

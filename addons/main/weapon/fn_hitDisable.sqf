@@ -35,11 +35,12 @@ if (!TAC_hit_drop) exitWith {
 private _items = (weaponsItems _unit) select {(toLower (_x select 0)) isEqualTo (toLower _weapon)};
 private _item = if (_items isEqualTo []) then {[_weapon, "", "", "", [], [], ""]} else {_items select 0};
 
-private _pos = _unit modelToWorld [0, 0.5, 0];
-_pos set [2, 0];
+// Birimin gercek yuksekliginde (ust kat / cati / kopru dahil): ASL; zemin altina inmesin
+private _asl = (getPosASL _unit) vectorAdd ((vectorDir _unit) vectorMultiply 0.5);
+_asl set [2, (_asl select 2) max (getTerrainHeightASL _asl)];
 
-private _holder = createVehicle ["GroundWeaponHolder", _pos, [], 0, "CAN_COLLIDE"];
-_holder setPosATL _pos;
+private _holder = createVehicle ["GroundWeaponHolder", ASLToAGL _asl, [], 0, "CAN_COLLIDE"];
+_holder setPosASL _asl;
 
 _unit removeWeapon _weapon;
 _holder addWeaponWithAttachmentsCargoGlobal [_item, 1];

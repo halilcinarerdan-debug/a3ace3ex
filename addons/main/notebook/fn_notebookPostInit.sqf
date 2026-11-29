@@ -32,6 +32,10 @@ call TAC_fnc_notebookInitActions;
 ["unit", {
     params ["_newUnit", "_oldUnit"];
 
+    // Basit mod okuma penceresi açık kalmış olabilir (ölünce respawn ekranının üstünde girdi çalmasın)
+    private _nb = uiNamespace getVariable ["TAC_notebook_display", displayNull];
+    if (!isNull _nb) then {_nb closeDisplay 2};
+
     // Gelişmiş modda editör açık kalmış olabilir: yazılan metin zaten kayıtlı, pencereyi kapat.
     private _pad = findDisplay 91700;
     if (!isNull _pad) then {

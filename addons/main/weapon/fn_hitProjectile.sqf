@@ -17,7 +17,6 @@
 
 params ["_projectile"];
 
-if (!hasInterface && {!isServer}) exitWith {};
 if (!TAC_hit_enabled || {TAC_hit_detect == 0} || {!TAC_hit_unusable && {!TAC_hit_drop}}) exitWith {};
 
 private _v = velocity _projectile;

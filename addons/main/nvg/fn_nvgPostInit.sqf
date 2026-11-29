@@ -129,7 +129,12 @@ private _remove = [
 // 3. Birim değişimi (respawn, selectPlayer)
 // ----------------------------------------------------------------------------
 ["unit", {
+    params ["_newUnit"];
+
     call TAC_fnc_nvgStop;
+
+    // Yeni birimde NVG zaten aciksa gorus modu olayi yeniden gelmeyebilir: durumu hemen degerlendir (tuketim dongusu)
+    if (!isNull _newUnit) then {[_newUnit, currentVisionMode _newUnit] call TAC_fnc_nvgOnVisionMode};
 }] call CBA_fnc_addPlayerEventHandler;
 
 // ----------------------------------------------------------------------------

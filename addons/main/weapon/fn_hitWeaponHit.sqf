@@ -35,7 +35,7 @@ _unit setVariable ["TAC_hit_next", time + 3];
 if (local _unit) then {
     [_unit, currentWeapon _unit] call TAC_fnc_hitDisable;
 } else {
-    ["TAC_hit_weapon", [_unit], _unit] call CBA_fnc_targetEvent;
+    ["TAC_hit_weapon", [_unit, currentWeapon _unit], _unit] call CBA_fnc_targetEvent;
 
     if (TAC_wpn_debug) then {systemChat format ["[TAC isabet] %1'in silahi vuruldu: olay sahibine gonderildi", name _unit]};
 };

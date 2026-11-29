@@ -19,9 +19,34 @@
     Dönüş: yok
 */
 
-params ["_unit", "_weapon", "", "", "_ammo", "", ["_projectile", objNull]];
+params ["_unit", "_weapon", ["_muzzle", ""], "", "_ammo", "", ["_projectile", objNull]];
 
-if (!TAC_wpn_enabled || {!(_ammo isKindOf "BulletBase")}) exitWith {};
+if !(_ammo isKindOf "BulletBase") exitWith {};
+
+// GUVENLIK AGI (bakim sistemi kapali olsa bile): mermi isabetiyle hasar gormus silah ateslenmemeli (tetik engeli
+// TAC_fnc_wpnBrokenCheck atlandiysa): mermiyi sil, harcanan mermiyi O NAMLUYA geri ver, atis sayma
+private _broken = false;
+
+if (TAC_hit_enabled && {TAC_hit_unusable}) then {
+    private _all = _unit getVariable "TAC_wpn_state";
+    private _st = if (isNil "_all") then {nil} else {_all get (toLower _weapon)};
+
+    _broken = !isNil "_st" && {_st param [10, false]};
+};
+
+if (_broken) exitWith {
+    if (!isNull _projectile) then {deleteVehicle _projectile};
+
+    private _m = if (_muzzle isEqualTo "") then {_weapon} else {_muzzle};
+    _unit setAmmo [_m, (_unit ammo _m) + 1];
+
+    // Tetik engeli atlandiysa gizli eylem kaybolmus olabilir: dogrula, kayipsa yeniden kur
+    [_unit] call TAC_fnc_actionEnsure;
+
+    if (TAC_wpn_debug) then {systemChat format ["[TAC isabet] hasarli silahtan atis engellendi (guvenlik agi): %1", _weapon]};
+};
+
+if (!TAC_wpn_enabled) exitWith {};
 
 private _cat = [_weapon] call TAC_fnc_wpnCategory;
 if (_cat isEqualTo []) exitWith {};
@@ -29,18 +54,6 @@ if (_cat isEqualTo []) exitWith {};
 _cat params ["_catName", "_dirtMult", "", "_isMG"];
 
 private _state = [_unit, _weapon] call TAC_fnc_wpnGetState;
-
-// GUVENLIK AGI: mermi isabetiyle hasar gormus silah ateslenmemeli (tetik engeli TAC_fnc_wpnBrokenCheck atlandiysa):
-// mermiyi sil, harcanan mermiyi geri ver, atis sayma
-if (TAC_hit_enabled && {TAC_hit_unusable} && {_state param [10, false]}) exitWith {
-    if (!isNull _projectile) then {deleteVehicle _projectile};
-    _unit setAmmo [_weapon, (_unit ammo _weapon) + 1];
-
-    // Tetik engeli atlandiysa gizli eylem kaybolmus olabilir: dogrula, kayipsa yeniden kur
-    [_unit] call TAC_fnc_actionEnsure;
-
-    if (TAC_wpn_debug) then {systemChat format ["[TAC isabet] hasarli silahtan atis engellendi (guvenlik agi): %1", _weapon]};
-};
 
 private _env = [_unit] call TAC_fnc_wpnEnvFactor;
 private _accel = if (TAC_wpn_testMode) then {TAC_wpn_testMult} else {1};

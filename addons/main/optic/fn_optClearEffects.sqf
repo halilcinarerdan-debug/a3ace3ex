@@ -8,6 +8,8 @@
     Dönüş: yok
 */
 
+missionNamespace setVariable ["TAC_opt_on", false];
+
 {
     private _handle = missionNamespace getVariable [_x, -1];
 
