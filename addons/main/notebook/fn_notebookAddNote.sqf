@@ -45,7 +45,7 @@ _unit setVariable ["TAC_notebook_writing", true];
         params ["_args"];
         private _unit = _args select 0;
 
-        alive _unit && {!(_unit getVariable ["ACE_isUnconscious", false])}
+        alive _unit && {([_unit] call TAC_fnc_isAwake)}
     },
     ["isNotInside"]
 ] call ace_common_fnc_progressBar;

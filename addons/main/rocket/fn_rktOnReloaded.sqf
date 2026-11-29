@@ -32,3 +32,6 @@ _state set [1, false];
 _state set [2, false];
 _state set [3, 0];
 [_unit, _weapon] call TAC_fnc_rktPublish;
+
+// Tetik engeli (ACE gizli eylemi) yerinde mi
+[_unit] call TAC_fnc_actionEnsure;

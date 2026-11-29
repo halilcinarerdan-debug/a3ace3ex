@@ -7,6 +7,7 @@ class weapon
     class wpnAttach {};
     class actionRegister {};
     class actionEnsure {};
+    class isAwake {};
 
     // Isabet etkileri
     class hitInitSettings {};

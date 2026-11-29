@@ -26,8 +26,6 @@ if (!TAC_rkt_enabled) exitWith {false};
 private _weapon = currentWeapon _unit;
 
 if (_weapon isEqualTo "" || {!(_weapon isEqualTo (secondaryWeapon _unit))} || {(_unit ammo _weapon) < 1}) exitWith {false};
-if !(_unit call CBA_fnc_canUseWeapon) exitWith {false};
-
 if (
     !isNil "ace_safemode_fnc_getWeaponSafety"
     && {["ace_safemode"] call ace_common_fnc_isModLoaded}
@@ -37,12 +35,16 @@ if (
 private _state = [_unit, _weapon] call TAC_fnc_rktGetState;
 
 // Hazirlanmamis firlatici atesleyemez (tetik sadece tik sesi verir, zar atilmaz, bekleme baslamaz).
+// HAZIRLIK KONTROLU canUseWeapon'dan ONCE: motor atisa izin verirken CBA "kullanamaz" derse engel atlanmasin.
+// Hazir isareti hazirlik imzasiyla da dogrulanir (TAC_fnc_rktIsReady: baska firlatici / baslik icin yapilmis hazirlik gecersiz).
 missionNamespace setVariable ["TAC_rkt_blockPrep", false];
 
-if (TAC_rkt_prepare && {!(_state select 5)}) exitWith {
+if (TAC_rkt_prepare && {!([_unit, _weapon] call TAC_fnc_rktIsReady)}) exitWith {
     missionNamespace setVariable ["TAC_rkt_blockPrep", true];
     true
 };
+
+if !(_unit call CBA_fnc_canUseWeapon) exitWith {false};
 
 // Guduml firlatici: pil ve sogutma (hazirlik yapilmis olsa bile).
 private _guidedBlock = false;

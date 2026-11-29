@@ -34,7 +34,11 @@ if (_duration <= 0) exitWith {
 _unit setVariable ["TAC_wpn_busyUntil", time + _duration + 3];
 
 [_unit, _kind, "start", _weapon] call TAC_fnc_wpnFx;
-if !(_kind isEqualTo "lens") then {[_unit, _weapon] call TAC_fnc_wpnGesture};
+// Jest dongusu jetonu: zincirleme adimlarda eski dongu kendini sonlandirsin (her adim yeni dongu eklemesin)
+private _gestureId = (_unit getVariable ["TAC_wpn_gestureId", 0]) + 1;
+_unit setVariable ["TAC_wpn_gestureId", _gestureId];
+
+if !(_kind isEqualTo "lens") then {[_unit, _weapon, _gestureId] call TAC_fnc_wpnGesture};
 
 [
     _duration,
@@ -56,7 +60,7 @@ if !(_kind isEqualTo "lens") then {[_unit, _weapon] call TAC_fnc_wpnGesture};
         params ["_p"];
         private _unit = _p select 0;
 
-        alive _unit && {!(_unit getVariable ["ACE_isUnconscious", false])}
+        alive _unit && {([_unit] call TAC_fnc_isAwake)}
     },
     ["isNotInside"]
 ] call ace_common_fnc_progressBar;

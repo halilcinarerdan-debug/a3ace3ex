@@ -21,6 +21,14 @@ TAC_dth_active = false;
 TAC_dth_reason = "";
 TAC_dth_token = (missionNamespace getVariable ["TAC_dth_token", 0]) + 1;
 
+// Sonumlenme penceresi: gozlemci (TAC_fnc_dthWatch) bu sure boyunca efekti sonumlenme egrisine gore korur (respawn sonrasi nisan alinca silinmesin)
+missionNamespace setVariable ["TAC_dth_fadeStart", time];
+missionNamespace setVariable ["TAC_dth_fadeUntil", time + _fade + 0.3];
+
+if ((missionNamespace getVariable ["TAC_dth_watch", -1]) < 0) then {
+    missionNamespace setVariable ["TAC_dth_watch", [TAC_fnc_dthWatch, 0.25] call CBA_fnc_addPerFrameHandler];
+};
+
 private _blur = missionNamespace getVariable ["TAC_dth_ppBlur", -1];
 private _color = missionNamespace getVariable ["TAC_dth_ppColor", -1];
 

@@ -20,6 +20,11 @@ if (isNil "TAC_rkt_map") then {[TAC_rkt_table] call TAC_fnc_rktParseTable};
     [_newUnit, _oldUnit] call TAC_fnc_rktAttach;
 }, true] call CBA_fnc_addPlayerEventHandler;
 
+// Firlatici Take / Put disinda (Zeus, arsenal, setUnitLoadout) degisirse bayat hazirlik durumunu temizle
+["loadout", {
+    _this call TAC_fnc_rktOnLoadout;
+}] call CBA_fnc_addPlayerEventHandler;
+
 private _menu = [
     "TAC_rkt_menu",
     "Roketatar",
@@ -30,7 +35,7 @@ private _menu = [
 
         TAC_rkt_enabled
         && {alive _player}
-        && {!(_player getVariable ["ACE_isUnconscious", false])}
+        && {([_player] call TAC_fnc_isAwake)}
         && {!((secondaryWeapon _player) isEqualTo "")}
         // Yalnizca fırlatici ELDE secili ve yuklu muhimmat (roket basligi) varken
         && {(currentWeapon _player) isEqualTo (secondaryWeapon _player)}
@@ -68,7 +73,7 @@ private _prepare = [
         TAC_rkt_prepare
         && {time >= (_player getVariable ["TAC_wpn_busyUntil", 0])}
         && {(_player ammo _weapon) > 0}
-        && {!(([_player, _weapon] call TAC_fnc_rktGetState) select 5)}
+        && {!([_player, _weapon] call TAC_fnc_rktIsReady)}
     },
     {
         params ["_target", "_player"];
@@ -165,6 +170,7 @@ private _remove = [
 
         time >= (_player getVariable ["TAC_wpn_busyUntil", 0])
         && {_state select 2}
+        && {(_state select 3) > 0}
         && {time >= (_state select 3)}
     }
 ] call ace_interact_menu_fnc_createAction;

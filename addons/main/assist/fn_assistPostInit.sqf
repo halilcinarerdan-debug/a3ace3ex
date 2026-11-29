@@ -26,7 +26,7 @@ private _root = [
         && {!(_target isEqualTo _player)}
         && {isPlayer _target}
         && {(side group _target) isEqualTo (side group _player)}
-        && {!(_player getVariable ["ACE_isUnconscious", false])}
+        && {([_player] call TAC_fnc_isAwake)}
         && {time >= (_player getVariable ["TAC_wpn_busyUntil", 0])}
     },
     {

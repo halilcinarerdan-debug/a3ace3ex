@@ -35,6 +35,7 @@ private _category = ["TAC - Gerçekçilik Paketi", "Silah bakım ve arıza"];
     {
         // dönem değişince önbellekleri temizle (profil, pil bilgisi)
         TAC_wpn_profileCache = nil;
+        TAC_wpn_beltCache = nil;
         TAC_nvg_infoCache = nil;
     }
 ] call CBA_settings_fnc_init;
@@ -124,6 +125,7 @@ private _category = ["TAC - Gerçekçilik Paketi", "Silah bakım ve arıza"];
     true,
     {
         missionNamespace setVariable ["TAC_wpn_catCache", createHashMap];
+        missionNamespace setVariable ["TAC_wpn_beltCache", createHashMap];
     }
 ] call CBA_settings_fnc_init;
 

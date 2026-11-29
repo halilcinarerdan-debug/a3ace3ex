@@ -75,4 +75,9 @@ if (_color >= 0) then {
 // --- Karartma + ses (ani kararma ya da yavas gelis): TAC_fnc_dthDark ---
 [_reason] call TAC_fnc_dthDark;
 
+// Blur / renk efektlerini gozle: gorus / optik gecisinde (nisan alinca) silinirse ya da sifirlanirsa geri uygula
+if ((missionNamespace getVariable ["TAC_dth_watch", -1]) < 0) then {
+    missionNamespace setVariable ["TAC_dth_watch", [TAC_fnc_dthWatch, 0.25] call CBA_fnc_addPerFrameHandler];
+};
+
 if (TAC_wpn_debug) then {systemChat format ["[TAC olum ekrani] basladi (%1)", _reason]};

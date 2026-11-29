@@ -25,6 +25,7 @@ if (_level <= 0) then {
     private _var = call TAC_fnc_stressResolveVar;
 
     missionNamespace setVariable ["TAC_stress_var", _var];
+    missionNamespace setVariable ["TAC_stress_unit", _unit];   // reset ayni birime yazsin (birim degisince yeni birimi bozmasin)
     missionNamespace setVariable ["TAC_stress_base", if (_var isEqualTo "") then {getCustomAimCoef _unit} else {missionNamespace getVariable _var}];
     missionNamespace setVariable ["TAC_stress_last", time];
 };

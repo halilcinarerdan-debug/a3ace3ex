@@ -12,6 +12,7 @@ class crack
     class crackTrack {};
     class crackEnd {};
     class crackReassert {};
+    class crackWatch {};
 
     // Teshis (debug konsolu: call TAC_fnc_crackDebug)
     class crackDebug {};

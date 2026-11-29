@@ -21,7 +21,9 @@ if ((missionNamespace getVariable ["TAC_stress_level", 0]) > 0) then {
     private _base = missionNamespace getVariable ["TAC_stress_base", 1];
 
     if (_var isEqualTo "") then {
-        ACE_player setCustomAimCoef _base;
+        private _stressUnit = missionNamespace getVariable ["TAC_stress_unit", ACE_player];
+
+        if (!isNull _stressUnit) then {_stressUnit setCustomAimCoef _base};
     } else {
         missionNamespace setVariable [_var, _base];
     };

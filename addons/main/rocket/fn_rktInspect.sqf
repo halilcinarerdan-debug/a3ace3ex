@@ -82,7 +82,8 @@ if (TAC_rkt_prepare && {(_unit ammo _weapon) > 0}) then {
     };
 };
 
-if (_misfire) then {
+// Zar tetik cekilmeden de atilir (kosul degerlendirilince): sonuc, bekleme baslamadan (state[3] = 0) gosterilmez
+if (_misfire && {_pendingUntil > 0}) then {
     _lines pushBack format [
         "<t color='#ff8844'>Ateşlenmedi: %1</t>",
         if (time < _pendingUntil) then {format ["bekle (~%1 sn)", ceil (_pendingUntil - time)]} else {"bekleme tamam, mühimmat çıkarılabilir"}

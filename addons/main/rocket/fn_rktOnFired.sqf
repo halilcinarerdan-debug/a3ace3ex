@@ -11,7 +11,23 @@
 
 params ["_unit", "_weapon", "", "", "_ammo", "", "_projectile"];
 
-if (!TAC_rkt_enabled || {!(_weapon isEqualTo (secondaryWeapon _unit))}) exitWith {};
+if (!TAC_rkt_enabled) exitWith {};
+
+// Firlatici mi: sinif basina bir kez config okunur. secondaryWeapon ile KARSILASTIRILMAZ: tek kullanimlik firlatici atista
+// "_used" sinifina donusebilir (RHS / CUP), o zaman guvenlik agi ve sifirlama devre disi kalirdi
+if (isNil "TAC_rkt_launcherCache") then {TAC_rkt_launcherCache = createHashMap};
+
+private _isLauncher = TAC_rkt_launcherCache get _weapon;
+
+if (isNil "_isLauncher") then {
+    _isLauncher = (getNumber (configFile >> "CfgWeapons" >> _weapon >> "type")) == 4;
+    TAC_rkt_launcherCache set [_weapon, _isLauncher];
+};
+
+if !(_isLauncher) exitWith {};
+
+// Elde duran baska bir silah (ikincil degil) ise bu bizim firlaticimiz degil; yalnizca ikincil silah ya da atista birimden ayrilmis (_used) sinif
+if (!(_weapon isEqualTo (secondaryWeapon _unit)) && {_weapon in (weapons _unit)}) exitWith {};
 
 private _state = [_unit, _weapon] call TAC_fnc_rktGetState;
 
@@ -32,7 +48,9 @@ if (_cancelReason isEqualTo "" && {_state select 1} && {_state select 2}) then {
 
 if !(_cancelReason isEqualTo "") exitWith {
     if (!isNull _projectile) then {deleteVehicle _projectile};
-    _unit setAmmo [_weapon, (_unit ammo _weapon) + 1];
+
+    // Mermi iadesi yalnizca firlatici hala birimdeyse (tek kullanimlik atista sinif degistiyse iade imkansiz)
+    if (_weapon in (weapons _unit)) then {_unit setAmmo [_weapon, (_unit ammo _weapon) + 1]};
 
     // Tetik engeli atlandiysa gizli eylem kaybolmus olabilir: dogrula, kayipsa yeniden kur
     [_unit] call TAC_fnc_actionEnsure;

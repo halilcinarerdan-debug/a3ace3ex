@@ -41,12 +41,17 @@ _newUnit setVariable ["TAC_crack_ehExplosion", _newUnit addEventHandler ["Explos
 
 // Fired: [unit, weapon, muzzle, mode, ammo, magazine, projectile, gunner]
 _newUnit setVariable ["TAC_crack_ehFired", _newUnit addEventHandler ["Fired", {
+    if (!TAC_crack_blast) exitWith {};
+
     params ["_unit", "", "", "", "_ammo", "", "_projectile"];
     [_projectile, _ammo, _unit] call TAC_fnc_crackTrack;
 }]];
 
 // FiredNear: [unit, firer, distance, weapon, muzzle, mode, ammo, gunner]  (mermi nesnesi verilmez)
 _newUnit setVariable ["TAC_crack_ehFiredNear", _newUnit addEventHandler ["FiredNear", {
+    // Patlama izleme kapaliysa her yakin atista nearestObject calistirma
+    if (!TAC_crack_blast) exitWith {};
+
     params ["_unit", "_firer", "", "", "", "", "_ammo"];
 
     if (_firer isEqualTo _unit) exitWith {};

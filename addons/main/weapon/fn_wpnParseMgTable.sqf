@@ -23,3 +23,4 @@ private _set = createHashMap;
 
 missionNamespace setVariable ["TAC_wpn_mgSet", _set];
 missionNamespace setVariable ["TAC_wpn_catCache", createHashMap];
+missionNamespace setVariable ["TAC_wpn_beltCache", createHashMap];

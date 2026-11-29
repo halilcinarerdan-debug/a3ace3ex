@@ -11,15 +11,19 @@
     Parametreler:
         0: OBJECT - birim
         1: STRING - silah classname
+        2: NUMBER - (isteğe bağlı) döngü jetonu; birimdeki TAC_wpn_gestureId ile uyuşmazsa döngü biter
 
     Dönüş: yok
 */
 
-params [["_unit", objNull, [objNull]], ["_weapon", "", [""]]];
+params [["_unit", objNull, [objNull]], ["_weapon", "", [""]], ["_gestureId", -1, [0]]];
+
+// Yeni bir adim baska bir dongu baslattiysa (jeton degisti) bu dongu biter
+if (_gestureId >= 0 && {_gestureId != (_unit getVariable ["TAC_wpn_gestureId", 0])}) exitWith {};
 
 if (
     !TAC_wpn_fx
-    || {!alive _unit}
+    || {!([_unit] call TAC_fnc_isAwake)}
     || {time >= (_unit getVariable ["TAC_wpn_busyUntil", 0])}
     || {!((currentWeapon _unit) isEqualTo _weapon)}
 ) exitWith {};
@@ -32,4 +36,4 @@ if (_action isEqualTo "") exitWith {};
 
 [_unit, _action, 1] call ace_common_fnc_doGesture;
 
-[TAC_fnc_wpnGesture, [_unit, _weapon], 2.8] call CBA_fnc_waitAndExecute;
+[TAC_fnc_wpnGesture, [_unit, _weapon, _gestureId], 2.8] call CBA_fnc_waitAndExecute;

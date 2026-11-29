@@ -44,6 +44,8 @@ if (_weapon isEqualTo "" || {_index < 0} || {_index >= count _steps}) exitWith {
     };
 
     if ((_progress + 1) >= _count) then {
+        private _powered = true;
+
         if (_kind isEqualTo "rocket" && {TAC_rkt_guided} && {([_weapon, _veh] call TAC_fnc_trtKind) isEqualTo "guided"}) then {
             if ((_state select 9) > 0) then {
                 private _hot = ((((ambientTemperature select 0) - 25) / 20) max 0) min 1;
@@ -51,11 +53,13 @@ if (_weapon isEqualTo "" || {_index < 0} || {_index >= count _steps}) exitWith {
                 _state set [7, time];
                 _state set [8, time + (TAC_rkt_cooldown * (1 + (0.5 * _hot)))];
             } else {
+                _powered = false;
                 ["Pil boş: sistem açılmadı. Yedek pille 'Pili değiştir'."] call ace_common_fnc_displayTextStructured;
             };
         };
 
-        _state set [5, true];
+        // Pil bos ise hazir isareti konmaz (guc kapaliyken hazir = kalici kilit olurdu)
+        if (_powered) then {_state set [5, true]};
         _state set [10, 0];
     } else {
         _state set [10, _progress + 1];

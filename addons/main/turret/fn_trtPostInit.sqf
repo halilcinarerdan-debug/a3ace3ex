@@ -27,7 +27,7 @@ private _root = [
 
         TAC_trt_enabled
         && {alive _target}
-        && {!(_player getVariable ["ACE_isUnconscious", false])}
+        && {([_player] call TAC_fnc_isAwake)}
         && {time >= (_player getVariable ["TAC_wpn_busyUntil", 0])}
         && {!(([((_target weaponsTurret [0])) param [0, ""], _target] call TAC_fnc_trtKind) isEqualTo "other")}
     },

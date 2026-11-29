@@ -32,7 +32,7 @@ private _menu = [
 
         TAC_nvg_enabled
         && {alive _player}
-        && {!(_player getVariable ["ACE_isUnconscious", false])}
+        && {([_player] call TAC_fnc_isAwake)}
         && {!((hmd _player) isEqualTo "")}
     }
 ] call ace_interact_menu_fnc_createAction;

@@ -28,3 +28,4 @@ private _map = createHashMap;
 
 missionNamespace setVariable ["TAC_wpn_mrbsMap", _map];
 missionNamespace setVariable ["TAC_wpn_profileCache", createHashMap];
+missionNamespace setVariable ["TAC_wpn_beltCache", createHashMap];

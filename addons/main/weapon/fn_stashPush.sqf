@@ -8,6 +8,8 @@
          yedek yol: motor, envanterden atılan eşya için bazen farklı / yeni bir yer-kabı yaratır, kap değişkeni
          kaybolabilir; aynı sınıftan en yakın (8 m) en yeni kayıt o zaman bulunur.
     Liste en çok 200 kayıt tutar (en eskisi düşer). Kayıt kimliği ikisinde de aynıdır: biri alınınca diğeri silinir.
+    Yedek kayıt kabın kendisini de tutar: kap hâlâ varsa yedek kayıt başka bir kaptan alınan eşyaya ASLA verilmez
+    (aynı sınıftan taze eşya, kayıtlı eşyanın durumunu / hazır işaretini devralmasın), bkz. TAC_fnc_stashPop.
 
     Parametreler:
         0: OBJECT - kap (yer-kabı, sandık, araç, ceset)
@@ -31,7 +33,8 @@ if (!isNull _container) then {
 
 private _global = missionNamespace getVariable ["TAC_stashGlobal", []];
 
-_global pushBack [_key, +_payload, _id, _pos, time];
+// [anahtar, yuk, kimlik, konum, zaman (serverTime: makineler arasi tutarli), kap]
+_global pushBack [_key, +_payload, _id, _pos, serverTime, _container];
 
 if (count _global > 200) then {_global deleteAt 0};
 

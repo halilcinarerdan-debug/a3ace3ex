@@ -18,7 +18,7 @@ params [["_unit", objNull, [objNull]], ["_temp", 0, [0]]];
 
 if (isNull _unit || {!local _unit} || {!alive _unit}) exitWith {};
 
-private _gloved = "TAC_HeatGlove" in (items _unit);
+private _gloved = ((items _unit) findIf {_x == "TAC_HeatGlove"}) >= 0;   // == buyuk / kucuk harf duyarsiz
 private _damage = TAC_mg_burnDamage * (0.3 + (0.7 * ((((_temp - TAC_mg_burnTemp) / 350) max 0) min 1)));
 
 if (TAC_mg_debug) then {

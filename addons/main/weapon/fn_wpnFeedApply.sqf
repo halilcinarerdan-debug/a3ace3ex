@@ -25,6 +25,9 @@ private _progress = _state param [8, 0];
 
 if (_state param [7, true]) exitWith {};
 
+// Gecmis bir adim (arkadas ayni adimi az once bitirdi / cift tiklama): yok say, prosedur sifirlanmasin
+if (_index < _progress) exitWith {};
+
 if (_index != _progress) exitWith {
     _state set [8, 0];
     [_unit, _weapon] call TAC_fnc_wpnPublish;

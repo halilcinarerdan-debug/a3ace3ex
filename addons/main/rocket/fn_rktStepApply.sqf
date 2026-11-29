@@ -15,7 +15,8 @@
 
 params [["_unit", objNull, [objNull]], ["_index", 0, [0]]];
 
-if (!local _unit) exitWith {};
+// Durum sahibinin makinesinde calis: yerel birim ya da Zeus ile KONTROL ETTIGIMIZ birim (sunucuda yerel AI olsa bile durum burada tutulur)
+if !(local _unit || {_unit isEqualTo ACE_player}) exitWith {};
 
 private _weapon = secondaryWeapon _unit;
 // Fırlatıcı sahibinin ELİNDE seçili ve yüklü olmalı (yardım olayı geldiğinde de)
@@ -29,6 +30,9 @@ private _state = [_unit, _weapon] call TAC_fnc_rktGetState;
 private _progress = _state param [10, 0];
 
 if (_state select 5) exitWith {};
+
+// Gecmis bir adim (arkadas ayni adimi az once bitirdi / cift tiklama): yok say, prosedur sifirlanmasin
+if (_index < _progress) exitWith {};
 
 if (_index != _progress) exitWith {
     _state set [10, 0];

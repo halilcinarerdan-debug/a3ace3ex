@@ -11,7 +11,10 @@
         efekt bitince yalnızca gizlenir / kapatılır.
       - tüm HUD'u gizler (showHUD false); orijinal HUD durumu (shownHUD) saklanır ve bitince geri yüklenir
     Süre: ilk ~%40 tam şiddet, kalan sönümlenir. Zamanlayıcılar bir "jeton" taşır: efekt arada
-    yeniden tetiklenirse eski zamanlayıcılar geçersiz sayılır.
+    yeniden tetiklenirse eski zamanlayıcılar geçersiz sayılır. Efekt sürerken yeni çağrı daha güçlü / uzun efekti
+    EZMEZ (blur ve vignette = eski kalan ile yeninin büyüğü, bitiş = daha geç olan). Blur, TAC_fnc_crackWatch tarafından
+    efekt boyunca 0.1 sn aralıkla (programa göre, sönümlenme dahil) yeniden uygulanır: görüş / optik geçişinde oyun ya da
+    başka bir mod post-process'i silerse blur kaybolmaz.
 
     Parametreler (hepsi isteğe bağlı; sayı olmayan / yanlış gelen argüman yok sayılır):
         0: NUMBER - süre sn; verilmezse ayardaki süre
@@ -52,6 +55,22 @@ private _token = (missionNamespace getVariable ["TAC_crack_token", 0]) + 1;
 missionNamespace setVariable ["TAC_crack_token", _token];
 if (_setLast) then {missionNamespace setVariable ["TAC_crack_last", time]};
 
+// Birlestirme: surerken yeni cagri (vurulma tuneli surerken yakindan kursun gecmesi gibi) daha guclu / uzun efekti EZMEZ:
+// blur ve vignette = eski kalan siddet ile yeninin buyugu, bitis = ikisinin daha gec olani
+private _now = time;
+private _prevEnd = missionNamespace getVariable ["TAC_crack_endTime", 0];
+private _prevBlur = 0;
+private _prevVig = 0;
+
+if ((missionNamespace getVariable ["TAC_crack_active", false]) && {_now < _prevEnd}) then {
+    private _fs = missionNamespace getVariable ["TAC_crack_fadeStart", _prevEnd];
+    private _frac = if (_now < _fs) then {1} else {(((_prevEnd - _now) / ((_prevEnd - _fs) max 0.01)) max 0) min 1};
+
+    _prevBlur = (missionNamespace getVariable ["TAC_crack_blurPeak", 0]) * _frac;
+    _prevVig = (missionNamespace getVariable ["TAC_crack_vigPeak", 0]) * _frac;
+    _duration = (_prevEnd max (_now + _duration)) - _now;
+};
+
 // --- HUD ---------------------------------------------------------------------
 // Zaten gizliyse (önceki efekt sürüyor) tekrar kaydetme: orijinal durum bozulmasın.
 if (_hideHud && {TAC_crack_hideHud} && {!(missionNamespace getVariable ["TAC_crack_hudHidden", false])}) then {
@@ -82,14 +101,13 @@ if (_blur < 0) then {
     missionNamespace setVariable ["TAC_crack_ppBlur", _blur];
 };
 
-private _blurValue = TAC_crack_blur * _power * _blurMult;
+private _blurValue = (TAC_crack_blur * _power * _blurMult) max _prevBlur;
 
 if (_blur >= 0 && {_blurValue > 0}) then {
     _blur ppEffectEnable true;
     _blur ppEffectForceInNVG true;
     _blur ppEffectAdjust [_blurValue];
     _blur ppEffectCommit 0.1;
-    missionNamespace setVariable ["TAC_crack_blurAdj", _blurValue];
 };
 
 // --- Vignette ----------------------------------------------------------------
@@ -97,7 +115,7 @@ if (_blur >= 0 && {_blurValue > 0}) then {
 // yaratip silmek takilma yapar); bitince yalnizca gizlenir (fade 1). Katman sayisi, ekran
 // cozunurlugu degisirse ya da kontroller silinmisse yeniden kurulur.
 private _display = findDisplay 46;
-private _vignette = if (_vigAbs >= 0) then {(_vigAbs * _power) min 0.98} else {(TAC_crack_vignette * _power * _vigMult) min 0.98};
+private _vignette = ((if (_vigAbs >= 0) then {_vigAbs * _power} else {TAC_crack_vignette * _power * _vigMult}) max _prevVig) min 0.98;
 private _layers = round TAC_crack_layers;
 
 if (!isNull _display && {_vignette > 0}) then {
@@ -159,7 +177,16 @@ if (!isNull _display && {_vignette > 0}) then {
     };
 };
 
+// Efekt programi: blur'u TAC_fnc_crackWatch bu programa gore her 0.1 sn'de yeniden uygular (gorus / optik gecisinde silinse de gelir)
+missionNamespace setVariable ["TAC_crack_blurPeak", _blurValue];
+missionNamespace setVariable ["TAC_crack_vigPeak", _vignette];
+missionNamespace setVariable ["TAC_crack_fadeStart", _now + (_duration * 0.4)];
+missionNamespace setVariable ["TAC_crack_endTime", _now + _duration];
 missionNamespace setVariable ["TAC_crack_active", true];
+
+if ((missionNamespace getVariable ["TAC_crack_watch", -1]) < 0) then {
+    missionNamespace setVariable ["TAC_crack_watch", [TAC_fnc_crackWatch, 0.1] call CBA_fnc_addPerFrameHandler];
+};
 
 if (TAC_crack_debug) then {
     systemChat format [
@@ -180,13 +207,7 @@ if (TAC_crack_debug) then {
     params ["_token", "_fadeTime"];
     if (_token != (missionNamespace getVariable ["TAC_crack_token", 0])) exitWith {};
 
-    private _blur = missionNamespace getVariable ["TAC_crack_ppBlur", -1];
-    if (_blur >= 0) then {
-        _blur ppEffectAdjust [0];
-        _blur ppEffectCommit _fadeTime;
-        missionNamespace setVariable ["TAC_crack_blurAdj", 0];
-    };
-
+    // Blur'un sonumlenmesini TAC_fnc_crackWatch surer (program: TAC_crack_fadeStart .. TAC_crack_endTime); burada yalnizca vignette
     {
         _x ctrlSetFade 1;
         _x ctrlCommit _fadeTime;

@@ -10,6 +10,8 @@ class rocket
 
     class rktProfile {};
     class rktGetState {};
+    class rktIsReady {};
+    class rktOnLoadout {};
     class rktParseTable {};
     class rktMisfireCheck {};
     class rktMisfireDo {};

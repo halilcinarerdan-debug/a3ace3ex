@@ -46,6 +46,15 @@ if (_state isEqualTo []) then {
     _all set [_key, _state];
 };
 
+// "loadout" olayi Take'ten ONCE ya da SONRA gelebilir: bu sinif az once alindi, bayat diye silinmesin (TAC_fnc_rktOnLoadout)
+_unit setVariable ["TAC_rkt_takeStamp", [_key, time]];
+
+// Hazirlik durumu degisti (devralinan ya da sifirlanan): yardimci arkadasin menusu icin yayinla
+[_unit, _item] call TAC_fnc_rktPublish;
+
+// Tetik engeli (ACE gizli eylemi) yerinde mi
+[_unit] call TAC_fnc_actionEnsure;
+
 if !(_container isKindOf "WeaponHolder") then {
     _unit setVariable ["TAC_rkt_moist", (_unit getVariable ["TAC_rkt_moist", 0]) min 10];
 };

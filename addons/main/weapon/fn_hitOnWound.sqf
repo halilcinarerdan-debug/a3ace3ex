@@ -60,7 +60,8 @@ if (_damages isEqualType "") then {
 // 1) Tunel gorusu (yaralanma ekrani)
 if (TAC_hit_tunnel) then {
     // crack altyapisi: vignette + bulaniklik (HUD gizlenmez, crack bekleme suresi etkilenmez)
-    [TAC_hit_tunnelTime, 1, false, TAC_hit_tunnelBlur, 1, false, TAC_hit_vignette / 100] call TAC_fnc_crackStart;
+    // Toplam sure ayarin 1.7 kati (ilk %40 tam siddet, kalani sonumlenme); crack ile cakisirsa daha guclu / uzun olan korunur
+    [TAC_hit_tunnelTime * 1.7, 1, false, TAC_hit_tunnelBlur, 1, false, TAC_hit_vignette / 100] call TAC_fnc_crackStart;
 };
 
 // 2) Silah isabeti

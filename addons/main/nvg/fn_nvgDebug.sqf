@@ -24,7 +24,7 @@ private _swapUntil = _unit getVariable ["TAC_nvg_swapUntil", 0];
 
 private _cEnabled = TAC_nvg_enabled;
 private _cAlive = alive _unit;
-private _cAwake = !(_unit getVariable ["ACE_isUnconscious", false]);
+private _cAwake = ([_unit] call TAC_fnc_isAwake);
 private _cNotBusy = time >= _swapUntil;
 private _cHmd = !((hmd _unit) isEqualTo "");
 private _cBattery = !(_found isEqualTo "");

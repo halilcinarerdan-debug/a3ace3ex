@@ -91,7 +91,7 @@ if (getNumber (configFile >> "CfgWeapons" >> _weapon >> "ace_overheating_allowSw
 
     if (_barrelClass isEqualTo "") then {_barrelClass = "ACE_SpareBarrel"};
 
-    private _count = {_x isEqualTo _barrelClass} count (magazines _unit);
+    private _count = {_x == _barrelClass} count (magazines _unit);
     private _kg = (getNumber (configFile >> "CfgMagazines" >> _barrelClass >> "mass")) / 22;
 
     _lines pushBack format ["Yedek namlu: %1 (her biri ~%2 kg)", _count, (round (_kg * 10)) / 10];

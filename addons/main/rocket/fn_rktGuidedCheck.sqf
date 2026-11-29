@@ -18,14 +18,24 @@
 
 params [["_state", [], [[]]]];
 
+// "Atisa hazirla" kapaliysa guc hic acilmaz: pil / sogutma mantigi isletilmez (aksi halde gudumlu hic atamazdi)
+if (!TAC_rkt_prepare) exitWith {""};
+
 private _since = _state param [7, -1];
 
-if (_since < 0) exitWith {"guc"};
+// Guc yok (pil bitti, birakildi...): hazirlik gecersiz. HAZIR isareti kalirsa "Atisa hazirla" menusu gizlenir ve kalici kilit olurdu
+if (_since < 0) exitWith {
+    _state set [5, false];
+    _state set [10, 0];
+    "guc"
+};
 
 private _charge = (_state param [9, 100]) - (((time - _since) / 60) / (TAC_rkt_batteryMinutes max 1) * 100);
 
 if (_charge <= 0) exitWith {
     [_state] call TAC_fnc_rktPowerOff;
+    _state set [5, false];
+    _state set [10, 0];
     "pil"
 };
 

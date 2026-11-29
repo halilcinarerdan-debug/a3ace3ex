@@ -16,7 +16,7 @@ params ["_player"];
 
 TAC_notebook_enabled
 && {alive _player}
-&& {!(_player getVariable ["ACE_isUnconscious", false])}
+&& {([_player] call TAC_fnc_isAwake)}
 // Gerekli eşya: boş = gereksinim yok; büyük / küçük harf fark etmez (önce ucuz birebir arama, olmazsa küçük harfli)
 && {
     TAC_notebook_itemClass isEqualTo ""

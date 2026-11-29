@@ -17,6 +17,11 @@ private _candidates = if ((toLower _setting) in ["", "auto"]) then {
     [_setting]
 };
 
+// ACE gelismis yorgunluk kapaliysa swayFactor ayari tanimli olsa da sway'e yansimaz: aday sayma (yedek: setCustomAimCoef)
+if !(missionNamespace getVariable ["ace_advanced_fatigue_enabled", true]) then {
+    _candidates = _candidates select {!(_x isEqualTo "ace_advanced_fatigue_swayFactor")};
+};
+
 private _index = _candidates findIf {
     private _value = missionNamespace getVariable [_x, objNull];
     _value isEqualType 0

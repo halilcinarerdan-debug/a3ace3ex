@@ -63,7 +63,7 @@ private _menu = [
 
         TAC_wpn_enabled
         && {alive _player}
-        && {!(_player getVariable ["ACE_isUnconscious", false])}
+        && {([_player] call TAC_fnc_isAwake)}
         && {isNull objectParent _player}
         && {!(([_player] call TAC_fnc_wpnTargetWeapon) isEqualTo "")}
     }

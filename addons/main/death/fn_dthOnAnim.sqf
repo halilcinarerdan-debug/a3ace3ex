@@ -14,12 +14,13 @@
 
 params ["_unit", "_anim"];
 
-if (!TAC_dth_enabled || {!(_unit isEqualTo ACE_player)}) exitWith {};
+if !(_unit isEqualTo ACE_player) exitWith {};
 
 private _unc = ((toLower _anim) find "unconscious") >= 0;
 
 if (_unc) then {
-    if (!(missionNamespace getVariable ["TAC_dth_active", false]) && {(lifeState _unit) isEqualTo "INCAPACITATED"}) then {
+    // Baslatma yalnizca ayar aciksa; BITIRME ayardan bagimsiz (yerdeyken ayar kapatilirsa siyah ekran / kisik ses takili kalmasin)
+    if (TAC_dth_enabled && {!(missionNamespace getVariable ["TAC_dth_active", false])} && {(lifeState _unit) isEqualTo "INCAPACITATED"}) then {
         ["incap"] call TAC_fnc_dthStart;
     };
 } else {

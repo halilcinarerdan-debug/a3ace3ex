@@ -8,5 +8,6 @@ class death
     class dthStart {};
     class dthDark {};
     class dthEnd {};
+    class dthWatch {};
     class dthOnAnim {};
 };

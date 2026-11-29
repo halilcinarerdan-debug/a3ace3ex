@@ -85,7 +85,7 @@ private _category = ["TAC - Gerçekçilik Paketi", "İsabet etkileri"];
 [
     "TAC_hit_tunnelTime",
     "SLIDER",
-    ["Tünel görüşü: süre (sn)", "Tünel görüşünün tam şiddette kaldığı ve sönmeye başladığı süre (toplam süre bunun yaklaşık 1.7 katıdır). İstemci ayarı."],
+    ["Tünel görüşü: süre (sn)", "Tünel görüşünün süresi: toplam süre bu değerin 1.7 katıdır (ilk %40'ı tam şiddet, kalanı yavaşça söner). Yakından kurşun geçerse (crack) daha güçlü / uzun olan korunur. İstemci ayarı."],
     _category,
     [1, 20, 5, 1],
     false
