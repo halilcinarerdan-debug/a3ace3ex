@@ -7,6 +7,7 @@ class weapon
     class wpnAttach {};
     class actionRegister {};
     class actionEnsure {};
+    class trigReassert {};
     class isAwake {};
 
     // Isabet etkileri

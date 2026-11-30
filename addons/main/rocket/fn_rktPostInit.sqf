@@ -24,11 +24,7 @@ if (isNil "TAC_rkt_map") then {[TAC_rkt_table] call TAC_fnc_rktParseTable};
     {
         [{
             params ["_unit"];
-
-            if (isNull _unit || {!(_unit isEqualTo ACE_player)} || {!alive _unit}) exitWith {};
-
-            [_unit, objNull, true] call TAC_fnc_rktAttach;
-            [_unit] call TAC_fnc_actionRegister;
+            [_unit] call TAC_fnc_trigReassert;
         }, [_newUnit], _x] call CBA_fnc_waitAndExecute;
     } forEach [1, 4];
 }, true] call CBA_fnc_addPlayerEventHandler;
@@ -40,8 +36,7 @@ if (isNil "TAC_rkt_map") then {[TAC_rkt_table] call TAC_fnc_rktParseTable};
 
     if (!TAC_rkt_enabled || {_weapon isEqualTo ""} || {!(_weapon isEqualTo (secondaryWeapon _unit))}) exitWith {};
 
-    [_unit, objNull, true] call TAC_fnc_rktAttach;
-    [_unit] call TAC_fnc_actionRegister;
+    [_unit] call TAC_fnc_trigReassert;
 }] call CBA_fnc_addPlayerEventHandler;
 
 // Firlatici Take / Put disinda (Zeus, arsenal, setUnitLoadout) degisirse bayat hazirlik durumunu temizle
