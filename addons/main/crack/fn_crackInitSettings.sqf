@@ -97,9 +97,9 @@ private _category = ["TAC - Gerçekçilik Paketi", "Mermi yakın geçiş (crack)
 [
     "TAC_crack_layers",
     "SLIDER",
-    ["Vignette kalitesi (katman sayısı)", "Yüksek = daha yumuşak geçiş (bantlaşma azalır) ama daha çok ekran kontrolü. Blur ile birleşince kare kare görünüyorsa artır, takılma olursa azalt. (Kişisel tercih)"],
+    ["Vignette kalitesi (halka sayısı)", "Kenar kararması ic ice dikdortgen halkalardan olusur (halkalar ust uste binmez, ekran dolgusu halka sayisindan bagimsizdir). Yüksek = daha yumuşak geçiş (bantlaşma azalır) ama daha çok ekran kontrolü (4 x halka) ve ilk kurulumda biraz daha uzun takılma. (Kişisel tercih)"],
     _category,
-    [16, 96, 48, 0],
+    [16, 96, 32, 0],
     false
 ] call CBA_settings_fnc_init;
 

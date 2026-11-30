@@ -61,6 +61,8 @@ private _now = time;
 private _prevEnd = missionNamespace getVariable ["TAC_crack_endTime", 0];
 private _prevBlur = 0;
 private _prevVig = 0;
+private _prevFadeStart = missionNamespace getVariable ["TAC_crack_fadeStart", 0];
+private _prevLive = (missionNamespace getVariable ["TAC_crack_active", false]) && {_now < _prevEnd};
 
 if ((missionNamespace getVariable ["TAC_crack_active", false]) && {_now < _prevEnd}) then {
     private _fs = missionNamespace getVariable ["TAC_crack_fadeStart", _prevEnd];
@@ -111,9 +113,12 @@ if (_blur >= 0 && {_blurValue > 0}) then {
 };
 
 // --- Vignette ----------------------------------------------------------------
-// Kontroller ilk tetiklemede bir kez kurulur ve kalici tutulur (her seferinde 100+ kontrol
-// yaratip silmek takilma yapar); bitince yalnizca gizlenir (fade 1). Katman sayisi, ekran
-// cozunurlugu degisirse ya da kontroller silinmisse yeniden kurulur.
+// Kenar kararmasi: ekranin kenarindan iceri ic ice DIKDORTGEN HALKALAR. Halka j yalnizca KENDI bandini kaplar, UST USTE BINMEZ:
+// toplam dolgu ~0.8 ekran (eski ust uste binen katmanlar ~0.5 x katman sayisi kadar tam ekran alfa karisimi yapiyordu: 48 katmanda ~25
+// ekran, vurulunca / yakin kursunda FPS dusuruyordu). Her halka 4 serit (ust, alt, sol, sag; cakismaz). Kontroller ilk tetiklemede bir kez
+// kurulur ve kalici tutulur (her seferinde yaratip silmek takilma yapar); bitince yalnizca gizlenir (fade 1). Katman sayisi ya da ekran
+// cozunurlugu degisirse / kontroller silinmisse yeniden kurulur. Halka alfasi = vignette x yumusak gecis (kenar 1 .. merkez 0).
+// Tam siddet asamasinda ayni siddetle yeni cagri geldiyse kontrollere HIC dokunulmaz (sik isabette komut yagmuru olmasin).
 private _display = findDisplay 46;
 private _vignette = ((if (_vigAbs >= 0) then {_vigAbs * _power} else {TAC_crack_vignette * _power * _vigMult}) max _prevVig) min 0.98;
 private _layers = round TAC_crack_layers;
@@ -121,6 +126,7 @@ private _layers = round TAC_crack_layers;
 if (!isNull _display && {_vignette > 0}) then {
     private _controls = missionNamespace getVariable ["TAC_crack_ctrls", []];
     private _key = [_layers, safeZoneW, safeZoneH];
+    private _rebuilt = false;
 
     if (
         !((missionNamespace getVariable ["TAC_crack_ctrlsKey", []]) isEqualTo _key)
@@ -134,12 +140,11 @@ if (!isNull _display && {_vignette > 0}) then {
         private _stepX = (safeZoneW * 0.20) / _layers;
         private _stepY = (safeZoneH * 0.32) / _layers;
 
-        // Ust uste binen katmanlar: katman j kenardan (j+1) adim derinlige kadar uzanir (4 serit).
-        // Bir piksel kendisinden daha derin tum katmanlarla kaplanir, yani opaklik kenara dogru
-        // birikir; bant dikisi / halka kenari olmaz, kose dogal olarak daha koyu olur.
         for "_j" from 0 to (_layers - 1) do {
-            private _dx = (_j + 1) * _stepX;
-            private _dy = (_j + 1) * _stepY;
+            private _left = safeZoneX + (_j * _stepX);
+            private _top = safeZoneY + (_j * _stepY);
+            private _w = safeZoneW - (2 * _j * _stepX);
+            private _h = safeZoneH - (2 * _j * _stepY);
 
             {
                 private _control = _display ctrlCreate ["RscText", -1];
@@ -148,32 +153,36 @@ if (!isNull _display && {_vignette > 0}) then {
                 _control ctrlCommit 0;
                 _controls pushBack _control;
             } forEach [
-                [safeZoneX, safeZoneY, safeZoneW, _dy],
-                [safeZoneX, safeZoneY + safeZoneH - _dy, safeZoneW, _dy],
-                [safeZoneX, safeZoneY, _dx, safeZoneH],
-                [safeZoneX + safeZoneW - _dx, safeZoneY, _dx, safeZoneH]
+                [_left, _top, _w, _stepY],                                       // ust
+                [_left, _top + _h - _stepY, _w, _stepY],                         // alt
+                [_left, _top + _stepY, _stepX, _h - (2 * _stepY)],               // sol
+                [_left + _w - _stepX, _top + _stepY, _stepX, _h - (2 * _stepY)]  // sag
             ];
         };
 
         missionNamespace setVariable ["TAC_crack_ctrls", _controls];
         missionNamespace setVariable ["TAC_crack_ctrlsKey", _key];
+        missionNamespace setVariable ["TAC_crack_vigApplied", -1];
+        _rebuilt = true;
     };
 
-    // Hedef toplam kararma profili A(t) = vignette * smoothstep (kenarda en yuksek, merkeze yumusak sifir).
-    // Katman alfasi: (1 - a_j) = (1 - A_j) / (1 - A_(j+1))  ->  toplam tam olarak A_j olur.
-    for "_j" from 0 to (_layers - 1) do {
-        private _t0 = _j / _layers;
-        private _t1 = (_j + 1) / _layers;
-        private _a0 = _vignette * (((1 - _t0) ^ 2) * (1 + (2 * _t0)));
-        private _a1 = _vignette * (((1 - _t1) ^ 2) * (1 + (2 * _t1)));
-        private _alpha = 1 - ((1 - _a0) / (1 - _a1));
+    private _applied = missionNamespace getVariable ["TAC_crack_vigApplied", -1];
+    private _holding = !_rebuilt && {_applied >= 0} && {_prevLive} && {_now < _prevFadeStart} && {(abs (_applied - _vignette)) < 0.03};
 
-        for "_k" from 0 to 3 do {
-            private _control = _controls select ((_j * 4) + _k);
-            _control ctrlSetBackgroundColor [0, 0, 0, _alpha];
-            _control ctrlSetFade 0;
-            _control ctrlCommit 0.15;
+    if (!_holding) then {
+        for "_j" from 0 to (_layers - 1) do {
+            private _t = (_j + 0.5) / _layers;
+            private _alpha = _vignette * (((1 - _t) ^ 2) * (1 + (2 * _t)));
+
+            for "_k" from 0 to 3 do {
+                private _control = _controls select ((_j * 4) + _k);
+                _control ctrlSetBackgroundColor [0, 0, 0, _alpha];
+                _control ctrlSetFade 0;
+                _control ctrlCommit 0.15;
+            };
         };
+
+        missionNamespace setVariable ["TAC_crack_vigApplied", _vignette];
     };
 };
 
@@ -208,6 +217,8 @@ if (TAC_crack_debug) then {
     if (_token != (missionNamespace getVariable ["TAC_crack_token", 0])) exitWith {};
 
     // Blur'un sonumlenmesini TAC_fnc_crackWatch surer (program: TAC_crack_fadeStart .. TAC_crack_endTime); burada yalnizca vignette
+    missionNamespace setVariable ["TAC_crack_vigApplied", -1];
+
     {
         _x ctrlSetFade 1;
         _x ctrlCommit _fadeTime;

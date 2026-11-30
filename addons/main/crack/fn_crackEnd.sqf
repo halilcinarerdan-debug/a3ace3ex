@@ -34,6 +34,7 @@ missionNamespace setVariable ["TAC_crack_blurAdj", 0];
     };
 } forEach (missionNamespace getVariable ["TAC_crack_ctrls", []]);
 
+missionNamespace setVariable ["TAC_crack_vigApplied", -1];
 missionNamespace setVariable ["TAC_crack_active", false];
 
 if (missionNamespace getVariable ["TAC_crack_hudHidden", false]) then {
