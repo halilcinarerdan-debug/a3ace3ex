@@ -95,6 +95,15 @@ private _category = ["TAC - Gerçekçilik Paketi", "Mermi yakın geçiş (crack)
 ] call CBA_settings_fnc_init;
 
 [
+    "TAC_crack_vigMode",
+    "LIST",
+    ["Vignette biçimi", "Doku (varsayılan): kenar kararması tek bir resimle çizilir (vignette_ca.paa): çizgi / bant yok, en hızlı. Doku .paa'ya çevrilmiş olmalı (ikonlarla aynı: pboProject otomatik çevirir); vignette hiç görünmüyorsa Halkalar'ı seç. Halkalar: iç içe dikdörtgen şeritler, doku gerekmez ama halka birleşimlerinde ince çizgiler görülebilir. İstemci ayarı."],
+    _category,
+    [[1, 0], ["Doku (çizgisiz, en hızlı)", "Halkalar (doku gerekmez)"], 0],
+    false
+] call CBA_settings_fnc_init;
+
+[
     "TAC_crack_layers",
     "SLIDER",
     ["Vignette kalitesi (halka sayısı)", "Kenar kararması ic ice dikdortgen halkalardan olusur (halkalar ust uste binmez, ekran dolgusu halka sayisindan bagimsizdir). Yüksek = daha yumuşak geçiş (bantlaşma azalır) ama daha çok ekran kontrolü (4 x halka) ve ilk kurulumda biraz daha uzun takılma. (Kişisel tercih)"],

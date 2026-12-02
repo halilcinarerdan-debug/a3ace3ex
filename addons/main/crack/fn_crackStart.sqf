@@ -123,7 +123,37 @@ private _display = findDisplay 46;
 private _vignette = ((if (_vigAbs >= 0) then {_vigAbs * _power} else {TAC_crack_vignette * _power * _vigMult}) max _prevVig) min 0.98;
 private _layers = round TAC_crack_layers;
 
-if (!isNull _display && {_vignette > 0}) then {
+// DOKU modu (varsayilan): tek bir RscPicture (vignette_ca.paa: kenarda opak, merkeze yumusak sifirlanan alfa; renk siyah). Siddet = 1 - fade.
+// Cizgi / bant / dikis olmaz, ekran maliyeti tek tam ekran alfa karisimi ve tek kontrol. Doku .paa'ya cevrilmis olmali (ikonlarla ayni sart).
+if (!isNull _display && {_vignette > 0} && {TAC_crack_vigMode == 1}) then {
+    private _pic = missionNamespace getVariable ["TAC_crack_vigPic", controlNull];
+
+    if (isNull _pic) then {
+        _pic = _display ctrlCreate ["RscPicture", -1];
+        _pic ctrlSetText "\z\tac\addons\main\data\vignette_ca.paa";
+        _pic ctrlSetPosition [safeZoneX, safeZoneY, safeZoneW, safeZoneH];
+        _pic ctrlSetFade 1;
+        _pic ctrlCommit 0;
+
+        missionNamespace setVariable ["TAC_crack_vigPic", _pic];
+        missionNamespace setVariable ["TAC_crack_vigApplied", -1];
+    };
+
+    private _appliedPic = missionNamespace getVariable ["TAC_crack_vigApplied", -1];
+    private _holdingPic = _appliedPic >= 0 && {_prevLive} && {_now < _prevFadeStart} && {(abs (_appliedPic - _vignette)) < 0.03};
+
+    // Tam siddet asamasinda ayni siddette yeni cagri: kontrole dokunma
+    if (!_holdingPic) then {
+        _pic ctrlSetPosition [safeZoneX, safeZoneY, safeZoneW, safeZoneH];
+        _pic ctrlSetFade (1 - _vignette);
+        _pic ctrlCommit 0.15;
+
+        missionNamespace setVariable ["TAC_crack_vigApplied", _vignette];
+    };
+};
+
+// HALKA modu (yedek: doku .paa'ya cevrilmediyse / gorunmuyorsa): asagida
+if (!isNull _display && {_vignette > 0} && {TAC_crack_vigMode != 1}) then {
     private _controls = missionNamespace getVariable ["TAC_crack_ctrls", []];
     private _key = [_layers, safeZoneW, safeZoneH];
     private _rebuilt = false;
@@ -218,6 +248,13 @@ if (TAC_crack_debug) then {
 
     // Blur'un sonumlenmesini TAC_fnc_crackWatch surer (program: TAC_crack_fadeStart .. TAC_crack_endTime); burada yalnizca vignette
     missionNamespace setVariable ["TAC_crack_vigApplied", -1];
+
+    private _pic = missionNamespace getVariable ["TAC_crack_vigPic", controlNull];
+
+    if (!isNull _pic) then {
+        _pic ctrlSetFade 1;
+        _pic ctrlCommit _fadeTime;
+    };
 
     {
         _x ctrlSetFade 1;
