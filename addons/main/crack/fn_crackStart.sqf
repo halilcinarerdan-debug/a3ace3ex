@@ -123,9 +123,22 @@ private _display = findDisplay 46;
 private _vignette = ((if (_vigAbs >= 0) then {_vigAbs * _power} else {TAC_crack_vignette * _power * _vigMult}) max _prevVig) min 0.98;
 private _layers = round TAC_crack_layers;
 
-// DOKU modu (varsayilan): tek bir RscPicture (vignette_ca.paa: kenarda opak, merkeze yumusak sifirlanan alfa; renk siyah). Siddet = 1 - fade.
+// Doku var mi? (oturumda bir kez): .paa pakette yoksa (PNG cevrilmemis) ctrlSetText "Picture ... not found" UYARISI verir. Once loadFile ile
+// dosyanin varligina bakilir; yoksa HALKA moduna otomatik dusulur (uyari cikmaz). 1 = var, 0 = yok.
+private _texOk = missionNamespace getVariable ["TAC_crack_texOk", -1];
+
+if (_texOk < 0) then {
+    _texOk = [0, 1] select !((loadFile "\z\tac\addons\main\data\vignette_ca.paa") isEqualTo "");
+    missionNamespace setVariable ["TAC_crack_texOk", _texOk];
+
+    diag_log format ["[TAC][CRACK] vignette dokusu (vignette_ca.paa): %1", ["BULUNAMADI: halka moduna dusuldu (PNG .paa'ya cevrilmemis olabilir)", "bulundu"] select _texOk];
+};
+
+private _useTexture = (TAC_crack_vigMode == 1) && {_texOk == 1};
+
+// DOKU modu (varsayilan, doku varsa): tek bir RscPicture (vignette_ca.paa: kenarda opak, merkeze yumusak sifirlanan alfa; renk siyah). Siddet = 1 - fade.
 // Cizgi / bant / dikis olmaz, ekran maliyeti tek tam ekran alfa karisimi ve tek kontrol. Doku .paa'ya cevrilmis olmali (ikonlarla ayni sart).
-if (!isNull _display && {_vignette > 0} && {TAC_crack_vigMode == 1}) then {
+if (!isNull _display && {_vignette > 0} && {_useTexture}) then {
     private _pic = missionNamespace getVariable ["TAC_crack_vigPic", controlNull];
 
     if (isNull _pic) then {
@@ -153,7 +166,7 @@ if (!isNull _display && {_vignette > 0} && {TAC_crack_vigMode == 1}) then {
 };
 
 // HALKA modu (yedek: doku .paa'ya cevrilmediyse / gorunmuyorsa): asagida
-if (!isNull _display && {_vignette > 0} && {TAC_crack_vigMode != 1}) then {
+if (!isNull _display && {_vignette > 0} && {!_useTexture}) then {
     private _controls = missionNamespace getVariable ["TAC_crack_ctrls", []];
     private _key = [_layers, safeZoneW, safeZoneH];
     private _rebuilt = false;
