@@ -95,18 +95,18 @@ private _category = ["TAC - Gerçekçilik Paketi", "Mermi yakın geçiş (crack)
 ] call CBA_settings_fnc_init;
 
 [
-    "TAC_crack_vigMode",
+    "TAC_crack_vigStyle",
     "LIST",
-    ["Vignette biçimi", "Doku (varsayılan): kenar kararması tek bir resimle çizilir (vignette_ca.paa): çizgi / bant yok, en hızlı. Doku .paa'ya çevrilmiş olmalı (ikonlarla aynı: pboProject otomatik çevirir); vignette hiç görünmüyorsa Halkalar'ı seç. Halkalar: iç içe dikdörtgen şeritler, doku gerekmez ama halka birleşimlerinde ince çizgiler görülebilir. İstemci ayarı."],
+    ["Vignette biçimi", "Katmanlar (varsayılan): üst üste binen katmanlar, çizgi / bant dikişi olmaz, dosya gerekmez. Halkalar: çakışmayan halkalar, en hafif ama ince çizgi görülebilir. Doku: tek resim (vignette_ca.paa), en hızlı ve en yumuşak; dosya .paa'ya çevrilmiş ve pakette olmalı, yoksa Katmanlar'a düşer (bazı kurulumlarda oyun ilk kullanımda kaynak uyarısı verebilir: o zaman Katmanlar'ı seç). İstemci ayarı."],
     _category,
-    [[1, 0], ["Doku (çizgisiz, en hızlı)", "Halkalar (doku gerekmez)"], 0],
+    [[0, 1, 2], ["Katmanlar (çizgisiz, dosya gerekmez)", "Halkalar (hafif, ince çizgi olabilir)", "Doku (.paa gerekir, en hızlı)"], 0],
     false
 ] call CBA_settings_fnc_init;
 
 [
     "TAC_crack_layers",
     "SLIDER",
-    ["Vignette kalitesi (halka sayısı)", "Kenar kararması ic ice dikdortgen halkalardan olusur (halkalar ust uste binmez, ekran dolgusu halka sayisindan bagimsizdir). Yüksek = daha yumuşak geçiş (bantlaşma azalır) ama daha çok ekran kontrolü (4 x halka) ve ilk kurulumda biraz daha uzun takılma. (Kişisel tercih)"],
+    ["Vignette kalitesi (katman sayısı)", "Yüksek = daha yumuşak geçiş (bantlaşma azalır) ama daha çok ekran kontrolü (4 x katman) ve Katmanlar biçiminde daha çok ekran dolgusu (yaklaşık 0.5 x katman tam ekran alfa karışımı: FPS düşerse azalt). Doku biçiminde etkisizdir. (Kişisel tercih)"],
     _category,
     [16, 96, 32, 0],
     false

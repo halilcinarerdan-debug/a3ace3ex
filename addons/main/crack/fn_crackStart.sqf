@@ -113,31 +113,36 @@ if (_blur >= 0 && {_blurValue > 0}) then {
 };
 
 // --- Vignette ----------------------------------------------------------------
-// Kenar kararmasi: ekranin kenarindan iceri ic ice DIKDORTGEN HALKALAR. Halka j yalnizca KENDI bandini kaplar, UST USTE BINMEZ:
-// toplam dolgu ~0.8 ekran (eski ust uste binen katmanlar ~0.5 x katman sayisi kadar tam ekran alfa karisimi yapiyordu: 48 katmanda ~25
-// ekran, vurulunca / yakin kursunda FPS dusuruyordu). Her halka 4 serit (ust, alt, sol, sag; cakismaz). Kontroller ilk tetiklemede bir kez
-// kurulur ve kalici tutulur (her seferinde yaratip silmek takilma yapar); bitince yalnizca gizlenir (fade 1). Katman sayisi ya da ekran
-// cozunurlugu degisirse / kontroller silinmisse yeniden kurulur. Halka alfasi = vignette x yumusak gecis (kenar 1 .. merkez 0).
-// Tam siddet asamasinda ayni siddetle yeni cagri geldiyse kontrollere HIC dokunulmaz (sik isabette komut yagmuru olmasin).
+// Kenar kararmasi, 3 bicim (CBA "Vignette bicimi", TAC_crack_vigStyle):
+//   0 KATMANLAR (varsayilan): ust uste binen dikdortgen katmanlar; katman j kenardan (j+1) adim derinlige uzanir (4 serit). Bir piksel
+//     kendisinden derin tum katmanlarla kaplanir: opaklik kenara dogru BIRIKIR, dikis / halka kenari / ince cizgi olmaz, kose dogal olarak
+//     daha koyudur. Dosya gerekmez. Maliyet ~0.5 x katman sayisi tam ekran alfa karisimi (32 katman ~17 ekran: orta seviye kartta ~0.4-0.8 ms @1080p).
+//   1 HALKALAR: ic ice cakismayan halkalar (toplam dolgu ~0.8 ekran, cok hafif) ama sinir birlesimlerinde ince cizgi olabilir.
+//   2 DOKU: tek RscPicture (vignette_ca.paa); en hizli ve en yumusak, ama dosya .paa'ya cevrilmis ve pakette olmali. Dosya yoksa KATMANLAR'a duser.
+// Kontroller ilk tetiklemede bir kez kurulur ve kalici tutulur (her seferinde yaratip silmek takilma yapar); bitince yalnizca gizlenir (fade 1).
+// Katman sayisi / bicim / ekran cozunurlugu degisirse ya da kontroller silinmisse yeniden kurulur. Tam siddet asamasinda ayni siddetle
+// yeni cagri geldiyse kontrollere HIC dokunulmaz (sik isabette komut yagmuru olmasin).
 private _display = findDisplay 46;
 private _vignette = ((if (_vigAbs >= 0) then {_vigAbs * _power} else {TAC_crack_vignette * _power * _vigMult}) max _prevVig) min 0.98;
 private _layers = round TAC_crack_layers;
+private _style = TAC_crack_vigStyle;
 
-// Doku var mi? (oturumda bir kez): .paa pakette yoksa (PNG cevrilmemis) ctrlSetText "Picture ... not found" UYARISI verir. Once loadFile ile
-// dosyanin varligina bakilir; yoksa HALKA moduna otomatik dusulur (uyari cikmaz). 1 = var, 0 = yok.
-private _texOk = missionNamespace getVariable ["TAC_crack_texOk", -1];
+// DOKU yalnizca secildiyse ve dosya varsa (oturumda bir kez loadFile ile bakilir; yoksa KATMANLAR). Secilmediyse dosyaya HIC dokunulmaz.
+private _useTexture = false;
 
-if (_texOk < 0) then {
-    _texOk = [0, 1] select !((loadFile "\z\tac\addons\main\data\vignette_ca.paa") isEqualTo "");
-    missionNamespace setVariable ["TAC_crack_texOk", _texOk];
+if (_style == 2) then {
+    private _texOk = missionNamespace getVariable ["TAC_crack_texOk", -1];
 
-    diag_log format ["[TAC][CRACK] vignette dokusu (vignette_ca.paa): %1", ["BULUNAMADI: halka moduna dusuldu (PNG .paa'ya cevrilmemis olabilir)", "bulundu"] select _texOk];
+    if (_texOk < 0) then {
+        _texOk = [0, 1] select !((loadFile "\z\tac\addons\main\data\vignette_ca.paa") isEqualTo "");
+        missionNamespace setVariable ["TAC_crack_texOk", _texOk];
+
+        diag_log format ["[TAC][CRACK] vignette dokusu (vignette_ca.paa): %1", ["BULUNAMADI: katmanlar moduna dusuldu", "bulundu"] select _texOk];
+    };
+
+    _useTexture = _texOk == 1;
 };
 
-private _useTexture = (TAC_crack_vigMode == 1) && {_texOk == 1};
-
-// DOKU modu (varsayilan, doku varsa): tek bir RscPicture (vignette_ca.paa: kenarda opak, merkeze yumusak sifirlanan alfa; renk siyah). Siddet = 1 - fade.
-// Cizgi / bant / dikis olmaz, ekran maliyeti tek tam ekran alfa karisimi ve tek kontrol. Doku .paa'ya cevrilmis olmali (ikonlarla ayni sart).
 if (!isNull _display && {_vignette > 0} && {_useTexture}) then {
     private _pic = missionNamespace getVariable ["TAC_crack_vigPic", controlNull];
 
@@ -155,7 +160,6 @@ if (!isNull _display && {_vignette > 0} && {_useTexture}) then {
     private _appliedPic = missionNamespace getVariable ["TAC_crack_vigApplied", -1];
     private _holdingPic = _appliedPic >= 0 && {_prevLive} && {_now < _prevFadeStart} && {(abs (_appliedPic - _vignette)) < 0.03};
 
-    // Tam siddet asamasinda ayni siddette yeni cagri: kontrole dokunma
     if (!_holdingPic) then {
         _pic ctrlSetPosition [safeZoneX, safeZoneY, safeZoneW, safeZoneH];
         _pic ctrlSetFade (1 - _vignette);
@@ -165,10 +169,10 @@ if (!isNull _display && {_vignette > 0} && {_useTexture}) then {
     };
 };
 
-// HALKA modu (yedek: doku .paa'ya cevrilmediyse / gorunmuyorsa): asagida
 if (!isNull _display && {_vignette > 0} && {!_useTexture}) then {
+    private _rings = _style == 1;
     private _controls = missionNamespace getVariable ["TAC_crack_ctrls", []];
-    private _key = [_layers, safeZoneW, safeZoneH];
+    private _key = [_layers, safeZoneW, safeZoneH, _rings];
     private _rebuilt = false;
 
     if (
@@ -184,10 +188,29 @@ if (!isNull _display && {_vignette > 0} && {!_useTexture}) then {
         private _stepY = (safeZoneH * 0.32) / _layers;
 
         for "_j" from 0 to (_layers - 1) do {
-            private _left = safeZoneX + (_j * _stepX);
-            private _top = safeZoneY + (_j * _stepY);
-            private _w = safeZoneW - (2 * _j * _stepX);
-            private _h = safeZoneH - (2 * _j * _stepY);
+            private _strips = if (_rings) then {
+                private _left = safeZoneX + (_j * _stepX);
+                private _top = safeZoneY + (_j * _stepY);
+                private _w = safeZoneW - (2 * _j * _stepX);
+                private _h = safeZoneH - (2 * _j * _stepY);
+
+                [
+                    [_left, _top, _w, _stepY],                                       // ust
+                    [_left, _top + _h - _stepY, _w, _stepY],                         // alt
+                    [_left, _top + _stepY, _stepX, _h - (2 * _stepY)],               // sol
+                    [_left + _w - _stepX, _top + _stepY, _stepX, _h - (2 * _stepY)]  // sag
+                ]
+            } else {
+                private _dx = (_j + 1) * _stepX;
+                private _dy = (_j + 1) * _stepY;
+
+                [
+                    [safeZoneX, safeZoneY, safeZoneW, _dy],
+                    [safeZoneX, safeZoneY + safeZoneH - _dy, safeZoneW, _dy],
+                    [safeZoneX, safeZoneY, _dx, safeZoneH],
+                    [safeZoneX + safeZoneW - _dx, safeZoneY, _dx, safeZoneH]
+                ]
+            };
 
             {
                 private _control = _display ctrlCreate ["RscText", -1];
@@ -195,12 +218,7 @@ if (!isNull _display && {_vignette > 0} && {!_useTexture}) then {
                 _control ctrlSetFade 1;
                 _control ctrlCommit 0;
                 _controls pushBack _control;
-            } forEach [
-                [_left, _top, _w, _stepY],                                       // ust
-                [_left, _top + _h - _stepY, _w, _stepY],                         // alt
-                [_left, _top + _stepY, _stepX, _h - (2 * _stepY)],               // sol
-                [_left + _w - _stepX, _top + _stepY, _stepX, _h - (2 * _stepY)]  // sag
-            ];
+            } forEach _strips;
         };
 
         missionNamespace setVariable ["TAC_crack_ctrls", _controls];
@@ -214,8 +232,18 @@ if (!isNull _display && {_vignette > 0} && {!_useTexture}) then {
 
     if (!_holding) then {
         for "_j" from 0 to (_layers - 1) do {
-            private _t = (_j + 0.5) / _layers;
-            private _alpha = _vignette * (((1 - _t) ^ 2) * (1 + (2 * _t)));
+            // Halka: bandin orta noktasindaki alfa. Katman: birikimli alfa (toplam tam olarak hedef profil olsun)
+            private _alpha = if (_rings) then {
+                private _t = (_j + 0.5) / _layers;
+                _vignette * (((1 - _t) ^ 2) * (1 + (2 * _t)))
+            } else {
+                private _t0 = _j / _layers;
+                private _t1 = (_j + 1) / _layers;
+                private _a0 = _vignette * (((1 - _t0) ^ 2) * (1 + (2 * _t0)));
+                private _a1 = _vignette * (((1 - _t1) ^ 2) * (1 + (2 * _t1)));
+
+                1 - ((1 - _a0) / (1 - _a1))
+            };
 
             for "_k" from 0 to 3 do {
                 private _control = _controls select ((_j * 4) + _k);
