@@ -10,6 +10,7 @@
     MRBS, kir ve yağ duyarlılığı silaha özgüdür (TAC_fnc_wpnProfile): M4 ~3600, AK ~5000, M240 ~2900,
     M60 ~850... Temiz, yağlı, yeni silahta p = 1/MRBS (örn. M4'te atış başına ~%0.028).
     Genel ölçek (TAC_wpn_jamScale) 1 = gerçek; oyunu zorlaştırmak için artırılabilir.
+    Gevşek yüklenmiş kutu şarjör (kapasiteden 1 - 2 mermi az) ihtimali ~%12 - %19 azaltır (TAC_fnc_wpnUnderload, ayarlı).
 
     Parametreler:
         0: ARRAY  - silah durumu (TAC_fnc_wpnGetState)
@@ -30,4 +31,7 @@ private _mult = 1
     + (_lubeSens * 10 * ((((30 - _lube) max 0) / 30) ^ 2))
     + (6 * (((_wear / (TAC_wpn_wearLife max 1)) min 1.5) ^ 3));
 
-((1 / (_mrbs max 1)) * _mult * _env * TAC_wpn_jamScale) min 0.25
+// Gevsek yuklenmis kutu sarjor (30 yerine 29 / 28): daha az besleme sikismasi (TAC_fnc_wpnUnderload)
+private _underload = ([_state, _weapon] call TAC_fnc_wpnUnderload) select 0;
+
+((1 / (_mrbs max 1)) * _mult * _env * TAC_wpn_jamScale * (1 - _underload)) min 0.25

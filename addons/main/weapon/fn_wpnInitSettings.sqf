@@ -68,6 +68,24 @@ private _category = ["TAC - Gerçekçilik Paketi", "Silah bakım ve arıza"];
 ] call CBA_settings_fnc_init;
 
 [
+    "TAC_wpn_underload",
+    "CHECKBOX",
+    ["Gevşek şarjör: daha az arıza", "Açıksa kutu şarjör kapasitesinden 1 - 2 mermi eksik yüklenirse (30 yerine 29 / 28; bantlı çift şarjörde orantılı) besleme sıkışması ihtimali azalır. GreenMag ile şarjörü boşaltıp 28 doldurabilirsin. Kayışlı MG'de etkisizdir."],
+    _category,
+    true,
+    true
+] call CBA_settings_fnc_init;
+
+[
+    "TAC_wpn_underloadBonus",
+    "SLIDER",
+    ["Gevşek şarjör: arıza azalması (%)", "Kapasiteden 1 mermi eksik yüklü şarjörde arıza ihtimali bu kadar % azalır; 2 mermi eksikte yaklaşık 1.6 katı. Küçük ama fark edilir: varsayılan 12 (1 mermi %12, 2 mermi %19). 0 = etkisiz."],
+    _category,
+    [0, 50, 12, 0],
+    true
+] call CBA_settings_fnc_init;
+
+[
     "TAC_wpn_jamCooldown",
     "SLIDER",
     ["Arızalar arası asgari atış", "Bu sistemden çıkan iki arıza arasında en az bu kadar atış olur (kirli silahta peş peşe tutukluk zinciri engellenir). 0 = kapalı. ACE'nin kendi ısı arızası bundan bağımsızdır."],

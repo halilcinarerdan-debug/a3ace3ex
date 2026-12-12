@@ -35,6 +35,7 @@ class weapon
     class wpnGetState {};
     class wpnEnvFactor {};
     class wpnJamChance {};
+    class wpnUnderload {};
     class wpnProfile {};
     class wpnParseMrbsTable {};
     class wpnParseMgTable {};

@@ -55,6 +55,13 @@ _cat params ["_catName", "_dirtMult", "", "_isMG"];
 
 private _state = [_unit, _weapon] call TAC_fnc_wpnGetState;
 
+// Yukleme kaydi yoksa (oturum basinda takili sarjor): ilk atista, atis oncesi mermi sayisi = simdiki + 1
+if ((_state param [11, []]) isEqualTo [] && {(currentWeapon _unit) isEqualTo _weapon}) then {
+    private _cap = getNumber (configFile >> "CfgMagazines" >> (currentMagazine _unit) >> "count");
+
+    if (_cap > 0) then {_state set [11, [_cap, (_unit ammo _weapon) + 1]]};
+};
+
 private _env = [_unit] call TAC_fnc_wpnEnvFactor;
 private _accel = if (TAC_wpn_testMode) then {TAC_wpn_testMult} else {1};
 
