@@ -26,11 +26,21 @@ if (!TAC_rkt_enabled) exitWith {false};
 private _weapon = currentWeapon _unit;
 
 if (_weapon isEqualTo "" || {!(_weapon isEqualTo (secondaryWeapon _unit))} || {(_unit ammo _weapon) < 1}) exitWith {false};
+// Son tetik denemesinin sonucu (incele kartinda "Son tetik denemesi" olarak gosterilir): kod + zaman
+private _why = {
+    params ["_code"];
+    _unit setVariable ["TAC_rkt_why", _code];
+    _unit setVariable ["TAC_rkt_whyT", time];
+};
+
 if (
     !isNil "ace_safemode_fnc_getWeaponSafety"
     && {["ace_safemode"] call ace_common_fnc_isModLoaded}
     && {[_unit, _weapon, currentMuzzle _unit] call ace_safemode_fnc_getWeaponSafety}
-) exitWith {false};
+) exitWith {
+    ["emniyet"] call _why;
+    false
+};
 
 private _state = [_unit, _weapon] call TAC_fnc_rktGetState;
 
@@ -41,10 +51,14 @@ missionNamespace setVariable ["TAC_rkt_blockPrep", false];
 
 if (TAC_rkt_prepare && {!([_unit, _weapon] call TAC_fnc_rktIsReady)}) exitWith {
     missionNamespace setVariable ["TAC_rkt_blockPrep", true];
+    ["hazirlik"] call _why;
     true
 };
 
-if !(_unit call CBA_fnc_canUseWeapon) exitWith {false};
+if !(_unit call CBA_fnc_canUseWeapon) exitWith {
+    ["kullanamaz"] call _why;
+    false
+};
 
 // Guduml firlatici: pil ve sogutma (hazirlik yapilmis olsa bile).
 private _guidedBlock = false;
@@ -53,6 +67,7 @@ if (TAC_rkt_guided && {(([_weapon] call TAC_fnc_rktProfile) select 0) isEqualTo 
     private _reason = [_state] call TAC_fnc_rktGuidedCheck;
 
     _guidedBlock = !(_reason isEqualTo "");
+    if (_guidedBlock) then {[_reason] call _why};
 
     if (_guidedBlock && {TAC_rkt_debug}) then {
         systemChat format ["[TAC roket] guduml: atis engellendi | neden: %1", _reason];
@@ -100,4 +115,7 @@ if !(_state select 1) then {
     };
 };
 
-_state select 2
+private _misfire = _state select 2;
+[["serbest", "zar"] select _misfire] call _why;
+
+_misfire

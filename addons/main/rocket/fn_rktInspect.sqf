@@ -6,7 +6,9 @@
     Config'ten okunur (RHS / CUP / vanilla fark etmez): tür, yüklü mühimmat, başlık türü (warheadName),
     emniyet / silahlanma mesafesi (fuseDistance), etki alanı (indirectHitRange), ACE geri tepme alanı
     (ace_overpressure_range varsa). Tüp durumu sözlü (yeni gibi / kullanılmış / yıpranmış). Ateşlenmeme
-    bekleme durumu ("bekle ~N sn" / "mühimmat çıkarılabilir"). Silahçıya ihtimal ve atış sayısı da yazılır.
+    bekleme durumu ("bekle ~N sn" / "mühimmat çıkarılabilir"). "Son tetik denemesi": tetik atışı neden engelledi
+    (ACE emniyeti, hazırlık, güdümlü güç / pil / soğutma, ateşlenmeme zarı, engel yok); gizli tetik eylemi yerinde mi.
+    Silahçıya ihtimal ve atış sayısı da yazılır.
 
     Parametreler:
         0: OBJECT - oyuncu birimi
@@ -81,6 +83,30 @@ if (TAC_rkt_prepare && {(_unit ammo _weapon) > 0}) then {
         _lines pushBack format ["Prosedür: %1 adım tamamlandı", _state param [10, 0]];
     };
 };
+
+// Tetik teshisi: son tetik denemesinde atisi ne engelledi (ya da engel yok) + gizli tetik eylemi yerinde mi
+private _whyCode = _unit getVariable ["TAC_rkt_why", ""];
+
+if !(_whyCode isEqualTo "") then {
+    private _whyAge = round (time - (_unit getVariable ["TAC_rkt_whyT", time]));
+    private _whyText = switch (_whyCode) do {
+        case "emniyet": {"ACE emniyeti AÇIK: silah emniyette, ateşlenmez (emniyeti kapat)"};
+        case "hazirlik": {"hazırlık yapılmamış ya da geçersiz (mühimmat / fırlatıcı değişti): Atışa hazırla"};
+        case "kullanamaz": {"silah şu an kullanılamıyor (bilinçsiz, teslim, araçta...)"};
+        case "guc": {"güdümlü sistem kapalı (güç yok): Atışa hazırla"};
+        case "pil": {"güdümlü pil boş: pili değiştir, yeniden hazırla"};
+        case "sogutma": {"arayıcı henüz soğumadı: bekle"};
+        case "isindi": {"soğutucu süresi bitti (arayıcı ısındı): yeniden hazırla"};
+        case "zar": {"ateşlenmeme (zar): tetik yalnızca tık verir; bekleme sonrası mühimmatı çıkar"};
+        case "serbest": {"engel yok: atış serbest"};
+        default {_whyCode};
+    };
+
+    _lines pushBack format ["Son tetik denemesi (%1 sn önce): %2", _whyAge, _whyText];
+};
+
+// Gizli tetik eylemi (ACE DefaultAction) yerinde mi; kayipsa burada yeniden kurulur
+_lines pushBack format ["Tetik engeli eylemi: %1", ["KAYIPTI, yeniden kuruldu", "yerinde"] select ([_unit] call TAC_fnc_actionEnsure)];
 
 // Zar tetik cekilmeden de atilir (kosul degerlendirilince): sonuc, bekleme baslamadan (state[3] = 0) gosterilmez
 if (_misfire && {_pendingUntil > 0}) then {
