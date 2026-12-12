@@ -22,6 +22,7 @@ class weapon
     class hitWeaponSeg {};
     class hitWeaponHit {};
     class hitDisable {};
+    class hitIsBullet {};
     class hitBrokenTake {};
     class hitTest {};
     class wpnBrokenCheck {};

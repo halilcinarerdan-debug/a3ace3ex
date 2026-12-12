@@ -32,7 +32,7 @@ private _weapon = currentWeapon _unit;
 
 if (_weapon isEqualTo "" || {!(_weapon in [primaryWeapon _unit, handgunWeapon _unit])}) exitWith {"atlandi: elde birincil silah / tabanca yok" call _dbg};
 if (([_weapon] call TAC_fnc_wpnCategory) isEqualTo []) exitWith {"atlandi: silah takip edilmiyor" call _dbg};
-if !((toLower (getText (configFile >> "CfgAmmo" >> _ammo >> "simulation"))) isEqualTo "shotbullet") exitWith {"atlandi: mermi turu kursun degil" call _dbg};
+if !([_ammo] call TAC_fnc_hitIsBullet) exitWith {"atlandi: mermi turu kursun degil (ya da ACE parcacik / frag)" call _dbg};
 
 private _vn = vectorNormalized _vel;
 if ((vectorMagnitude _vel) < 50) exitWith {"atlandi: mermi hizi < 50 m/s" call _dbg};

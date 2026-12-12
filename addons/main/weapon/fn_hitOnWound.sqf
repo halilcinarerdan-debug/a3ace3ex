@@ -64,7 +64,9 @@ if (TAC_hit_tunnel) then {
     [TAC_hit_tunnelTime * 1.7, 1, false, TAC_hit_tunnelBlur, 1, false, TAC_hit_vignette / 100] call TAC_fnc_crackStart;
 };
 
-// 2) Silah isabeti
+// 2) Silah isabeti: yalnizca GERCEK mermi (ACE frag / spall parcaciklari silahi dusurmez; vignette / tunel yine gelir)
+if !([_ammo] call TAC_fnc_hitIsBullet) exitWith {};
+
 if (!TAC_hit_enabled || {TAC_hit_detect == 1} || {!_arm} || {!TAC_hit_unusable && {!TAC_hit_drop}}) exitWith {};
 if (time < (_unit getVariable ["TAC_hit_next", 0])) exitWith {};
 

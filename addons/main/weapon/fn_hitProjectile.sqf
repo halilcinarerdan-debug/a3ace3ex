@@ -24,7 +24,7 @@ private _vv = _v vectorDotProduct _v;
 
 if (_vv < 2500) exitWith {};   // < 50 m/s
 
-if !((toLower (getText (configFile >> "CfgAmmo" >> typeOf _projectile >> "simulation"))) isEqualTo "shotbullet") exitWith {};
+if !([typeOf _projectile] call TAC_fnc_hitIsBullet) exitWith {};
 
 private _p = getPosASL _projectile;
 private _shooter = (getShotParents _projectile) param [1, objNull];
