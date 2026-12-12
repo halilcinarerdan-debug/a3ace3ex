@@ -20,8 +20,8 @@ class CfgPatches
         requiredVersion = 0.1;
         requiredAddons[] = {"cba_main", "ace_main", "ace_common", "ace_interact_menu", "ace_overheating"};
         version = 0.45;
-        versionStr = "0.45.8";
-        versionAr[] = {0,45,8};
+        versionStr = "0.45.9";
+        versionAr[] = {0,45,9};
     };
 };
 

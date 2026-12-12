@@ -72,15 +72,6 @@ private _lines = [
     format ["Son arıza: %1", _lastText]
 ];
 
-// Gevsek yuklenmis sarjor: gozle gorulebilir
-([_state, _weapon] call TAC_fnc_wpnUnderload) params ["_underload", "_underCap", "_underCount"];
-
-if (_underload > 0) then {
-    _lines pushBack format ["Şarjör: %1 / %2 mermi yüklenmişti (gevşek: yay rahat, besleme arızası ~%%%3 daha az)", _underCount, _underCap, round (_underload * 100)];
-} else {
-    if (_underCap > 0) then {_lines pushBack format ["Şarjör: %1 / %2 mermi yüklenmişti", _underCount, _underCap]};
-};
-
 if (_state param [10, false]) then {
     _lines pushBack "<t color='#ff6a5a'>HASARLI: isabet aldı, kullanılamaz (silahçı parça değişimi gerekir)</t>";
 };
