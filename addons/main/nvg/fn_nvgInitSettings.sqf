@@ -87,7 +87,7 @@ private _category = ["TAC - Gerçekçilik Paketi", "NVG Pili"];
     "SLIDER",
     ["1 pil saati = kaç gerçek dakika", "Tüketim hızı. 1 = 1 pil saati 1 gerçek dakikada biter. Pil ömrü (dk) = pil saati * bu değer."],
     _category,
-    [0.1, 60, 1, 1],
+    [0.1, 60, 60, 1],
     true
 ] call CBA_settings_fnc_init;
 

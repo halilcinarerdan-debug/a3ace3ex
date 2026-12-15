@@ -37,7 +37,7 @@ private _refresh = {call TAC_fnc_recoilRefresh};
     "SLIDER",
     ["Genel ölçek", "Tüm kategori çarpanlarına uygulanan ek ölçek. 1 = olduğu gibi."],
     _category,
-    [0.1, 5, 1, 2],
+    [0.1, 5, 1.27, 2],
     true,
     _refresh
 ] call CBA_settings_fnc_init;
@@ -58,6 +58,16 @@ private _refresh = {call TAC_fnc_recoilRefresh};
     ["Recoil güçlendirme (tavandan SONRA çarpan)", "Kategori çarpanı ve 'Maksimum çarpan' (tavan) uygulandıktan SONRA tüm silahların (tabanca hariç, aşağıdaki seçeneğe göre) çarpanı bu sayıyla çarpılır; yani tavana takılmadan recoil'i genel olarak artırır. 1 = değişmez. Üst sınır 'Sert tavan'dır."],
     _category,
     [0.5, 30, 1.5, 2],
+    true,
+    _refresh
+] call CBA_settings_fnc_init;
+
+[
+    "TAC_recoil_kickBackLimit",
+    "SLIDER",
+    ["Silah geri gitme sınırı (kameraya girme)", "Silah modelinin omuza / kameraya geri gitme miktarı (config kickBack) x recoil çarpanı bu değeri geçmesin; geçerse o silahın çarpanı düşürülür (taban recoil'in altına inmez). Ağır silahlarda (örn. FN FAL) silah kameranın içine giriyorsa değeri düşür; 0 = sınır yok. Küçük silahlarda etkisizdir."],
+    _category,
+    [0, 1, 0.1, 3],
     true,
     _refresh
 ] call CBA_settings_fnc_init;
@@ -111,7 +121,7 @@ private _boostCats = [
     "SLIDER",
     ["Atış sarsıntısı: güç", "Kamera sarsıntısının gücü (kategoriye göre x0.7 - x2 ölçeklenir; SMG 0.7, AR 1, AK 1.3, ağır 1.6, aşırı 2). Üst sınır yoktur: yüksek değerlerde nişan almak zorlaşır. İstemci ayarı."],
     _category,
-    [0, 60, 5, 1],
+    [0, 60, 0.8, 1],
     false
 ] call CBA_settings_fnc_init;
 
@@ -170,7 +180,7 @@ private _multipliers = [
     ["TAC_recoil_m1", "Çarpan 1: Tabanca / PDW", 1.2],
     ["TAC_recoil_m2", "Çarpan 2: Hafif (5.56 / 5.45)", 1.5],
     ["TAC_recoil_m3", "Çarpan 3: Orta (7.62x39 / 6.5)", 1.9],
-    ["TAC_recoil_m4", "Çarpan 4: Ağır (7.62x51 / 7.62x54R)", 2.4],
+    ["TAC_recoil_m4", "Çarpan 4: Ağır (7.62x51 / 7.62x54R)", 1.96],
     ["TAC_recoil_m5", "Çarpan 5: Aşırı (.338 / .50)", 2.9]
 ];
 

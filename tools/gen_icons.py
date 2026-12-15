@@ -225,20 +225,6 @@ def spare_parts():
     ic.finish('spare_parts', wear=1.0)
 
 
-def lens_cloth():
-    ic = Icon(4)
-    ic.part(ic.rrect(36, 82, 214, 194, 7), (88, 100, 110), 0.7, 2.5, 0.8)
-    ic.part(ic.rrect(50, 66, 226, 176, 7), (112, 126, 136), 0.8, 2.5, 0.8)
-    # kat izi ve kivrimlar
-    ic.recess(ic.mask(lambda d: d.line([138 * S, 70 * S, 138 * S, 172 * S], fill=255, width=int(3 * S))), 0.3, 1.5)
-    for (x0, y0, x1, y1) in ((60, 100, 130, 108), (150, 126, 218, 136), (70, 150, 120, 158)):
-        ic.recess(ic.mask(lambda d, a=(x0, y0, x1, y1): d.line([a[0] * S, a[1] * S, a[2] * S, a[3] * S], fill=255, width=int(2 * S))), 0.14, 2.0)
-    ic.stitch([(58, 74), (218, 74), (218, 168), (58, 168)], color=(196, 206, 214), closed=True, a=0.6)
-    ic.part(ic.rrect(156, 140, 206, 158, 2), (56, 62, 58), 0.15, 0.8, 0.5)
-    ic.text((181, 149), 'LENS', 10, (204, 208, 196, 255), FM)
-    ic.finish('lens_cloth', wear=0.7)
-
-
 def oil():
     ic = Icon(5)
     ic.cyl(76, 108, 180, 226, (104, 56, 18), 1.0, True, 12, 0.3)         # govde (kehribar cam)
@@ -338,7 +324,6 @@ if __name__ == '__main__':
         for pc in (100, 75, 50, 25, 10):
             battery('%s_%d' % (tag, pc), lith, pc)
     battery('nvg_dead', False, 0, dead=True)
-    lens_cloth()
     oil()
     cleaning_kit()
     spare_parts()

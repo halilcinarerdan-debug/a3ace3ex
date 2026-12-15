@@ -32,13 +32,5 @@ private _time = (_cat select 2) * TAC_wpn_cleanTimeMult;
     _state set [1, (_state select 1) min 12];
     _state set [3, 0];
 
-    // Tam temizlikte optik lensi de silinir.
-    if (_weapon isEqualTo (primaryWeapon _unit)) then {
-        private _optState = [_unit, _weapon] call TAC_fnc_optGetState;
-
-        _optState set [0, 0];
-        _optState set [1, (_optState select 1) min 5];
-    };
-
     [format ["%1 temizlendi.", getText (configFile >> "CfgWeapons" >> _weapon >> "displayName")]] call ace_common_fnc_displayTextStructured;
 }, [_weapon], "clean"] call TAC_fnc_wpnRun;

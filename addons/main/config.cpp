@@ -15,13 +15,13 @@ class CfgPatches
         author = "TAC";
         url = "";
         units[] = {};
-        weapons[] = {"TAC_NVGBattery", "TAC_NVGBattery_Lithium", "TAC_NVGBattery_p75", "TAC_NVGBattery_p50", "TAC_NVGBattery_p25", "TAC_NVGBattery_p10", "TAC_NVGBattery_Lithium_p75", "TAC_NVGBattery_Lithium_p50", "TAC_NVGBattery_Lithium_p25", "TAC_NVGBattery_Lithium_p10", "TAC_NVGBattery_Dead", "TAC_WeaponCleaningKit", "TAC_WeaponOil", "TAC_WeaponSpareParts", "TAC_HeatGlove", "TAC_LensCloth", "TAC_MissileBattery"};
+        weapons[] = {"TAC_NVGBattery", "TAC_NVGBattery_Lithium", "TAC_NVGBattery_p75", "TAC_NVGBattery_p50", "TAC_NVGBattery_p25", "TAC_NVGBattery_p10", "TAC_NVGBattery_Lithium_p75", "TAC_NVGBattery_Lithium_p50", "TAC_NVGBattery_Lithium_p25", "TAC_NVGBattery_Lithium_p10", "TAC_NVGBattery_Dead", "TAC_WeaponCleaningKit", "TAC_WeaponOil", "TAC_WeaponSpareParts", "TAC_HeatGlove", "TAC_MissileBattery"};
         magazines[] = {"TAC_SpareBarrel_Light", "TAC_SpareBarrel_Heavy"};
         requiredVersion = 0.1;
         requiredAddons[] = {"cba_main", "ace_main", "ace_common", "ace_interact_menu", "ace_overheating"};
-        version = 0.45;
-        versionStr = "0.45.9";
-        versionAr[] = {0,45,9};
+        version = 0.46;
+        versionStr = "0.46.0";
+        versionAr[] = {0,46,0};
     };
 };
 
@@ -89,9 +89,6 @@ class CfgFunctions
         // 7. Makineli tufek: gercekci yedek namlu + sicak namlu yanigi
         #include "mg\CfgFunctions.hpp"
 
-        // 8. Optik: bugulanma ve kirlenme
-        #include "optic\CfgFunctions.hpp"
-
         // 9. Roketatar / fuze: ateslenmeme, bekleme, muhimmat cikarma
         #include "rocket\CfgFunctions.hpp"
 
@@ -121,8 +118,6 @@ class CfgWeapons
     // 7. Makineli tufek: yedek namlu atamalari + isi eldiveni
     #include "mg\CfgWeapons.hpp"
 
-    // 8. Optik: lens bezi
-    #include "optic\CfgWeapons.hpp"
 
     // 9. Roketatar: gudumlu fuze pili
     #include "rocket\CfgWeapons.hpp"

@@ -51,7 +51,7 @@ private _category = ["TAC - Gerçekçilik Paketi", "Ölüm ve yaralı ekranı"];
     "SLIDER",
     ["Ani kararma: kararma hızı (sn)", "Ekranın ve sesin tam kararıp kesilmesi için geçen süre (0.05 = neredeyse anında). İstemci ayarı."],
     _category,
-    [0.01, 1, 0.05, 2],
+    [0.01, 1, 0.01, 2],
     false
 ] call CBA_settings_fnc_init;
 
@@ -60,7 +60,7 @@ private _category = ["TAC - Gerçekçilik Paketi", "Ölüm ve yaralı ekranı"];
     "SLIDER",
     ["Ölünce: tam karanlıkta kalma (sn)", "Öldüğünde ekranın tam siyah ve seslerin kesik kaldığı süre; sonra ölüm ekranına geçer. Yeniden doğunca efekt yine yumuşakça söner. 0 = hiç beklemeden ölüm ekranı. İstemci ayarı."],
     _category,
-    [0, 60, 4, 1],
+    [0, 60, 0, 1],
     false
 ] call CBA_settings_fnc_init;
 
@@ -69,7 +69,7 @@ private _category = ["TAC - Gerçekçilik Paketi", "Ölüm ve yaralı ekranı"];
     "SLIDER",
     ["Yere düşünce (revive): tam karanlıkta kalma (sn)", "Revive'de yere düştüğünde ekranın tam siyah ve seslerin kesik kaldığı süre; sonra yaralı ekranına geçer. Kaldırılırsan beklemeden söner. İstemci ayarı."],
     _category,
-    [0, 60, 1.5, 1],
+    [0, 60, 0, 1],
     false
 ] call CBA_settings_fnc_init;
 
@@ -87,7 +87,7 @@ private _category = ["TAC - Gerçekçilik Paketi", "Ölüm ve yaralı ekranı"];
     "SLIDER",
     ["Sesleri kısma oranı (%)", "Ani kararma bittikten sonra (ya da ani kararma kapalıysa) sesler bu oranda kısık kalır; 100 = sesler tamamen kesilir. ACE'nin kulak sistemiyle uyumludur (en düşük ses ayarı geçerli). İstemci ayarı."],
     _category,
-    [0, 100, 90, 0],
+    [0, 100, 100, 0],
     false
 ] call CBA_settings_fnc_init;
 
@@ -96,7 +96,7 @@ private _category = ["TAC - Gerçekçilik Paketi", "Ölüm ve yaralı ekranı"];
     "SLIDER",
     ["Bulanıklık", "Efektteki ekran bulanıklığı. İstemci ayarı."],
     _category,
-    [0, 6, 1.6, 1],
+    [0, 6, 6, 1],
     false
 ] call CBA_settings_fnc_init;
 
@@ -105,7 +105,7 @@ private _category = ["TAC - Gerçekçilik Paketi", "Ölüm ve yaralı ekranı"];
     "SLIDER",
     ["Renk solması (%)", "100 = ekran tamamen siyah-beyaz. İstemci ayarı."],
     _category,
-    [0, 100, 75, 0],
+    [0, 100, 100, 0],
     false
 ] call CBA_settings_fnc_init;
 
@@ -114,7 +114,7 @@ private _category = ["TAC - Gerçekçilik Paketi", "Ölüm ve yaralı ekranı"];
     "SLIDER",
     ["Ölünce: kararma (%)", "Ani kararmanın ve bekleme süresinin ardından ÖLÜM ekranında ekranın ne kadar karardığı (100 = simsiyah kalır). Yere düşünce (revive) için ayrı ayar vardır. İstemci ayarı."],
     _category,
-    [0, 100, 55, 0],
+    [0, 100, 100, 0],
     false
 ] call CBA_settings_fnc_init;
 
@@ -132,7 +132,7 @@ private _category = ["TAC - Gerçekçilik Paketi", "Ölüm ve yaralı ekranı"];
     "SLIDER",
     ["Efektin gelme süresi (sn)", "Ani kararma kapalıysa efektin tam şiddete ulaşma süresi; açıksa tam karanlıktan ölüm / yaralı ekranına geçiş süresi. İstemci ayarı."],
     _category,
-    [0.1, 8, 1.8, 1],
+    [0.1, 8, 0.1, 1],
     false
 ] call CBA_settings_fnc_init;
 
@@ -141,7 +141,7 @@ private _category = ["TAC - Gerçekçilik Paketi", "Ölüm ve yaralı ekranı"];
     "SLIDER",
     ["Yeniden doğunca sönme süresi (sn)", "Yeniden doğduktan sonra ölüm efektinin ve seslerin yumuşakça normale dönme süresi (efekt yeniden doğunca kesilmez). İstemci ayarı."],
     _category,
-    [0.5, 20, 6, 1],
+    [0.5, 20, 10.0208, 4],
     false
 ] call CBA_settings_fnc_init;
 
@@ -150,6 +150,6 @@ private _category = ["TAC - Gerçekçilik Paketi", "Ölüm ve yaralı ekranı"];
     "SLIDER",
     ["Kaldırılınca sönme süresi (sn)", "Revive ile kalkınca efektin yumuşakça sönme süresi. İstemci ayarı."],
     _category,
-    [0.5, 20, 3.5, 1],
+    [0.5, 20, 2.5, 1],
     false
 ] call CBA_settings_fnc_init;

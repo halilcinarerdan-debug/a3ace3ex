@@ -77,7 +77,7 @@ private _category = ["TAC - Gerçekçilik Paketi", "Taktiksel Not Defteri"];
     "CHECKBOX",
     ["Ölünce notlar silinsin", "Açıksa yeniden doğan oyuncunun not defteri boş başlar."],
     _category,
-    false,
+    true,
     true
 ] call CBA_settings_fnc_init;
 

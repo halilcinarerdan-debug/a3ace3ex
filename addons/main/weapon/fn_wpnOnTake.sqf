@@ -5,10 +5,9 @@
     Oyuncu bir silahı yerden / kutudan / araçtan / cesetten alınca, kayıtlı durum varsa (kaptan ya da yedek genel
     listeden, TAC_fnc_stashPop) devralınır:
       - bakım durumu (kir / yağ / aşınma / arıza geçmişi / MG besleme hazırlığı ve ilerlemesi)
-      - optik durumu (lens buğusu / kiri)
       - ACE namlu sıcaklığı: bırakıldığı andaki sıcaklık, geçen süre için ACE'nin soğuma hesabıyla (ambient
         sıcaklığa kadar) soğutulup silahı alan birime yazılır
-    Kayıt yoksa (arsenal, yeni silah) ve oyuncu o sınıftan başka silah taşımıyorsa kalıntı bakım / optik kaydı
+    Kayıt yoksa (arsenal, yeni silah) ve oyuncu o sınıftan başka silah taşımıyorsa kalıntı bakım kaydı
     silinir (sıfırdan başlar).
 
     Parametreler: Take olayı: [unit, container, item]
@@ -23,7 +22,6 @@ private _key = toLower _item;
 private _payload = [_container, _unit, "w:" + _key] call TAC_fnc_stashPop;
 
 private _all = _unit getVariable "TAC_wpn_state";
-private _optAll = _unit getVariable "TAC_opt_state";
 
 // Hasar yedek defteri: normal kayit kaybolsa bile hasarli silah hasarli kalir
 private _inherited = !(_payload isEqualTo []) && {((_payload select 0) param [10, false])};
@@ -41,12 +39,11 @@ if (_payload isEqualTo []) exitWith {
     } else {
         if (({(toLower _x) isEqualTo _key} count (weapons _unit)) <= 1) then {
             if (!isNil "_all") then {_all deleteAt _key};
-            if (!isNil "_optAll") then {_optAll deleteAt _key};
         };
     };
 };
 
-_payload params ["_state", "_optState", "_heat"];
+_payload params ["_state", "", "_heat"];
 
 if (!(_state isEqualTo [])) then {
     if (isNil "_all") then {
@@ -58,15 +55,6 @@ if (!(_state isEqualTo [])) then {
 
     // Normal kayitta hasar yok ama yedek defterde var: hasarli yap
     if (_brokenFromReg) then {_state set [10, true]};
-};
-
-if (!(_optState isEqualTo [])) then {
-    if (isNil "_optAll") then {
-        _optAll = createHashMap;
-        _unit setVariable ["TAC_opt_state", _optAll];
-    };
-
-    _optAll set [_key, _optState];
 };
 
 _heat params ["_temp", "_putTime"];
@@ -84,10 +72,10 @@ if (_temp > -999 && {!isNil "ace_overheating_fnc_calculateCooling"} && {!isNil "
     _unit setVariable ["ace_overheating_trackedWeapons", _tracked];
 
     if (TAC_wpn_debug) then {
-        systemChat format ["[TAC silah] ALINDI %1 | devralindi: bakim %2 | optik %3 | namlu %4 C -> %5 C (%6 sn sonra)", _item, !(_state isEqualTo []), !(_optState isEqualTo []), round _temp, round _cooled, round _elapsed];
+        systemChat format ["[TAC silah] ALINDI %1 | devralindi: bakim %2 | namlu %3 C -> %4 C (%5 sn sonra)", _item, !(_state isEqualTo []), round _temp, round _cooled, round _elapsed];
     };
 } else {
     if (TAC_wpn_debug) then {
-        systemChat format ["[TAC silah] ALINDI %1 | devralindi: bakim %2 | optik %3", _item, !(_state isEqualTo []), !(_optState isEqualTo [])];
+        systemChat format ["[TAC silah] ALINDI %1 | devralindi: bakim %2", _item, !(_state isEqualTo [])];
     };
 };

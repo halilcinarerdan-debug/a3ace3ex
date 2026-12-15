@@ -6,7 +6,6 @@
       1. Silah kategorisi (tüfek / MG / tabanca) takip ediliyor mu? Bomba, roket, fırlatıcı: atla.
       2. Kir artar:  oran/1000 x kategori çarpanı x ortam x susturucu (x yağ aşırıysa tozda 1.3)
          Yağ azalır: oran/1000.  Aşınma: +1 atış.  (Test modunda hepsi test çarpanıyla hızlanır.)
-      2b. Kapalı lensli optik takılıysa lens kiri de artar (TAC_fnc_optGetState).
       3. Arıza ihtimali (TAC_fnc_wpnJamChance) ile zar atılır. Arıza çıkarsa tür, nedene göre
          ağırlıklandırılır (kir -> besleme/çıkarma, düşük yağ ve aşınma -> kovan çıkarma, ufak sabit
          pay -> kusurlu mühimmat) ve ACE'nin arıza sistemine verilir. Silah, ACE'nin kendi
@@ -94,13 +93,6 @@ _state set [0, _dirt];
 _state set [1, _lube];
 _state set [2, _wear];
 _state set [3, _since];
-
-// Kapali lensli optikte atisla lens kirlenir (ortam carpani yagmur/toz icin aynidir).
-if (TAC_opt_enabled && {!(_optic isEqualTo "")} && {[_optic] call TAC_fnc_optIsSealed}) then {
-    private _optState = [_unit, _weapon] call TAC_fnc_optGetState;
-
-    _optState set [1, ((_optState select 1) + (TAC_opt_shotDirt * _env * _accel)) min 100];
-};
 
 // --- Ariza ------------------------------------------------------------------
 if (isNil "ace_overheating_fnc_jamWeapon") exitWith {};

@@ -27,7 +27,7 @@ private _category = ["TAC - Gerçekçilik Paketi", "Mermi yakın geçiş (crack)
     "SLIDER",
     ["Tetik mesafesi (m)", "Mermi kafaya bu mesafeden daha yakın geçerse efekt tetiklenir. 2-3 m önerilir."],
     _category,
-    [0.5, 10, 3, 1],
+    [0.5, 10, 10, 1],
     true
 ] call CBA_settings_fnc_init;
 
@@ -45,7 +45,7 @@ private _category = ["TAC - Gerçekçilik Paketi", "Mermi yakın geçiş (crack)
     "SLIDER",
     ["Efekt süresi (sn)", "Efektin toplam süresi (yaklaşık ilk %40'ı tam şiddet, kalanı sönümlenir)."],
     _category,
-    [0.5, 5, 1.6, 1],
+    [0.5, 5, 4, 1],
     true
 ] call CBA_settings_fnc_init;
 
@@ -54,7 +54,7 @@ private _category = ["TAC - Gerçekçilik Paketi", "Mermi yakın geçiş (crack)
     "SLIDER",
     ["Bulanıklık şiddeti", "Tam ekran bulanıklık (DynamicBlur). 0 = kapalı."],
     _category,
-    [0, 5, 2.5, 2],
+    [0, 5, 2, 2],
     true
 ] call CBA_settings_fnc_init;
 
@@ -63,7 +63,7 @@ private _category = ["TAC - Gerçekçilik Paketi", "Mermi yakın geçiş (crack)
     "SLIDER",
     ["Kenar kararması (vignette) şiddeti", "Ekran kenarlarının kararma yoğunluğu (0..1). 0 = kapalı."],
     _category,
-    [0, 1, 0.7, 2],
+    [0, 1, 1, 2],
     true
 ] call CBA_settings_fnc_init;
 
@@ -117,7 +117,7 @@ private _category = ["TAC - Gerçekçilik Paketi", "Mermi yakın geçiş (crack)
     "CHECKBOX",
     ["Efekt sırasında HUD'u kapat", "Efekt süresince tüm HUD öğeleri gizlenir, bitince eski haline döner."],
     _category,
-    true,
+    false,
     true
 ] call CBA_settings_fnc_init;
 
@@ -126,7 +126,7 @@ private _category = ["TAC - Gerçekçilik Paketi", "Mermi yakın geçiş (crack)
     "SLIDER",
     ["Bekleme süresi (sn)", "Efekt başladıktan sonra yenisinin tetiklenebilmesi için geçmesi gereken süre. Seri ateşte sürekli bulanıklığı önler."],
     _category,
-    [0, 15, 3, 1],
+    [0, 15, 4, 1],
     true
 ] call CBA_settings_fnc_init;
 
@@ -135,7 +135,7 @@ private _category = ["TAC - Gerçekçilik Paketi", "Mermi yakın geçiş (crack)
     "CHECKBOX",
     ["Dost atışı da tetiklesin", "Kapalıysa yalnızca düşman/tarafsız mermiler tetikler."],
     _category,
-    false,
+    true,
     true
 ] call CBA_settings_fnc_init;
 

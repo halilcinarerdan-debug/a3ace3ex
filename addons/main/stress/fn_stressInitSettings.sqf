@@ -27,7 +27,7 @@ private _category = ["TAC - Gerçekçilik Paketi", "Baskı altında sway"];
     "SLIDER",
     ["Maksimum sway çarpanı", "Stres seviyesi 1 iken sway'in kaç katına çıkacağı."],
     _category,
-    [1, 10, 3, 2],
+    [1, 10, 10, 2],
     true
 ] call CBA_settings_fnc_init;
 
@@ -45,7 +45,7 @@ private _category = ["TAC - Gerçekçilik Paketi", "Baskı altında sway"];
     "SLIDER",
     ["Mermi başına stres artışı", "Çok yakın bir geçişin ekleyeceği stres (0..1). Mesafe arttıkça etki azalır. 1 = tek mermi tavana çıkarır."],
     _category,
-    [0.05, 1, 0.3, 2],
+    [0.05, 1, 1, 2],
     true
 ] call CBA_settings_fnc_init;
 
@@ -72,7 +72,7 @@ private _category = ["TAC - Gerçekçilik Paketi", "Baskı altında sway"];
     "CHECKBOX",
     ["Dost atışı da stres yapsın", "Kapalıysa yalnızca düşman/tarafsız mermiler stres yükseltir."],
     _category,
-    false,
+    true,
     true
 ] call CBA_settings_fnc_init;
 

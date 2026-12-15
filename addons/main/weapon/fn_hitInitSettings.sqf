@@ -24,7 +24,7 @@ private _category = ["TAC - Gerçekçilik Paketi", "İsabet etkileri"];
     "LIST",
     ["Silah isabeti: algılama yöntemi", "Kol / el isabeti: kola isabet eden mermi silahı vurmuş sayılır. Silah nesnesi: mermi yolu elindeki silahın hacmine (namlu - dipçik doğrusu) çok yakın geçerse silah vurulmuş sayılır (silah mermiyi durdursa bile tetiklenir). İkisi birden."],
     _category,
-    [[0, 1, 2], ["Kol / el isabeti", "Silah nesnesine isabet (geometri)", "İkisi birden"], 1],
+    [[0, 1, 2], ["Kol / el isabeti", "Silah nesnesine isabet (geometri)", "İkisi birden"], 0],
     true
 ] call CBA_settings_fnc_init;
 
@@ -33,7 +33,7 @@ private _category = ["TAC - Gerçekçilik Paketi", "İsabet etkileri"];
     "SLIDER",
     ["Silah isabeti: silah nesnesi kalınlığı (cm)", "Silah nesnesine isabet yönteminde mermi yolunun silahın doğrusuna en fazla bu kadar yaklaşması isabet sayılır. Büyütmek silahı vurmayı kolaylaştırır."],
     _category,
-    [2, 40, 12, 0],
+    [2, 40, 2, 0],
     true
 ] call CBA_settings_fnc_init;
 
@@ -42,7 +42,7 @@ private _category = ["TAC - Gerçekçilik Paketi", "İsabet etkileri"];
     "LIST",
     ["Silah isabeti: hangi bölge", "Kol / el isabeti yöntemi için: silahın vurulmasına hangi vücut bölgelerine isabet yol açar: kol + el; kol + el + gövde; tüm vücut; yalnızca el (kol hariç: vanilla hasar modelinde eller bölgesi; ACE tıbbında el ayrı bölge olmadığı için kol sayılır). Silah nesnesi (geometri) yöntemini etkilemez."],
     _category,
-    [[0, 1, 2, 3], ["Kol + el", "Kol + el + gövde", "Tüm vücut", "Yalnızca el (kol hariç)"], 0],
+    [[0, 1, 2, 3], ["Kol + el", "Kol + el + gövde", "Tüm vücut", "Yalnızca el (kol hariç)"], 3],
     true
 ] call CBA_settings_fnc_init;
 

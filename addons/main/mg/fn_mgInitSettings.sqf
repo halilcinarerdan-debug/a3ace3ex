@@ -43,7 +43,7 @@ private _category = ["TAC - Gerçekçilik Paketi", "Makineli tüfek (namlu)"];
     "CHECKBOX",
     ["Besleme kapağı adımı", "Açıksa MG'ye şarjör / kayış takıldıktan sonra ACE self-menü > Silah Bakımı > 'Kayışı yerleştir, kapağı kapat' yapılmalı; yapılmazsa ilk atışta besleme arızası çıkar. (Silah bakım sistemi açık olmalı.)"],
     _category,
-    true,
+    false,
     true
 ] call CBA_settings_fnc_init;
 
