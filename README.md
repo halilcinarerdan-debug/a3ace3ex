@@ -723,6 +723,10 @@ CBA "TAC - Gerçekçilik Paketi > Recoil": **Recoil güçlendirme** (`TAC_recoil
 
 Güçlendirme varsayılan kategorileri değişti: **SMG / PDW (kat. 1), AR 5.56 (kat. 2) ve AK 7.62x39 (kat. 3) AÇIK; ağır kalibre 7.62x51 (kat. 4), .338 / .50 (kat. 5) ve tabanca KAPALI.** Üst sınırlar kaldırıldı: güçlendirme 30'a, sert tavan 100'e kadar. **Atış sarsıntısı** (`TAC_recoil_kick`, açık, istemci ayarı): her atışta `addCamShake [güç, süre, sıklık]` (`TAC_recoil_kickPower` 5, `TAC_recoil_kickTime` 0.4 sn, `TAC_recoil_kickFreq` 22; güç kategoriye göre SMG x0.7, AR x1, AK x1.3, ağır x1.6, aşırı x2); aynı kategori kutularını ve tabanca kuralını kullanır. Silahın kendi recoil'i sıfır / çok düşükse (başka mod kısıyorsa) recoil çarpanı 0 x N = 0 kaldığından sarsıntı yine de recoil hissi verir. Kamera sarsıntısı silahın nişan yönünü kaldırmaz (motorda piyade nişan yönünü doğrudan ayarlayan bir komut yok); yukarı tırmanma için `TAC_recoil_boost` gerekir.
 
+### 0.46.1: roket varsayılanları gerçek veriye yakın
+
+0.46.0'daki test değerleri geri alındı: `TAC_rkt_scale` 5 -> 1 (profil tablosundaki taban ihtimaller kullanılır: tek kullanımlık modern ~%1, eski / Doğu ~%2, RPG-7 tipi %2, modern omuz atarı %0.8, güdümlü %2.5; hepsi tahmin, yayımlanmış tek sayı yok), `TAC_rkt_dudChance` 7 -> 2 (hedefte patlamama; RPG-7 / M72 sınıfı mühimmatta gerçekte yaklaşık %1 - 3), `TAC_rkt_testChance` 0.777 -> 0 (test asgarisi kapalı). Daha sık arıza istersen `TAC_rkt_scale` değerini artır.
+
 ### 0.46.0: optik kirlenmesi kaldırıldı, varsayılanlar güncellendi, silah kameraya girmesin
 
 Yeni dal: `claude/tac-0-46-defaults`.

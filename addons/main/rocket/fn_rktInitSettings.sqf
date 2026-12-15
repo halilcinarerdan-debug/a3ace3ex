@@ -35,7 +35,7 @@ private _category = ["TAC - Gerçekçilik Paketi", "Roketatar / füze"];
     "SLIDER",
     ["Ateşlenmeme ölçeği", "1 = yerleşik taban oranlar (RPG-7 tipi %2, tek kullanımlık %1-2, modern omuz atarı %0.8, güdümlü %2.5, Panzerfaust %5). Oyunu zorlaştırmak için artır."],
     _category,
-    [0, 20, 5, 1],
+    [0, 20, 1, 1],
     true
 ] call CBA_settings_fnc_init;
 
@@ -44,7 +44,7 @@ private _category = ["TAC - Gerçekçilik Paketi", "Roketatar / füze"];
     "SLIDER",
     ["Hedefte patlamama ihtimali (%)", "Güdümsüz roketin hedefe çarpıp PATLAMAMA ihtimali (taban); nem, soğuk, sıcak gibi koşullar çarpar. Patlamayan mühimmat çarptığı yerde KALICI olarak yerde kalır (görev bitene veya Zeus silene kadar). 0 = kapalı."],
     _category,
-    [0, 20, 7, 1],
+    [0, 20, 2, 1],
     true
 ] call CBA_settings_fnc_init;
 
@@ -147,7 +147,7 @@ private _category = ["TAC - Gerçekçilik Paketi", "Roketatar / füze"];
     "SLIDER",
     ["Test: asgari ateşlenmeme ihtimali (%)", "Test için ateşlenmeme ihtimalini en az bu değere çeker (0 = kapalı). Tek kişilik testte 50-100 yap. Üretimde 0 bırak."],
     _category,
-    [0, 100, 0.777322, 4],
+    [0, 100, 0, 0],
     true
 ] call CBA_settings_fnc_init;
 
