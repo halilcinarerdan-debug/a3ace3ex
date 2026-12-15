@@ -38,7 +38,7 @@ private _handgun = handgunWeapon _unit;
 private _isPistol = !(_handgun isEqualTo "") && {(currentWeapon _unit) isEqualTo _handgun};
 
 // Ayni muhimmat + ayni silah turu zaten uygulandiysa cik (ayar degisince recoilRefresh onbellegi sifirlar).
-private _key = format ["%1|%2|%3", _ammo, _isPistol, currentWeapon _unit];
+private _key = format ["%1|%2", _ammo, _isPistol];
 if (_key isEqualTo (_unit getVariable ["TAC_recoil_ammo", "<yok>"])) exitWith {};
 _unit setVariable ["TAC_recoil_ammo", _key];
 
@@ -64,11 +64,9 @@ if (TAC_recoil_enabled && {!(_ammo isEqualTo "")}) then {
     };
 };
 
-// Silah modeli kameranin icine girmesin: cikarma (geri gitme / kickBack) x carpan sinirli (FN FAL gibi agir silahlar). Taban recoil'in altina inmez.
-if (_coef > 1 && {TAC_recoil_kickBackLimit > 0}) then {
-    private _kickBack = [currentWeapon _unit] call TAC_fnc_recoilKickBack;
-
-    if (_kickBack > 0) then {_coef = (_coef min (TAC_recoil_kickBackLimit / _kickBack)) max 1};
+// Silah modeli kameranin icine girmesin (FN FAL gibi agir silahlar): agir kalibrede (kategori 4 - 5) toplam carpan sinirli. Taban recoil'in altina inmez.
+if (_category >= 4 && {TAC_recoil_heavyMax > 0} && {_coef > TAC_recoil_heavyMax}) then {
+    _coef = TAC_recoil_heavyMax max 1;
 };
 
 // Tabancalara dokunma (ayara gore)

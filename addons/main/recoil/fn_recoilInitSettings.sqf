@@ -63,11 +63,11 @@ private _refresh = {call TAC_fnc_recoilRefresh};
 ] call CBA_settings_fnc_init;
 
 [
-    "TAC_recoil_kickBackLimit",
+    "TAC_recoil_heavyMax",
     "SLIDER",
-    ["Silah geri gitme sınırı (kameraya girme)", "Silah modelinin omuza / kameraya geri gitme miktarı (config kickBack) x recoil çarpanı bu değeri geçmesin; geçerse o silahın çarpanı düşürülür (taban recoil'in altına inmez). Ağır silahlarda (örn. FN FAL) silah kameranın içine giriyorsa değeri düşür; 0 = sınır yok. Küçük silahlarda etkisizdir."],
+    ["Ağır kalibre geri tepme sınırı (kameraya girme)", "Ağır kalibre (kategori 4: 7.62x51 / 7.62x54R, kategori 5: .338 / .50) silahların toplam recoil çarpanı bu değeri geçmesin. Çarpan silahın geri gitme hareketini de büyüttüğünden ağır silahlarda (örn. Western Sahara FN FAL) model kameranın içine girebilir; girerse değeri düşür (1 = taban recoil). 0 = sınır yok."],
     _category,
-    [0, 1, 0.1, 3],
+    [0, 5, 1.6, 2],
     true,
     _refresh
 ] call CBA_settings_fnc_init;

@@ -13,7 +13,6 @@ class recoil
     // Uygulama
     class recoilUpdate {};
     class recoilKick {};
-    class recoilKickBack {};
     class recoilRefresh {};
     class recoilAttach {};
 
