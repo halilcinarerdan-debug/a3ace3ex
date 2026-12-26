@@ -19,9 +19,9 @@ class CfgPatches
         magazines[] = {"TAC_SpareBarrel_Light", "TAC_SpareBarrel_Heavy"};
         requiredVersion = 0.1;
         requiredAddons[] = {"cba_main", "ace_main", "ace_common", "ace_interact_menu", "ace_overheating", "A3_Data_F", "A3_Weapons_F"};
-        version = 0.49;
-        versionStr = "0.49.1";
-        versionAr[] = {0,49,1};
+        version = 0.50;
+        versionStr = "0.50.0";
+        versionAr[] = {0,50,0};
     };
 };
 

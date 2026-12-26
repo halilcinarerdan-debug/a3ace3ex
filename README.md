@@ -723,6 +723,15 @@ CBA "TAC - Gerçekçilik Paketi > Recoil": **Recoil güçlendirme** (`TAC_recoil
 
 Güçlendirme varsayılan kategorileri değişti: **SMG / PDW (kat. 1), AR 5.56 (kat. 2) ve AK 7.62x39 (kat. 3) AÇIK; ağır kalibre 7.62x51 (kat. 4), .338 / .50 (kat. 5) ve tabanca KAPALI.** Üst sınırlar kaldırıldı: güçlendirme 30'a, sert tavan 100'e kadar. **Atış sarsıntısı** (`TAC_recoil_kick`, açık, istemci ayarı): her atışta `addCamShake [güç, süre, sıklık]` (`TAC_recoil_kickPower` 5, `TAC_recoil_kickTime` 0.4 sn, `TAC_recoil_kickFreq` 22; güç kategoriye göre SMG x0.7, AR x1, AK x1.3, ağır x1.6, aşırı x2); aynı kategori kutularını ve tabanca kuralını kullanır. Silahın kendi recoil'i sıfır / çok düşükse (başka mod kısıyorsa) recoil çarpanı 0 x N = 0 kaldığından sarsıntı yine de recoil hissi verir. Kamera sarsıntısı silahın nişan yönünü kaldırmaz (motorda piyade nişan yönünü doğrudan ayarlayan bir komut yok); yukarı tırmanma için `TAC_recoil_boost` gerekir.
 
+### 0.50.0: model parlaması için isteğe bağlı doku PBO'su (`addons/flash`, `tac_flash`)
+
+Yıldız şeklindeki parlama bir **proxy modeli** (MX: `\a3\data_f\proxies\muzzle_flash\muzzle_flash_rifle_mk20`), betikle / config ile gizlenemez. MX modelinden (`MX_F.p3d`) ve proxy dosyalarından okunan yollara göre neredeyse tüm tüfek / tabanca / MG / susturucu proxy'leri aynı iki dokuyu kullanıyor: `a3\data_f\proxies\muzzle_flash\data\muzzleflash_rifle_set01_front_ca.paa` ve `..._side_ca.paa`. Roket parlaması (`muzzleflash_rocket_set01_ca.paa`) ve eski set'ler (`muzzle_flash1/2/3`, `2x2`, GMG, GM6, XM25) etkilenmez.
+
+- Yeni ayrı PBO iskeleti `addons/flash/` (`$PBOPREFIX$` = `a3\data_f\proxies\muzzle_flash\data`, `config.cpp` yalnız `CfgPatches`, `README_KURULUM.txt`). İçine aynı adlı iki `.paa` konup paketlenince oyundaki dokuyu aynı yolda değiştirir.
+- Kaynak PNG'ler `assets/flash/` (`tools/gen_flash_tex.py` üretir): `seffaf/` (parlama tamamen yok) ve `kucuk_kivilcim/` (şeffaf zemin + birkaç küçük turuncu-beyaz nokta). `.paa`'ya Arma 3 Tools `ImageToPAA` ya da TexView 2 ile çevrilir.
+- İsteğe bağlı: PBO yüklenmezse oyunun parlaması aynen kalır (CBA ile açılıp kapanmaz). Oyunun aynı yoldaki dosyayı bizim PBO'dan alıp almadığı oyunda denenmeli.
+- `tac_main` kodu değişmedi (yalnız sürüm).
+
 ### 0.49.1: config.cpp'de fazladan `};` düzeltildi (derleme hatası)
 
 0.49.0'da `CfgWeapons >> Default` yamasından sonra fazladan bir `};` kalmıştı: `CfgWeapons` erken kapanıyor, sonraki `#include`'lar (NVG pili, bakım kiti, MG) dışarıda kalıp Mikero'da "inherit class 'CBA_MiscItem' does not exist / pbo_Make failed" veriyordu. Kaldırıldı. Ek: `config.cpp` ve tüm `.hpp` dosyaları için süslü / köşeli / normal parantez dengesi kontrolü yapıldı.
