@@ -40,3 +40,6 @@ call TAC_fnc_hitInitSettings;
 
 // 13. Olum / yarali ekrani
 call TAC_fnc_dthInitSettings;
+
+// 14. Namlu dumani
+call TAC_fnc_smkInitSettings;

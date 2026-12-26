@@ -37,7 +37,7 @@ private _refresh = {call TAC_fnc_recoilRefresh};
     "SLIDER",
     ["Genel ölçek", "Tüm kategori çarpanlarına uygulanan ek ölçek. 1 = olduğu gibi."],
     _category,
-    [0.1, 5, 1.27, 2],
+    [0.1, 5, 1, 2],
     true,
     _refresh
 ] call CBA_settings_fnc_init;
@@ -57,7 +57,7 @@ private _refresh = {call TAC_fnc_recoilRefresh};
     "SLIDER",
     ["Recoil güçlendirme (tavandan SONRA çarpan)", "Kategori çarpanı ve 'Maksimum çarpan' (tavan) uygulandıktan SONRA tüm silahların (tabanca hariç, aşağıdaki seçeneğe göre) çarpanı bu sayıyla çarpılır; yani tavana takılmadan recoil'i genel olarak artırır. 1 = değişmez. Üst sınır 'Sert tavan'dır."],
     _category,
-    [0.5, 30, 1.5, 2],
+    [0.5, 30, 1.3, 2],
     true,
     _refresh
 ] call CBA_settings_fnc_init;

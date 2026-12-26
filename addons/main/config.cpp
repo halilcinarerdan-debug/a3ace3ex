@@ -19,9 +19,9 @@ class CfgPatches
         magazines[] = {"TAC_SpareBarrel_Light", "TAC_SpareBarrel_Heavy"};
         requiredVersion = 0.1;
         requiredAddons[] = {"cba_main", "ace_main", "ace_common", "ace_interact_menu", "ace_overheating"};
-        version = 0.46;
-        versionStr = "0.46.3";
-        versionAr[] = {0,46,3};
+        version = 0.47;
+        versionStr = "0.47.0";
+        versionAr[] = {0,47,0};
     };
 };
 
@@ -97,6 +97,9 @@ class CfgFunctions
 
         // 12. Olum / yarali ekrani
         #include "death\CfgFunctions.hpp"
+
+        // 13. Namlu dumani (seri atis / isi / kir)
+        #include "smoke\CfgFunctions.hpp"
 
         // 11. Sabit silah / taret (DShK, M2, KORD, TOW...)
         #include "turret\CfgFunctions.hpp"

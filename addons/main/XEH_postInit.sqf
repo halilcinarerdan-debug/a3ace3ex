@@ -55,3 +55,6 @@ call TAC_fnc_hitPostInit;
 
 // 13. Olum / yarali ekrani
 call TAC_fnc_dthPostInit;
+
+// 14. Namlu dumani
+call TAC_fnc_smkPostInit;

@@ -33,7 +33,7 @@ private _category = ["TAC - Gerçekçilik Paketi", "İsabet etkileri"];
     "SLIDER",
     ["Silah isabeti: silah nesnesi kalınlığı (cm)", "Silah nesnesine isabet yönteminde mermi yolunun silahın doğrusuna en fazla bu kadar yaklaşması isabet sayılır. Büyütmek silahı vurmayı kolaylaştırır."],
     _category,
-    [2, 40, 2, 0],
+    [2, 40, 8, 0],
     true
 ] call CBA_settings_fnc_init;
 
@@ -69,7 +69,7 @@ private _category = ["TAC - Gerçekçilik Paketi", "İsabet etkileri"];
     "SLIDER",
     ["Silah isabeti: ihtimal (%)", "Silaha (ya da seçili yönteme göre kola) isabet eden her mermide silahın hasar görme ihtimali. 100 = silaha değen her mermi silahı bozar ve düşürür."],
     _category,
-    [0, 100, 100, 0],
+    [0, 100, 70, 0],
     true
 ] call CBA_settings_fnc_init;
 
@@ -87,7 +87,7 @@ private _category = ["TAC - Gerçekçilik Paketi", "İsabet etkileri"];
     "SLIDER",
     ["Tünel görüşü: süre (sn)", "Tünel görüşünün süresi: toplam süre bu değerin 1.7 katıdır (ilk %40'ı tam şiddet, kalanı yavaşça söner). Yakından kurşun geçerse (crack) daha güçlü / uzun olan korunur. İstemci ayarı."],
     _category,
-    [1, 20, 5, 1],
+    [1, 20, 4, 1],
     false
 ] call CBA_settings_fnc_init;
 
@@ -96,7 +96,7 @@ private _category = ["TAC - Gerçekçilik Paketi", "İsabet etkileri"];
     "SLIDER",
     ["Tünel görüşü: bulanıklık çarpanı", "Şok dalgası (crack) bulanıklık ayarının kaç katı bulanıklık verileceği. İstemci ayarı."],
     _category,
-    [0, 5, 2, 1],
+    [0, 5, 1.2, 1],
     false
 ] call CBA_settings_fnc_init;
 
@@ -105,7 +105,7 @@ private _category = ["TAC - Gerçekçilik Paketi", "İsabet etkileri"];
     "SLIDER",
     ["Vurulunca vignette: kenar kararması (%)", "Mermi isabet edince ekran kenarlarının ne kadar karardığı (100 = kenarlar tam siyah, orta bölge temiz kalır). Şok dalgası (crack) ayarlarından bağımsızdır. Ekranın tamamen kararması yalnızca ölümde / revive'de yere düşmede olur (Ölüm ve yaralı ekranı). İstemci ayarı."],
     _category,
-    [0, 100, 90, 0],
+    [0, 100, 80, 0],
     false
 ] call CBA_settings_fnc_init;
 

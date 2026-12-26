@@ -1,0 +1,73 @@
+/*
+    Fonksiyon: TAC_fnc_smkInitSettings
+    Çalışma yeri: Tüm makineler (XEH_preInit)
+
+    CBA ayarları - namlu dumanı (hepsi istemci ayarıdır: duman yalnızca görüntüdür, her oyuncu kendi ekranında seçer).
+    Duman şiddeti: mühimmat enerjisi x genel çarpan x (taban + seri atış x seri çarpanı + namlu ısısı x ısı çarpanı + silah kiri x kir çarpanı).
+    Sürekli döngü yoktur (atış olayı tabanlı).
+*/
+
+private _category = ["TAC - Gerçekçilik Paketi", "Namlu dumanı"];
+
+[
+    "TAC_smk_enabled",
+    "CHECKBOX",
+    ["Namlu dumanı aktif", "Atışta namlu ucunda duman tütmesi: seri atışta, ısınmış ya da kirli silahta artar. Vanilla / CDLC / mod silahlarında çalışır (silah sınıfı fark etmez). İstemci ayarı."],
+    _category,
+    true,
+    false
+] call CBA_settings_fnc_init;
+
+[
+    "TAC_smk_scale",
+    "SLIDER",
+    ["Genel duman çarpanı", "Tüm duman şiddetinin genel çarpanı. 1 = varsayılan (temiz soğuk silahta tek atışta neredeyse görünmez, seri atışta belirgin). 0 = duman yok, 2 = iki kat. İstemci ayarı."],
+    _category,
+    [0, 3, 1, 2],
+    false
+] call CBA_settings_fnc_init;
+
+[
+    "TAC_smk_burst",
+    "SLIDER",
+    ["Seri atış etkisi", "Birkaç saniye içinde art arda atışta duman katsayısının artma oranı (8 atış ~ tam etki). 0 = seri atış etkisiz. İstemci ayarı."],
+    _category,
+    [0, 3, 1, 2],
+    false
+] call CBA_settings_fnc_init;
+
+[
+    "TAC_smk_heat",
+    "SLIDER",
+    ["Namlu ısısı etkisi", "Isınmış namlu daha çok duman verir. Kendi silahında ACE namlu sıcaklığı kullanılır (ACE aşırı ısınma yoksa seri atış sayacı); diğer birimlerde yavaş birikimli atış sayacı. İstemci ayarı."],
+    _category,
+    [0, 3, 1, 2],
+    false
+] call CBA_settings_fnc_init;
+
+[
+    "TAC_smk_dirt",
+    "SLIDER",
+    ["Silah kiri etkisi", "Kirli silah (TAC bakım sistemi) daha koyu ve daha çok duman verir. Yalnızca kendi silahında. İstemci ayarı."],
+    _category,
+    [0, 3, 1, 2],
+    false
+] call CBA_settings_fnc_init;
+
+[
+    "TAC_smk_others",
+    "CHECKBOX",
+    ["Diğer birimlerin silahlarında da", "Açıksa yakınındaki arkadaşların ve yapay zekânın atışlarında da duman görünür (FiredNear ile; ek ağ trafiği yok). İstemci ayarı."],
+    _category,
+    true,
+    false
+] call CBA_settings_fnc_init;
+
+[
+    "TAC_smk_range",
+    "SLIDER",
+    ["Diğer birimler: görünme mesafesi (m)", "Başkalarının atışında duman yalnızca bu mesafeden yakındaysa çizilir (performans). İstemci ayarı."],
+    _category,
+    [10, 150, 50, 0],
+    false
+] call CBA_settings_fnc_init;
