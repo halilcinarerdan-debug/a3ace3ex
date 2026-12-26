@@ -23,13 +23,7 @@ params ["_unit", "_weapon", "_ammo", "_isSelf", "_n", "_h"];
 private _energy = [_ammo] call TAC_fnc_recoilGetEnergy;
 private _base = if (_energy < 0) then {1} else {((_energy / 2000) max 0.35) min 2};
 
-private _suppressor = switch (_weapon) do {
-    case (primaryWeapon _unit): {(primaryWeaponItems _unit) select 0};
-    case (handgunWeapon _unit): {(handgunItems _unit) select 0};
-    default {""};
-};
-
-if !(_suppressor isEqualTo "") then {_base = _base * 0.4};
+if (([_unit, _weapon] call TAC_fnc_smkMuzzle) == 3) then {_base = _base * 0.4};
 
 private _burst = (_n / 8) min 1.5;
 private _heat = 0;

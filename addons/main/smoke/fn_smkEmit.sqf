@@ -15,14 +15,16 @@
 params ["_unit", "_weapon", "_intensity", "_dirt"];
 
 private _dir = _unit weaponDirection _weapon;
-private _origin = (_unit modelToWorldVisual (_unit selectionPosition "RightHand")) vectorAdd (_dir vectorMultiply 0.55);
+// Birinci sahis: duman kameranin onunde gorusu kapatmasin (daha ileride dogar, daha kucuk ve saydam)
+private _fp = (_unit isEqualTo ACE_player) && {cameraView isEqualTo "INTERNAL"};
+private _origin = (_unit modelToWorldVisual (_unit selectionPosition "RightHand")) vectorAdd (_dir vectorMultiply (if (_fp) then {1.1} else {0.55}));
 
 private _i = _intensity min 1.6;
 private _count = 2 + (floor (_intensity min 3));
 private _life = (0.9 + (1.0 * _i)) * 1.9 * TAC_smk_life;
-private _size = 0.12 + (0.28 * _i);
+private _size = (0.12 + (0.28 * _i)) * (if (_fp) then {0.55} else {1});
 // Alfa 1'in uzerine cikabilir (parcacik renk alfasi > 1 daha yogun / opak gorunur); ust sinir 2.5
-private _alpha = ((0.7 + (0.5 * (_intensity min 1.5))) * TAC_smk_opacity) min 2.5;
+private _alpha = (((0.7 + (0.5 * (_intensity min 1.5))) * TAC_smk_opacity) min 2.5) * (if (_fp) then {0.6} else {1});
 private _grey = 0.82 - (0.45 * _dirt);
 private _color = [_grey, _grey * 0.98, _grey * 0.95];
 private _wind = wind;
@@ -38,8 +40,8 @@ for "_k" from 1 to _count do {
     drop [
         "\A3\data_f\cl_basic", "", "Billboard", 1, _life, _pos, _vel,
         random 2, 1.25, 1, 0.12,
-        [_size, _size * 2.4, _size * 3.2],
-        [_color + [_alpha], _color + [_alpha * 0.9], _color + [0]],
+        [_size * 0.4, _size * 2.4, _size * 3.2],
+        [_color + [_alpha * 0.25], _color + [_alpha], _color + [0]],
         [1, 0.8], 0.15, 0.12, "", "", objNull
     ];
 };

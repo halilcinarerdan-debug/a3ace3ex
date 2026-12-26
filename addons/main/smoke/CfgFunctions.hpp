@@ -8,4 +8,6 @@ class smoke
     class smkOnFired {};
     class smkIntensity {};
     class smkEmit {};
+    class smkFlash {};
+    class smkMuzzle {};
 };

@@ -18,10 +18,10 @@ class CfgPatches
         weapons[] = {"TAC_NVGBattery", "TAC_NVGBattery_Lithium", "TAC_NVGBattery_p75", "TAC_NVGBattery_p50", "TAC_NVGBattery_p25", "TAC_NVGBattery_p10", "TAC_NVGBattery_Lithium_p75", "TAC_NVGBattery_Lithium_p50", "TAC_NVGBattery_Lithium_p25", "TAC_NVGBattery_Lithium_p10", "TAC_NVGBattery_Dead", "TAC_WeaponCleaningKit", "TAC_WeaponOil", "TAC_WeaponSpareParts", "TAC_HeatGlove", "TAC_MissileBattery"};
         magazines[] = {"TAC_SpareBarrel_Light", "TAC_SpareBarrel_Heavy"};
         requiredVersion = 0.1;
-        requiredAddons[] = {"cba_main", "ace_main", "ace_common", "ace_interact_menu", "ace_overheating"};
-        version = 0.47;
-        versionStr = "0.47.4";
-        versionAr[] = {0,47,4};
+        requiredAddons[] = {"cba_main", "ace_main", "ace_common", "ace_interact_menu", "ace_overheating", "A3_Data_F", "A3_Weapons_F"};
+        version = 0.48;
+        versionStr = "0.48.0";
+        versionAr[] = {0,48,0};
     };
 };
 
@@ -111,6 +111,16 @@ class CfgWeapons
 {
     class CBA_MiscItem;
     class CBA_MiscItem_ItemInfo;
+
+    // Namlu isigi (dinamik isik): varsayilan 0.05 sn / 0.2 siddet / turuncu-sari [0.937, 0.631, 0.259] idi; gunduz asiri sari ve parlak.
+    // Daha kisa, daha az siddetli ve daha beyaz-sicak. Kendi fireLight degerini tanimlayan mod silahlari (RHS vb.) bundan etkilenmez.
+    // Gece parlama TAC_flash_light ile betikten eklenir (gunduz / gece ayrimi config'te yapilamaz).
+    class Default
+    {
+        fireLightDuration = 0.03;
+        fireLightIntensity = 0.1;
+        fireLightDiffuse[] = {0.95, 0.85, 0.7};
+    };
 
     // 2. Gelismis NVG Pili
     #include "nvg\CfgWeapons.hpp"

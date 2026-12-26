@@ -723,6 +723,15 @@ CBA "TAC - Gerçekçilik Paketi > Recoil": **Recoil güçlendirme** (`TAC_recoil
 
 Güçlendirme varsayılan kategorileri değişti: **SMG / PDW (kat. 1), AR 5.56 (kat. 2) ve AK 7.62x39 (kat. 3) AÇIK; ağır kalibre 7.62x51 (kat. 4), .338 / .50 (kat. 5) ve tabanca KAPALI.** Üst sınırlar kaldırıldı: güçlendirme 30'a, sert tavan 100'e kadar. **Atış sarsıntısı** (`TAC_recoil_kick`, açık, istemci ayarı): her atışta `addCamShake [güç, süre, sıklık]` (`TAC_recoil_kickPower` 5, `TAC_recoil_kickTime` 0.4 sn, `TAC_recoil_kickFreq` 22; güç kategoriye göre SMG x0.7, AR x1, AK x1.3, ağır x1.6, aşırı x2); aynı kategori kutularını ve tabanca kuralını kullanır. Silahın kendi recoil'i sıfır / çok düşükse (başka mod kısıyorsa) recoil çarpanı 0 x N = 0 kaldığından sarsıntı yine de recoil hissi verir. Kamera sarsıntısı silahın nişan yönünü kaldırmaz (motorda piyade nişan yönünü doğrudan ayarlayan bir komut yok); yukarı tırmanma için `TAC_recoil_boost` gerekir.
 
+### 0.48.0: gerçekçi namlu parlaması, duman görüşü kapatmıyor
+
+Yeni dal değil, aynı dal (`claude/tac-0-47-muzzle-smoke`). Ekran görüntüsündeki dev sarı bulut büyük ihtimalle benim 0.47.3 dumanımdı: alfa 1'in üstü + kamera önünde doğan büyük parçacıklar, namlu ışığıyla sarı aydınlanıp görüşü kapatıyordu.
+
+- **Duman (birinci şahıs):** 1.1 m ileride doğar (3. şahıs 0.55), boyut x0.55, alfa x0.6, küçük başlayıp büyür, şeffaftan başlar (gözün önünde bir anda koyu perde olmaz).
+- **Yeni "namlu parlaması" (`TAC_flash_enabled`, `TAC_flash_sparks`, `TAC_flash_light`):** gece 0.05 sn kısa sıcak-beyaz yerel ışık (1 - `sunOrMoon`), gündüz ve akşam seyrek küçük kıvılcımlar (ihtimal 0.12 + 0.38 x sqrt(`sunOrMoon`): gece nadir, gündüz / akşam daha sık; 1-3 parça, 2-3 cm, 0.10 - 0.22 sn, turuncu-beyaz). Namlu aparatı config'ten okunur: susturucu ışık x0.08 / kıvılcım x0.05, alev gizleyici x0.35 / x0.4, fren ışık x1.1; susturucu sayımı duman şiddetinde de artık yalnızca gerçek susturucu (önceden her namlu aparatı susturucu sayılıyordu).
+- **Config yaması (`CfgWeapons >> Default`):** `fireLightDuration` 0.05 -> 0.03, `fireLightIntensity` 0.2 -> 0.1, `fireLightDiffuse` [0.937, 0.631, 0.259] -> [0.95, 0.85, 0.7] (daha az sarı). `requiredAddons`: `A3_Data_F`, `A3_Weapons_F` eklendi. RHS / CUP gibi kendi `fireLight*` değerini tanımlayan silahlar etkilenmez.
+- **Yapılamayan:** silah modelinin kendi parlama dokusu (zasleh) config'te ve betikle gizlenemez; vanilla `GunParticles` efektleri değiştirilmedi.
+
 ### 0.47.4: duman süresi uzatıldı
 
 Parçacık ömrü taban x1.3 -> x1.9 (yoğunluğa göre yaklaşık 1.7 - 4.9 sn). Yeni ayar `TAC_smk_life` ("Duman süresi çarpanı", 0.3 - 4, varsayılan 1) süreyi çarpar.

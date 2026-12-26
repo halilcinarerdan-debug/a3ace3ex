@@ -19,6 +19,11 @@
 
 params ["_unit", "_weapon", "_ammo", "_isSelf"];
 
+// Namlu parlamasi (gece isik / gunduz kivilcim): duman ayarindan bagimsiz
+if (TAC_flash_enabled && {_ammo isKindOf "BulletBase"} && {isNull objectParent _unit}) then {
+    [_unit, _weapon, _isSelf] call TAC_fnc_smkFlash;
+};
+
 if (!TAC_smk_enabled || {TAC_smk_scale <= 0}) exitWith {};
 if (!(_ammo isKindOf "BulletBase") || {!isNull objectParent _unit}) exitWith {};
 if (!_isSelf && {!TAC_smk_others || {(_unit distance (positionCameraToWorld [0, 0, 0])) > TAC_smk_range}}) exitWith {};

@@ -89,3 +89,30 @@ private _category = ["TAC - Gerçekçilik Paketi", "Namlu dumanı"];
     [10, 150, 50, 0],
     false
 ] call CBA_settings_fnc_init;
+
+[
+    "TAC_flash_enabled",
+    "CHECKBOX",
+    ["Namlu parlaması (kıvılcım / gece ışığı)", "Gerçekçi parlama: gece kısa sıcak ışık, gündüz ve akşam seyrek küçük kıvılcımlar. Susturucu ve alev gizleyiciyle azalır. İstemci ayarı."],
+    _category,
+    true,
+    false
+] call CBA_settings_fnc_init;
+
+[
+    "TAC_flash_sparks",
+    "SLIDER",
+    ["Kıvılcım çarpanı", "Gündüz / akşam kıvılcım görülme sıklığı çarpanı. 1 = varsayılan (gece nadir, gündüz yaklaşık atışların yarısında). 0 = kıvılcım yok. İstemci ayarı."],
+    _category,
+    [0, 3, 1, 2],
+    false
+] call CBA_settings_fnc_init;
+
+[
+    "TAC_flash_light",
+    "SLIDER",
+    ["Gece parlama ışığı çarpanı", "Gece atışta namlu ucundaki kısa ışığın şiddeti. 1 = varsayılan. 0 = ışık yok. İstemci ayarı."],
+    _category,
+    [0, 3, 1, 2],
+    false
+] call CBA_settings_fnc_init;
