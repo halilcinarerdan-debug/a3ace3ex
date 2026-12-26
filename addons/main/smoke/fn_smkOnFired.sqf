@@ -20,7 +20,7 @@
 params ["_unit", "_weapon", "_ammo", "_isSelf"];
 
 // Namlu parlamasi (gece isik / gunduz kivilcim): duman ayarindan bagimsiz
-if (TAC_flash_enabled && {_ammo isKindOf "BulletBase"} && {isNull objectParent _unit}) then {
+if (TAC_flash_style > 0 && {_ammo isKindOf "BulletBase"} && {isNull objectParent _unit}) then {
     [_unit, _weapon, _isSelf] call TAC_fnc_smkFlash;
 };
 

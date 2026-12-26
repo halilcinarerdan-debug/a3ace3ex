@@ -19,9 +19,9 @@ class CfgPatches
         magazines[] = {"TAC_SpareBarrel_Light", "TAC_SpareBarrel_Heavy"};
         requiredVersion = 0.1;
         requiredAddons[] = {"cba_main", "ace_main", "ace_common", "ace_interact_menu", "ace_overheating", "A3_Data_F", "A3_Weapons_F"};
-        version = 0.48;
-        versionStr = "0.48.1";
-        versionAr[] = {0,48,1};
+        version = 0.49;
+        versionStr = "0.49.0";
+        versionAr[] = {0,49,0};
     };
 };
 
@@ -106,18 +106,19 @@ class CfgFunctions
     };
 };
 
-// Namlu gaz bulutu (RifleAssaultCloud1 -> type RifleAssaultCloud2): varsayilan 0.33 -> 1.8 m'ye buyuyen gri duman, omur 0.8 sn.
-// Namlu isigi (turuncu) bu bulutu aydinlatinca gunduz dev sari bir perde gibi gorunuyor. Daha kucuk, daha seffaf, daha kisa omurlu.
-// Taban sinif Default (orijinal tanimla ayni, "base class" uyarisi cikmasin diye bildirilir).
+// Namlu gaz bulutu (RifleAssaultCloud1 -> type RifleAssaultCloud2) KOKTEN GORUNMEZ: varsayilan 0.33 -> 1.8 m'ye buyuyen bulut, omur 0.8 sn
+// (namlu isigi aydinlatinca gunduz dev sari perde gibi gorunuyordu). Gorunum TAC betigiyle (CBA TAC_flash_style) geri eklenir:
+// kivilcim ya da kucuk klasik bulut. Taban sinif Default (orijinal tanimla ayni, "base class" uyarisi cikmasin).
 class CfgCloudlets
 {
     class Default;
 
     class RifleAssaultCloud2: Default
     {
-        lifeTime = 0.45;
-        size[] = {0.2, 0.85};
-        color[] = {{0.9, 0.9, 0.9, 0.035}, {0.9, 0.9, 0.9, 0.016}, {0.9, 0.9, 0.9, 0.005}, {0.9, 0.9, 0.9, 0.001}};
+        interval = 1;
+        lifeTime = 0.02;
+        size[] = {0.01, 0.01};
+        color[] = {{0.9, 0.9, 0.9, 0}, {0.9, 0.9, 0.9, 0}, {0.9, 0.9, 0.9, 0}, {0.9, 0.9, 0.9, 0}};
     };
 };
 
@@ -127,14 +128,14 @@ class CfgWeapons
     class CBA_MiscItem;
     class CBA_MiscItem_ItemInfo;
 
-    // Namlu isigi (dinamik isik): varsayilan 0.05 sn / 0.2 siddet / turuncu-sari [0.937, 0.631, 0.259] idi; gunduz asiri sari ve parlak.
-    // Daha kisa, daha az siddetli ve daha beyaz-sicak. Kendi fireLight degerini tanimlayan mod silahlari (RHS vb.) bundan etkilenmez.
-    // Gece parlama TAC_flash_light ile betikten eklenir (gunduz / gece ayrimi config'te yapilamaz).
+    // Namlu isigi (dinamik isik) KOKTEN KAPALI: varsayilan 0.05 sn / 0.2 siddet / turuncu-sari idi, gunduz asiri sari ve parlak.
+    // Gece parlama ve kivilcim TAC betigiyle (CBA TAC_flash_style) eklenir. Kendi fireLight degerini tanimlayan mod silahlari (RHS vb.) etkilenmez.
     class Default
     {
-        fireLightDuration = 0.03;
-        fireLightIntensity = 0.1;
-        fireLightDiffuse[] = {0.95, 0.85, 0.7};
+        fireLightDuration = 0.01;
+        fireLightIntensity = 0.0;
+        fireLightDiffuse[] = {0.95, 0.9, 0.8};
+    };
     };
 
     // 2. Gelismis NVG Pili

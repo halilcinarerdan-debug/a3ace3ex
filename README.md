@@ -723,6 +723,15 @@ CBA "TAC - Gerçekçilik Paketi > Recoil": **Recoil güçlendirme** (`TAC_recoil
 
 Güçlendirme varsayılan kategorileri değişti: **SMG / PDW (kat. 1), AR 5.56 (kat. 2) ve AK 7.62x39 (kat. 3) AÇIK; ağır kalibre 7.62x51 (kat. 4), .338 / .50 (kat. 5) ve tabanca KAPALI.** Üst sınırlar kaldırıldı: güçlendirme 30'a, sert tavan 100'e kadar. **Atış sarsıntısı** (`TAC_recoil_kick`, açık, istemci ayarı): her atışta `addCamShake [güç, süre, sıklık]` (`TAC_recoil_kickPower` 5, `TAC_recoil_kickTime` 0.4 sn, `TAC_recoil_kickFreq` 22; güç kategoriye göre SMG x0.7, AR x1, AK x1.3, ağır x1.6, aşırı x2); aynı kategori kutularını ve tabanca kuralını kullanır. Silahın kendi recoil'i sıfır / çok düşükse (başka mod kısıyorsa) recoil çarpanı 0 x N = 0 kaldığından sarsıntı yine de recoil hissi verir. Kamera sarsıntısı silahın nişan yönünü kaldırmaz (motorda piyade nişan yönünü doğrudan ayarlayan bir komut yok); yukarı tırmanma için `TAC_recoil_boost` gerekir.
 
+### 0.49.0: oyunun namlu parlaması kökten kaldırıldı, CBA'dan seçilebilir kıvılcım / klasik bulut
+
+- **Config (kökten):** `CfgCloudlets >> RifleAssaultCloud2` görünmez (alfa 0, boyut 0.01, ömür 0.02 sn, aralık 1); `CfgWeapons >> Default` namlu ışığı kapalı (`fireLightIntensity` 0, süre 0.01). Yani oyunun sarı bulutu ve ışığı hiç çizilmez. Kendi bulutunu / ışığını tanımlayan mod silahları (RHS, CUP) etkilenmez.
+- **Yerine (betik, CBA `TAC_flash_style`, istemci ayarı):** 0 Kapalı; 1 Kıvılcım + gece ışığı (varsayılan); 2 Klasik küçük gaz bulutu (şeffaf gri, sarı değil).
+- **Kıvılcım:** çok hızlı (0.05 - 0.12 sn), küçük (1.5 - 3 cm), turuncu-beyaz, 2 - 4 adet. İhtimal = (0.06 + 0.54 x (1 - `sunOrMoon`)) x aparat x `TAC_flash_sparks` x (1 + 0.6 x seri atış payı): gündüz nadir, akşama / geceye doğru artar, uzun seri atışta biraz daha sık. Gece kısa (0.05 sn) sıcak-beyaz ışık (`TAC_flash_light`).
+- Aparat: susturucu ışık x0.08 / kıvılcım x0.05, alev gizleyici x0.35 / x0.4.
+- `TAC_flash_enabled` kaldırıldı, yerine `TAC_flash_style`.
+- Config değişikliği CBA ile açılıp kapanamaz (yükleme anında sabit): oyunun eski bulutunu geri istersen `config.cpp`'deki iki yamayı (`CfgCloudlets`, `CfgWeapons >> Default`) kaldırıp PBO'yu yeniden paketle.
+
 ### 0.48.1: vanilla namlu gaz bulutu küçültüldü (gündüz sarı perde)
 
 Oyunun parlamasını `configFile >> "CfgWeapons" >> <silah> >> "GunParticles"` -> `RifleAssaultCloud1` -> `type = RifleAssaultCloud2` (`CfgCloudlets`) olarak buldum: renk gri (0.9, alfa 0.055), boyut 0.33 -> 1.8 m, ömür 0.8 sn. Sarı görünmesinin sebebi namlu ışığının (0.48.0'da zaten yumuşattım) bu gri bulutu turuncuya boyaması. Yama (`CfgCloudlets >> RifleAssaultCloud2`): ömür 0.45 sn, boyut 0.2 -> 0.85 m, alfa 0.035 / 0.016 / 0.005 / 0.001 (yaklaşık %35 daha saydam). Config yaması CBA ile ayarlanamaz (sabit); küçük bırakıldı. RHS / CUP gibi kendi gaz bulutunu tanımlayan silahlar etkilenmez.

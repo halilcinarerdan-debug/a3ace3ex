@@ -2,12 +2,13 @@
     Fonksiyon: TAC_fnc_smkFlash
     Çalışma yeri: İstemci (smkOnFired çağırır)
 
-    Gerçekçi namlu parlaması: yapay doku yok. Gece kısa (0.05 sn) sıcak-beyaz yerel ışık, gündüz / akşam seyrek küçük kıvılcımlar.
-      - Işık: şiddet = (1 - sunOrMoon) x aparat çarpanı x TAC_flash_light. Gündüz yok.
-      - Kıvılcım ihtimali = (0.12 + 0.38 x sqrt(sunOrMoon)) x aparat x TAC_flash_sparks (gece nadir, gündüz / akşam daha sık);
-        parça: 1-3 adet, küçük (2-3 cm), 0.10 - 0.22 sn, turuncu-beyaz (abartılı sarı değil).
-      - Aparat: susturucu ışık x0.08 / kıvılcım x0.05; alev gizleyici x0.35 / x0.4; namlu freni ışık x1.1.
-    Not: silah modelinin kendi parlama dokusu config'te, betikle gizlenemez.
+    Namlu parlaması (oyunun kendi sarı bulutu ve ışığı config'te kapatıldı; bu işlev yerine TAC_flash_style'a göre çizer).
+      1 Kıvılcım + gece ışığı:
+        - Kıvılcım: çok hızlı (0.05 - 0.12 sn), küçük (1.5 - 3 cm), turuncu-beyaz, 2 - 4 adet. İhtimal = (0.06 + 0.54 x (1 - sunOrMoon))
+          x aparat x TAC_flash_sparks x (1 + 0.6 x seri atış payı): gündüz nadir, akşama / geceye doğru artar, uzun seri atışta biraz daha sık.
+        - Gece ışığı: yerel kısa (0.05 sn) sıcak-beyaz ışık, şiddet = (1 - sunOrMoon) x aparat x TAC_flash_light.
+      2 Klasik küçük gaz bulutu: tek, küçük, şeffaf gri (sarı değil).
+      Aparat: susturucu ışık x0.08 / kıvılcım x0.05; alev gizleyici x0.35 / x0.4; namlu freni ışık x1.1.
 
     Parametreler:
         0: OBJECT - atan, 1: STRING - silah, 2: BOOL - kendi atışımız mı
@@ -27,6 +28,21 @@ private _day = sunOrMoon;
 private _dir = _unit weaponDirection _weapon;
 private _origin = (_unit modelToWorldVisual (_unit selectionPosition "RightHand")) vectorAdd (_dir vectorMultiply 0.5);
 
+// Klasik kucuk gaz bulutu
+if (TAC_flash_style == 2) exitWith {
+    private _fp = (_unit isEqualTo ACE_player) && {cameraView isEqualTo "INTERNAL"};
+    private _o = (_unit modelToWorldVisual (_unit selectionPosition "RightHand")) vectorAdd (_dir vectorMultiply (if (_fp) then {0.9} else {0.5}));
+    private _s = if (_fp) then {0.5} else {1};
+
+    drop [
+        "\A3\data_f\cl_basic", "", "Billboard", 1, 0.35, _o, _dir vectorMultiply 1.5,
+        random 2, 1.25, 1, 0.12,
+        [0.08 * _s, 0.3 * _s],
+        [[0.88, 0.88, 0.88, 0.07 * _flashF], [0.88, 0.88, 0.88, 0.03 * _flashF], [0.88, 0.88, 0.88, 0]],
+        [1], 0.1, 0.05, "", "", objNull
+    ];
+};
+
 // Gece: kisa yerel isik
 private _bright = (1 - _day) * _flashF * TAC_flash_light;
 
@@ -40,23 +56,29 @@ if (_bright > 0.04) then {
     [{deleteVehicle (_this select 0)}, [_l], 0.05] call CBA_fnc_waitAndExecute;
 };
 
-// Gunduz / aksam: nadir kucuk kivilcimlar
-private _chance = (0.12 + (0.38 * (sqrt _day))) * _sparkF * TAC_flash_sparks;
+// Seri atis payi (3 sn'de soner)
+private _now = time;
+private _n = ((_unit getVariable ["TAC_fl_n", 0]) * (exp (-((_now - (_unit getVariable ["TAC_fl_t", _now])) max 0) / 3))) + 1;
+_unit setVariable ["TAC_fl_n", _n];
+_unit setVariable ["TAC_fl_t", _now];
+
+// Kivilcim: gunduz nadir, geceye / uzun seri atisa dogru artar
+private _chance = (0.06 + (0.54 * (1 - _day))) * _sparkF * TAC_flash_sparks * (1 + (0.6 * ((_n / 12) min 1)));
 
 if ((random 1) < _chance) then {
-    for "_k" from 1 to (1 + floor (random 3)) do {
-        private _size = 0.02 + (random 0.012);
+    for "_k" from 1 to (2 + floor (random 3)) do {
+        private _size = 0.015 + (random 0.015);
         private _vel = [
-            ((_dir select 0) * (5 + (random 7))) + ((random 2) - 1),
-            ((_dir select 1) * (5 + (random 7))) + ((random 2) - 1),
-            ((_dir select 2) * (5 + (random 7))) + ((random 1.6) - 0.8)
+            ((_dir select 0) * (8 + (random 10))) + ((random 3) - 1.5),
+            ((_dir select 1) * (8 + (random 10))) + ((random 3) - 1.5),
+            ((_dir select 2) * (8 + (random 10))) + ((random 2.4) - 1.2)
         ];
 
         drop [
-            "\A3\data_f\cl_basic", "", "Billboard", 1, 0.10 + (random 0.12), _origin, _vel,
+            "\A3\data_f\cl_basic", "", "Billboard", 1, 0.05 + (random 0.07), _origin, _vel,
             0, 1.3, 1, 0.2,
-            [_size, _size * 0.5],
-            [[1, 0.88, 0.62, 1], [1, 0.62, 0.28, 0.8], [0.8, 0.3, 0.1, 0]],
+            [_size, _size * 0.4],
+            [[1, 0.9, 0.65, 1], [1, 0.62, 0.28, 0.8], [0.8, 0.3, 0.1, 0]],
             [1], 0, 0, "", "", objNull
         ];
     };
