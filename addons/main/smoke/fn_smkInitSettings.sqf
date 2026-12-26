@@ -37,6 +37,15 @@ private _category = ["TAC - Gerçekçilik Paketi", "Namlu dumanı"];
 ] call CBA_settings_fnc_init;
 
 [
+    "TAC_smk_life",
+    "SLIDER",
+    ["Duman süresi çarpanı", "Duman parçacıklarının havada kalma süresinin çarpanı. 1 = varsayılan (yoğunluğa göre yaklaşık 1.7 - 4.9 sn), 2 = iki kat uzun. İstemci ayarı."],
+    _category,
+    [0.3, 4, 1, 2],
+    false
+] call CBA_settings_fnc_init;
+
+[
     "TAC_smk_burst",
     "SLIDER",
     ["Seri atış etkisi", "Birkaç saniye içinde art arda atışta duman katsayısının artma oranı (8 atış ~ tam etki). 0 = seri atış etkisiz. İstemci ayarı."],

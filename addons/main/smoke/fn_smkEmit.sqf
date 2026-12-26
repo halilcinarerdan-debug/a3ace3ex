@@ -4,7 +4,7 @@
 
     Namlu ucunda yerel duman parçacığı çizer (drop): konum = elin yakını + silah yönünde 0.55 m. Yoğunluğa göre parça sayısı (2 - 5),
     boyut, ömür ve saydamlık büyür; kirli silahta renk koyulaşır; sıcak / yoğun dumanda biraz daha yukarı yükselir. Rüzgâr sürükler.
-    Parçacıklar yalnızca bu makinede görünür (ağ yok), ömürleri kısadır (1.2 - 3.3 sn).
+    Parçacıklar yalnızca bu makinede görünür (ağ yok), ömürleri yoğunluğa göre 1.7 - 4.9 sn, TAC_smk_life ile çarpılır.
 
     Parametreler:
         0: OBJECT - atan, 1: STRING - silah, 2: NUMBER - yoğunluk, 3: NUMBER - kir 0..1
@@ -19,7 +19,7 @@ private _origin = (_unit modelToWorldVisual (_unit selectionPosition "RightHand"
 
 private _i = _intensity min 1.6;
 private _count = 2 + (floor (_intensity min 3));
-private _life = (0.9 + (1.0 * _i)) * 1.3;
+private _life = (0.9 + (1.0 * _i)) * 1.9 * TAC_smk_life;
 private _size = 0.12 + (0.28 * _i);
 // Alfa 1'in uzerine cikabilir (parcacik renk alfasi > 1 daha yogun / opak gorunur); ust sinir 2.5
 private _alpha = ((0.7 + (0.5 * (_intensity min 1.5))) * TAC_smk_opacity) min 2.5;
