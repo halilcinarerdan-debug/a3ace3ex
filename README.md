@@ -723,6 +723,10 @@ CBA "TAC - Gerçekçilik Paketi > Recoil": **Recoil güçlendirme** (`TAC_recoil
 
 Güçlendirme varsayılan kategorileri değişti: **SMG / PDW (kat. 1), AR 5.56 (kat. 2) ve AK 7.62x39 (kat. 3) AÇIK; ağır kalibre 7.62x51 (kat. 4), .338 / .50 (kat. 5) ve tabanca KAPALI.** Üst sınırlar kaldırıldı: güçlendirme 30'a, sert tavan 100'e kadar. **Atış sarsıntısı** (`TAC_recoil_kick`, açık, istemci ayarı): her atışta `addCamShake [güç, süre, sıklık]` (`TAC_recoil_kickPower` 5, `TAC_recoil_kickTime` 0.4 sn, `TAC_recoil_kickFreq` 22; güç kategoriye göre SMG x0.7, AR x1, AK x1.3, ağır x1.6, aşırı x2); aynı kategori kutularını ve tabanca kuralını kullanır. Silahın kendi recoil'i sıfır / çok düşükse (başka mod kısıyorsa) recoil çarpanı 0 x N = 0 kaldığından sarsıntı yine de recoil hissi verir. Kamera sarsıntısı silahın nişan yönünü kaldırmaz (motorda piyade nişan yönünü doğrudan ayarlayan bir komut yok); yukarı tırmanma için `TAC_recoil_boost` gerekir.
 
+### 0.48.1: vanilla namlu gaz bulutu küçültüldü (gündüz sarı perde)
+
+Oyunun parlamasını `configFile >> "CfgWeapons" >> <silah> >> "GunParticles"` -> `RifleAssaultCloud1` -> `type = RifleAssaultCloud2` (`CfgCloudlets`) olarak buldum: renk gri (0.9, alfa 0.055), boyut 0.33 -> 1.8 m, ömür 0.8 sn. Sarı görünmesinin sebebi namlu ışığının (0.48.0'da zaten yumuşattım) bu gri bulutu turuncuya boyaması. Yama (`CfgCloudlets >> RifleAssaultCloud2`): ömür 0.45 sn, boyut 0.2 -> 0.85 m, alfa 0.035 / 0.016 / 0.005 / 0.001 (yaklaşık %35 daha saydam). Config yaması CBA ile ayarlanamaz (sabit); küçük bırakıldı. RHS / CUP gibi kendi gaz bulutunu tanımlayan silahlar etkilenmez.
+
 ### 0.48.0: gerçekçi namlu parlaması, duman görüşü kapatmıyor
 
 Yeni dal değil, aynı dal (`claude/tac-0-47-muzzle-smoke`). Ekran görüntüsündeki dev sarı bulut büyük ihtimalle benim 0.47.3 dumanımdı: alfa 1'in üstü + kamera önünde doğan büyük parçacıklar, namlu ışığıyla sarı aydınlanıp görüşü kapatıyordu.

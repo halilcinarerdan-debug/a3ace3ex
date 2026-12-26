@@ -20,8 +20,8 @@ class CfgPatches
         requiredVersion = 0.1;
         requiredAddons[] = {"cba_main", "ace_main", "ace_common", "ace_interact_menu", "ace_overheating", "A3_Data_F", "A3_Weapons_F"};
         version = 0.48;
-        versionStr = "0.48.0";
-        versionAr[] = {0,48,0};
+        versionStr = "0.48.1";
+        versionAr[] = {0,48,1};
     };
 };
 
@@ -103,6 +103,21 @@ class CfgFunctions
 
         // 11. Sabit silah / taret (DShK, M2, KORD, TOW...)
         #include "turret\CfgFunctions.hpp"
+    };
+};
+
+// Namlu gaz bulutu (RifleAssaultCloud1 -> type RifleAssaultCloud2): varsayilan 0.33 -> 1.8 m'ye buyuyen gri duman, omur 0.8 sn.
+// Namlu isigi (turuncu) bu bulutu aydinlatinca gunduz dev sari bir perde gibi gorunuyor. Daha kucuk, daha seffaf, daha kisa omurlu.
+// Taban sinif Default (orijinal tanimla ayni, "base class" uyarisi cikmasin diye bildirilir).
+class CfgCloudlets
+{
+    class Default;
+
+    class RifleAssaultCloud2: Default
+    {
+        lifeTime = 0.45;
+        size[] = {0.2, 0.85};
+        color[] = {{0.9, 0.9, 0.9, 0.035}, {0.9, 0.9, 0.9, 0.016}, {0.9, 0.9, 0.9, 0.005}, {0.9, 0.9, 0.9, 0.001}};
     };
 };
 
