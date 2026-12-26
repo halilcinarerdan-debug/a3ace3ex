@@ -723,6 +723,10 @@ CBA "TAC - Gerçekçilik Paketi > Recoil": **Recoil güçlendirme** (`TAC_recoil
 
 Güçlendirme varsayılan kategorileri değişti: **SMG / PDW (kat. 1), AR 5.56 (kat. 2) ve AK 7.62x39 (kat. 3) AÇIK; ağır kalibre 7.62x51 (kat. 4), .338 / .50 (kat. 5) ve tabanca KAPALI.** Üst sınırlar kaldırıldı: güçlendirme 30'a, sert tavan 100'e kadar. **Atış sarsıntısı** (`TAC_recoil_kick`, açık, istemci ayarı): her atışta `addCamShake [güç, süre, sıklık]` (`TAC_recoil_kickPower` 5, `TAC_recoil_kickTime` 0.4 sn, `TAC_recoil_kickFreq` 22; güç kategoriye göre SMG x0.7, AR x1, AK x1.3, ağır x1.6, aşırı x2); aynı kategori kutularını ve tabanca kuralını kullanır. Silahın kendi recoil'i sıfır / çok düşükse (başka mod kısıyorsa) recoil çarpanı 0 x N = 0 kaldığından sarsıntı yine de recoil hissi verir. Kamera sarsıntısı silahın nişan yönünü kaldırmaz (motorda piyade nişan yönünü doğrudan ayarlayan bir komut yok); yukarı tırmanma için `TAC_recoil_boost` gerekir.
 
+### 0.47.1: duman daha opak
+
+Duman çok saydamdı: taban alfa 0.10 + 0.20 x yoğunluk -> 0.22 + 0.30 x yoğunluk (en çok 0.95), orta aşama alfa x0.7 (önceden x0.5). Yeni ayar `TAC_smk_opacity` ("Duman opaklığı", 0.2 - 3, varsayılan 1) alfayı çarpar.
+
 ### 0.47.0: namlu dumanı (seri atış / ısı / kir), respawn sonrası gri ekran, makul varsayılanlar
 
 Yeni dal: `claude/tac-0-47-muzzle-smoke`.

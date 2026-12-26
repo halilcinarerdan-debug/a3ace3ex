@@ -21,7 +21,7 @@ private _i = _intensity min 1.6;
 private _count = 1 + (floor (_intensity min 3));
 private _life = 0.9 + (1.0 * _i);
 private _size = 0.12 + (0.28 * _i);
-private _alpha = 0.10 + (0.20 * (_intensity min 1.5));
+private _alpha = ((0.22 + (0.30 * (_intensity min 1.5))) * TAC_smk_opacity) min 0.95;
 private _grey = 0.82 - (0.45 * _dirt);
 private _color = [_grey, _grey * 0.98, _grey * 0.95];
 private _wind = wind;
@@ -38,7 +38,7 @@ for "_k" from 1 to _count do {
         "\A3\data_f\cl_basic", "", "Billboard", 1, _life, _pos, _vel,
         random 2, 1.25, 1, 0.12,
         [_size, _size * 2.4, _size * 3.2],
-        [_color + [_alpha], _color + [_alpha * 0.5], _color + [0]],
+        [_color + [_alpha], _color + [_alpha * 0.7], _color + [0]],
         [1, 0.8], 0.15, 0.12, "", "", objNull
     ];
 };
