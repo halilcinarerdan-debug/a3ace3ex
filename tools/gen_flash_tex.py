@@ -5,7 +5,7 @@ Vanilla MX / tufek / tabanca / MG / susturucu parlama proxy'leri su iki dokuyu k
   a3\\data_f\\proxies\\muzzle_flash\\data\\muzzleflash_rifle_set01_front_ca.paa
   a3\\data_f\\proxies\\muzzle_flash\\data\\muzzleflash_rifle_set01_side_ca.paa
 Iki varyant uretir (256x256 RGBA PNG; .paa'ya ImageToPAA / TexView ile cevrilir):
-  seffaf/          : tamamen seffaf (siyah, alfa 0) -> model parlamasi gorunmez
+  seffaf/          : neredeyse seffaf (siyah, alfa 1/255, gozle gorunmez) -> model parlamasi gorunmez
   kucuk_kivilcim/  : seffaf zemin + birkac kucuk, yumusak turuncu-beyaz nokta
 """
 import os
@@ -20,7 +20,9 @@ def save(folder, arr, name):
     os.makedirs(os.path.join(root, folder), exist_ok=True)
     Image.fromarray(arr, "RGBA").save(os.path.join(root, folder, name))
 
+# Tam sifir (alfa 0 + siyah) bazi donusturuculerde bos / veri uzunlugu 0 cikiyor: alfa 1/255 (gozle gorunmez) kullan
 blank = np.zeros((N, N, 4), dtype=np.uint8)
+blank[..., 3] = 1
 for n in names:
     save("seffaf", blank, n)
 
