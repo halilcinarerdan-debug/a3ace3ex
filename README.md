@@ -723,6 +723,12 @@ CBA "TAC - Gerçekçilik Paketi > Recoil": **Recoil güçlendirme** (`TAC_recoil
 
 Güçlendirme varsayılan kategorileri değişti: **SMG / PDW (kat. 1), AR 5.56 (kat. 2) ve AK 7.62x39 (kat. 3) AÇIK; ağır kalibre 7.62x51 (kat. 4), .338 / .50 (kat. 5) ve tabanca KAPALI.** Üst sınırlar kaldırıldı: güçlendirme 30'a, sert tavan 100'e kadar. **Atış sarsıntısı** (`TAC_recoil_kick`, açık, istemci ayarı): her atışta `addCamShake [güç, süre, sıklık]` (`TAC_recoil_kickPower` 5, `TAC_recoil_kickTime` 0.4 sn, `TAC_recoil_kickFreq` 22; güç kategoriye göre SMG x0.7, AR x1, AK x1.3, ağır x1.6, aşırı x2); aynı kategori kutularını ve tabanca kuralını kullanır. Silahın kendi recoil'i sıfır / çok düşükse (başka mod kısıyorsa) recoil çarpanı 0 x N = 0 kaldığından sarsıntı yine de recoil hissi verir. Kamera sarsıntısı silahın nişan yönünü kaldırmaz (motorda piyade nişan yönünü doğrudan ayarlayan bir komut yok); yukarı tırmanma için `TAC_recoil_boost` gerekir.
 
+### 0.51.0: namlu parlaması geri alındı, yalnızca kıvılcım kaldı
+
+Oyunun parlamasını değiştirme denemeleri (0.48.1 - 0.50.1) geri alındı: `CfgCloudlets >> RifleAssaultCloud2` (gaz bulutu) ve `CfgWeapons >> Default` (namlu ışığı) yamaları, `requiredAddons`'taki `A3_Data_F` / `A3_Weapons_F` eklemeleri, isteğe bağlı `addons/flash` doku PBO'su, `assets/flash`, `tools/gen_flash_tex.py` ve `tools/make_pbo.py` kaldırıldı. Oyunun kendi gaz bulutu / duman / ışık / model parlaması aynen geri geldi (model parlama dokusu zaten betikle değiştirilemiyordu).
+
+TAC tarafında yalnızca kıvılcım kaldı: CBA `TAC_flash_enabled` (kıvılcım açık / kapalı) ve `TAC_flash_sparks` (sıklık çarpanı). Gece ışığı (`TAC_flash_light`) ve klasik bulut biçimi (`TAC_flash_style`) kaldırıldı. Kıvılcım: 2 - 4 parça, çok hızlı (0.05 - 0.12 sn), küçük, turuncu-beyaz; gündüz nadir, geceye doğru ve uzun seri atışta artar; susturucuda neredeyse yok. TAC namlu dumanı (`TAC_smk_*`) olduğu gibi duruyor.
+
 ### 0.50.1: flash PBO'su için ham PBO paketleyici (`tools/make_pbo.py`)
 
 Oyunda doğrulandı: PBO önekini oyun klasör düzeyinde eşliyor, bizim PBO'da olmayan dosyalar (ör. `muzzleflash_rocket_set01_ca.paa`) orijinalinden okunmuyor. Bu yüzden orijinal `data` klasörünün TÜM dosyaları (paa + binarize rvmat) PBO'da olmalı. Mikero pboProject binarize dosyaları reddettiği için `tools/make_pbo.py` (işleme / kontrol yapmayan ham PBO paketleyici; kendi ayrıştırıcımla doğrulandı) ve güncel `addons/flash/README_KURULUM.txt` eklendi. `assets/flash/seffaf` PNG'leri alfa 1/255 (bazı dönüştürücüler tam sıfırı boş yazıyor).

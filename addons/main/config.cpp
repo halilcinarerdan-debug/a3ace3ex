@@ -18,10 +18,10 @@ class CfgPatches
         weapons[] = {"TAC_NVGBattery", "TAC_NVGBattery_Lithium", "TAC_NVGBattery_p75", "TAC_NVGBattery_p50", "TAC_NVGBattery_p25", "TAC_NVGBattery_p10", "TAC_NVGBattery_Lithium_p75", "TAC_NVGBattery_Lithium_p50", "TAC_NVGBattery_Lithium_p25", "TAC_NVGBattery_Lithium_p10", "TAC_NVGBattery_Dead", "TAC_WeaponCleaningKit", "TAC_WeaponOil", "TAC_WeaponSpareParts", "TAC_HeatGlove", "TAC_MissileBattery"};
         magazines[] = {"TAC_SpareBarrel_Light", "TAC_SpareBarrel_Heavy"};
         requiredVersion = 0.1;
-        requiredAddons[] = {"cba_main", "ace_main", "ace_common", "ace_interact_menu", "ace_overheating", "A3_Data_F", "A3_Weapons_F"};
-        version = 0.50;
-        versionStr = "0.50.0";
-        versionAr[] = {0,50,0};
+        requiredAddons[] = {"cba_main", "ace_main", "ace_common", "ace_interact_menu", "ace_overheating"};
+        version = 0.51;
+        versionStr = "0.51.0";
+        versionAr[] = {0,51,0};
     };
 };
 
@@ -106,36 +106,11 @@ class CfgFunctions
     };
 };
 
-// Namlu gaz bulutu (RifleAssaultCloud1 -> type RifleAssaultCloud2) KOKTEN GORUNMEZ: varsayilan 0.33 -> 1.8 m'ye buyuyen bulut, omur 0.8 sn
-// (namlu isigi aydinlatinca gunduz dev sari perde gibi gorunuyordu). Gorunum TAC betigiyle (CBA TAC_flash_style) geri eklenir:
-// kivilcim ya da kucuk klasik bulut. Taban sinif Default (orijinal tanimla ayni, "base class" uyarisi cikmasin).
-class CfgCloudlets
-{
-    class Default;
-
-    class RifleAssaultCloud2: Default
-    {
-        interval = 1;
-        lifeTime = 0.02;
-        size[] = {0.01, 0.01};
-        color[] = {{0.9, 0.9, 0.9, 0}, {0.9, 0.9, 0.9, 0}, {0.9, 0.9, 0.9, 0}, {0.9, 0.9, 0.9, 0}};
-    };
-};
-
 // Envanter esyalari. CBA_MiscItem: CBA'nin genel esya taban sinifi (cba_main).
 class CfgWeapons
 {
     class CBA_MiscItem;
     class CBA_MiscItem_ItemInfo;
-
-    // Namlu isigi (dinamik isik) KOKTEN KAPALI: varsayilan 0.05 sn / 0.2 siddet / turuncu-sari idi, gunduz asiri sari ve parlak.
-    // Gece parlama ve kivilcim TAC betigiyle (CBA TAC_flash_style) eklenir. Kendi fireLight degerini tanimlayan mod silahlari (RHS vb.) etkilenmez.
-    class Default
-    {
-        fireLightDuration = 0.01;
-        fireLightIntensity = 0.0;
-        fireLightDiffuse[] = {0.95, 0.9, 0.8};
-    };
 
     // 2. Gelismis NVG Pili
     #include "nvg\CfgWeapons.hpp"

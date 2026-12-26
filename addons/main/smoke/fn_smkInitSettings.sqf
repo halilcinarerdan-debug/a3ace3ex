@@ -91,11 +91,11 @@ private _category = ["TAC - Gerçekçilik Paketi", "Namlu dumanı"];
 ] call CBA_settings_fnc_init;
 
 [
-    "TAC_flash_style",
-    "LIST",
-    ["Namlu parlaması biçimi", "Oyunun kendi sarı parlama bulutu ve ışığı TAC tarafından kaldırıldı (config). Burada yerine ne görüneceği seçilir. Kıvılcım: çok hızlı küçük kıvılcımlar (gündüz nadir, geceye doğru ve uzun seri atışta artar) + gece kısa ışık. Klasik bulut: küçük, şeffaf gri gaz bulutu. Kapalı: hiçbir şey. İstemci ayarı."],
+    "TAC_flash_enabled",
+    "CHECKBOX",
+    ["Namlu kıvılcımı", "Atışta namlu ucunda çok hızlı, küçük kıvılcımlar (gündüz nadir, geceye doğru ve uzun seri atışta artar). Oyunun kendi parlaması ve duman bulutu değişmez. İstemci ayarı."],
     _category,
-    [[0, 1, 2], ["Kapalı", "Kıvılcım + gece ışığı", "Klasik küçük gaz bulutu"], 1],
+    true,
     false
 ] call CBA_settings_fnc_init;
 
@@ -103,15 +103,6 @@ private _category = ["TAC - Gerçekçilik Paketi", "Namlu dumanı"];
     "TAC_flash_sparks",
     "SLIDER",
     ["Kıvılcım çarpanı", "Kıvılcım görülme sıklığı çarpanı. 1 = varsayılan (gündüz nadir, geceye doğru artar, uzun seri atışta biraz daha sık). 0 = kıvılcım yok. İstemci ayarı."],
-    _category,
-    [0, 3, 1, 2],
-    false
-] call CBA_settings_fnc_init;
-
-[
-    "TAC_flash_light",
-    "SLIDER",
-    ["Gece parlama ışığı çarpanı", "Gece atışta namlu ucundaki kısa ışığın şiddeti. 1 = varsayılan. 0 = ışık yok. İstemci ayarı."],
     _category,
     [0, 3, 1, 2],
     false
