@@ -4,7 +4,7 @@
 
     Namlu ucunda yerel duman parçacığı çizer (drop): konum = elin yakını + silah yönünde 0.55 m. Yoğunluğa göre parça sayısı (1 - 4),
     boyut, ömür ve saydamlık büyür; kirli silahta renk koyulaşır; sıcak / yoğun dumanda biraz daha yukarı yükselir. Rüzgâr sürükler.
-    Parçacıklar yalnızca bu makinede görünür (ağ yok), ömürleri kısadır (0.9 - 2.5 sn).
+    Parçacıklar yalnızca bu makinede görünür (ağ yok), ömürleri kısadır (1.2 - 3.3 sn).
 
     Parametreler:
         0: OBJECT - atan, 1: STRING - silah, 2: NUMBER - yoğunluk, 3: NUMBER - kir 0..1
@@ -19,9 +19,9 @@ private _origin = (_unit modelToWorldVisual (_unit selectionPosition "RightHand"
 
 private _i = _intensity min 1.6;
 private _count = 1 + (floor (_intensity min 3));
-private _life = 0.9 + (1.0 * _i);
+private _life = (0.9 + (1.0 * _i)) * 1.3;
 private _size = 0.12 + (0.28 * _i);
-private _alpha = ((0.22 + (0.30 * (_intensity min 1.5))) * TAC_smk_opacity) min 0.95;
+private _alpha = ((0.40 + (0.35 * (_intensity min 1.5))) * TAC_smk_opacity) min 0.95;
 private _grey = 0.82 - (0.45 * _dirt);
 private _color = [_grey, _grey * 0.98, _grey * 0.95];
 private _wind = wind;
@@ -38,7 +38,7 @@ for "_k" from 1 to _count do {
         "\A3\data_f\cl_basic", "", "Billboard", 1, _life, _pos, _vel,
         random 2, 1.25, 1, 0.12,
         [_size, _size * 2.4, _size * 3.2],
-        [_color + [_alpha], _color + [_alpha * 0.7], _color + [0]],
+        [_color + [_alpha], _color + [_alpha * 0.85], _color + [0]],
         [1, 0.8], 0.15, 0.12, "", "", objNull
     ];
 };
