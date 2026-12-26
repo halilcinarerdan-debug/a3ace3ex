@@ -20,8 +20,8 @@ class CfgPatches
         requiredVersion = 0.1;
         requiredAddons[] = {"cba_main", "ace_main", "ace_common", "ace_interact_menu", "ace_overheating", "A3_Data_F", "A3_Weapons_F"};
         version = 0.49;
-        versionStr = "0.49.0";
-        versionAr[] = {0,49,0};
+        versionStr = "0.49.1";
+        versionAr[] = {0,49,1};
     };
 };
 
@@ -135,7 +135,6 @@ class CfgWeapons
         fireLightDuration = 0.01;
         fireLightIntensity = 0.0;
         fireLightDiffuse[] = {0.95, 0.9, 0.8};
-    };
     };
 
     // 2. Gelismis NVG Pili

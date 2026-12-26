@@ -723,6 +723,10 @@ CBA "TAC - Gerçekçilik Paketi > Recoil": **Recoil güçlendirme** (`TAC_recoil
 
 Güçlendirme varsayılan kategorileri değişti: **SMG / PDW (kat. 1), AR 5.56 (kat. 2) ve AK 7.62x39 (kat. 3) AÇIK; ağır kalibre 7.62x51 (kat. 4), .338 / .50 (kat. 5) ve tabanca KAPALI.** Üst sınırlar kaldırıldı: güçlendirme 30'a, sert tavan 100'e kadar. **Atış sarsıntısı** (`TAC_recoil_kick`, açık, istemci ayarı): her atışta `addCamShake [güç, süre, sıklık]` (`TAC_recoil_kickPower` 5, `TAC_recoil_kickTime` 0.4 sn, `TAC_recoil_kickFreq` 22; güç kategoriye göre SMG x0.7, AR x1, AK x1.3, ağır x1.6, aşırı x2); aynı kategori kutularını ve tabanca kuralını kullanır. Silahın kendi recoil'i sıfır / çok düşükse (başka mod kısıyorsa) recoil çarpanı 0 x N = 0 kaldığından sarsıntı yine de recoil hissi verir. Kamera sarsıntısı silahın nişan yönünü kaldırmaz (motorda piyade nişan yönünü doğrudan ayarlayan bir komut yok); yukarı tırmanma için `TAC_recoil_boost` gerekir.
 
+### 0.49.1: config.cpp'de fazladan `};` düzeltildi (derleme hatası)
+
+0.49.0'da `CfgWeapons >> Default` yamasından sonra fazladan bir `};` kalmıştı: `CfgWeapons` erken kapanıyor, sonraki `#include`'lar (NVG pili, bakım kiti, MG) dışarıda kalıp Mikero'da "inherit class 'CBA_MiscItem' does not exist / pbo_Make failed" veriyordu. Kaldırıldı. Ek: `config.cpp` ve tüm `.hpp` dosyaları için süslü / köşeli / normal parantez dengesi kontrolü yapıldı.
+
 ### 0.49.0: oyunun namlu parlaması kökten kaldırıldı, CBA'dan seçilebilir kıvılcım / klasik bulut
 
 - **Config (kökten):** `CfgCloudlets >> RifleAssaultCloud2` görünmez (alfa 0, boyut 0.01, ömür 0.02 sn, aralık 1); `CfgWeapons >> Default` namlu ışığı kapalı (`fireLightIntensity` 0, süre 0.01). Yani oyunun sarı bulutu ve ışığı hiç çizilmez. Kendi bulutunu / ışığını tanımlayan mod silahları (RHS, CUP) etkilenmez.
