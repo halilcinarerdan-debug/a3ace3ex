@@ -20,11 +20,12 @@ private _fp = (_unit isEqualTo ACE_player) && {cameraView isEqualTo "INTERNAL"};
 private _origin = (_unit modelToWorldVisual (_unit selectionPosition "RightHand")) vectorAdd (_dir vectorMultiply (if (_fp) then {1.1} else {0.55}));
 
 private _i = _intensity min 1.6;
-private _count = 2 + (floor (_intensity min 3));
+// Opaklik arttikca parca sayisi da artar (ust uste binen parcalar gercek yogunlugu verir; tek parcanin alfasi 1'de doyar)
+private _count = (2 + (floor (_intensity min 3)) + (floor (((TAC_smk_opacity - 1) max 0) * 1.5))) min 12;
 private _life = (0.9 + (1.0 * _i)) * 1.9 * TAC_smk_life;
 private _size = (0.12 + (0.28 * _i)) * (if (_fp) then {0.55} else {1});
-// Alfa 1'in uzerine cikabilir (parcacik renk alfasi > 1 daha yogun / opak gorunur); ust sinir 2.5
-private _alpha = (((0.7 + (0.5 * (_intensity min 1.5))) * TAC_smk_opacity) min 2.5) * (if (_fp) then {0.6} else {1});
+// Alfa 1'in uzerine cikabilir; ust sinir 4
+private _alpha = (((0.9 + (0.6 * (_intensity min 1.5))) * TAC_smk_opacity) min 4) * (if (_fp) then {0.6} else {1});
 private _grey = 0.82 - (0.45 * _dirt);
 private _color = [_grey, _grey * 0.98, _grey * 0.95];
 private _wind = wind;

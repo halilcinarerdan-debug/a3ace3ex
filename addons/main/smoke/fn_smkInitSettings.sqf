@@ -30,9 +30,9 @@ private _category = ["TAC - Gerçekçilik Paketi", "Namlu dumanı"];
 [
     "TAC_smk_opacity",
     "SLIDER",
-    ["Duman opaklığı", "Duman parçacıklarının koyuluğu / saydamsızlığı. 1 = varsayılan, duman çok saydam görünüyorsa artır (en çok 4), çok belirginse azalt. İstemci ayarı."],
+    ["Duman opaklığı", "Duman parçacıklarının koyuluğu / saydamsızlığı. 1 = varsayılan, duman çok saydam görünüyorsa artır (en çok 8; yüksek değerlerde atış başına parça sayısı da artar), çok belirginse azalt. İstemci ayarı."],
     _category,
-    [0.2, 4, 1, 2],
+    [0.2, 8, 1.5, 2],
     false
 ] call CBA_settings_fnc_init;
 

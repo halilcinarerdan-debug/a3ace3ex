@@ -723,6 +723,10 @@ CBA "TAC - Gerçekçilik Paketi > Recoil": **Recoil güçlendirme** (`TAC_recoil
 
 Güçlendirme varsayılan kategorileri değişti: **SMG / PDW (kat. 1), AR 5.56 (kat. 2) ve AK 7.62x39 (kat. 3) AÇIK; ağır kalibre 7.62x51 (kat. 4), .338 / .50 (kat. 5) ve tabanca KAPALI.** Üst sınırlar kaldırıldı: güçlendirme 30'a, sert tavan 100'e kadar. **Atış sarsıntısı** (`TAC_recoil_kick`, açık, istemci ayarı): her atışta `addCamShake [güç, süre, sıklık]` (`TAC_recoil_kickPower` 5, `TAC_recoil_kickTime` 0.4 sn, `TAC_recoil_kickFreq` 22; güç kategoriye göre SMG x0.7, AR x1, AK x1.3, ağır x1.6, aşırı x2); aynı kategori kutularını ve tabanca kuralını kullanır. Silahın kendi recoil'i sıfır / çok düşükse (başka mod kısıyorsa) recoil çarpanı 0 x N = 0 kaldığından sarsıntı yine de recoil hissi verir. Kamera sarsıntısı silahın nişan yönünü kaldırmaz (motorda piyade nişan yönünü doğrudan ayarlayan bir komut yok); yukarı tırmanma için `TAC_recoil_boost` gerekir.
 
+### 0.51.1: duman daha opak
+
+`TAC_smk_opacity` üst sınırı 4 -> 8, varsayılan 1 -> 1.5. Taban alfa 0.7 + 0.5 x yoğunluk -> 0.9 + 0.6 x yoğunluk (en çok 4). Opaklık 1'in üstüne çıkınca atış başına parça sayısı da artıyor (`floor((opaklık - 1) x 1.5)` ek parça, en çok 12): tek parçanın alfası 1'de doyduğu için gerçek yoğunluğu üst üste binen parçalar veriyor. Birinci şahıs azaltmaları (x0.6 alfa, x0.55 boyut, 1.1 m ileride doğma) aynen duruyor.
+
 ### 0.51.0: namlu parlaması geri alındı, yalnızca kıvılcım kaldı
 
 Oyunun parlamasını değiştirme denemeleri (0.48.1 - 0.50.1) geri alındı: `CfgCloudlets >> RifleAssaultCloud2` (gaz bulutu) ve `CfgWeapons >> Default` (namlu ışığı) yamaları, `requiredAddons`'taki `A3_Data_F` / `A3_Weapons_F` eklemeleri, isteğe bağlı `addons/flash` doku PBO'su, `assets/flash`, `tools/gen_flash_tex.py` ve `tools/make_pbo.py` kaldırıldı. Oyunun kendi gaz bulutu / duman / ışık / model parlaması aynen geri geldi (model parlama dokusu zaten betikle değiştirilemiyordu).
