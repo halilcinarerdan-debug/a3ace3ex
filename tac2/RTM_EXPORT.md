@@ -13,12 +13,16 @@
 
 Object Builder, RTM'i **yalnizca bir iskelet tanimi yukluyken** disa aktarir ve RTM'i **aktif armature**'a aktarir. Sirayla:
 
-1. **Iskelet tanimi**: `File > Import > Arma 3 skeleton definition` (model.cfg). Vanilla asker iskeleti `OFP2_ManSkeleton`; hangi model.cfg'de oldugunu bulmak icin PowerShell:
-   `Select-String -Path "P:\a3\*\model.cfg" -Pattern "OFP2_ManSkeleton" -List`
-   (listedeki model.cfg'yi sec; `Force Lowercase` acik kalsin). Iskeletler sahnede listelenir.
-2. **Armature**: Object Builder iki yol sunar: iskeleti **pivotlar modelinden** kurmak (`File > Import > Arma 3 armature`, bir `.p3d` ister; yalnizca pivotu
-   olan kemikler kurulur, eksikleri elle konumlandirmak gerekir) ya da zaten kemikleri olan bir armature kullanmak. Kemik konumlari yalnizca onizleme
-   icindir, RTM donusleri tasir. Tam akis icin Object Builder'in kendi belgelerine bak (bu oturumdan erisilemedi).
+1. **Iskelet tanimi**: model.cfg ARAMAYA GEREK YOK (vanilla asker iskeleti model.cfg dosyasinda durmuyor). Object Builder'da hazir dugme var:
+   3B gorunumde `N` paneli > **Object Builder** sekmesi > **Rigging** paneli > **Skeleton Specials** menusu > **Add OFP2_ManSkeleton**
+   (Object Builder kaynak kodunda `a3ob.rigging_skeletons_ofp2manskeleton`). Listede `OFP2_ManSkeleton` gorunmeli. `Validate For RTM` ile dogrulayabilirsin.
+2. **Armature**: `File > Import > Arma 3 armature` (kaynak kodda `a3ob.import_armature`, etiketi "Import Pivots"), bir **pivot `.p3d`** ister ve iskeletle eslestirir:
+   Memory LOD'daki, kemik adini tasiyan secimlerin ilk noktasini pivot olarak alir. Pivotu olmayan kemikler yer tutucu konuma konur.
+   **Object Builder yalnizca MLOD (acik) P3D okur; oyunun vanilla `.p3d` dosyalari ikilidir (ODOL), onlari OKUYAMAZ.** Elinde kemik adli Memory secimleri olan
+   bir MLOD karakter modeli (ornegin kiyafet projen ya da Arma 3 Samples icindeki bir karakter) gerekir. Klasorde MLOD olanlari bulmak icin (salt okunur):
+
+   `Get-ChildItem "KLASOR" -Recurse -Filter *.p3d | Where-Object { $fs=[IO.File]::OpenRead($_.FullName); $b=New-Object byte[] 4; [void]$fs.Read($b,0,4); $fs.Close(); [Text.Encoding]::ASCII.GetString($b) -eq 'MLOD' } | Select-Object -ExpandProperty FullName`
+
 3. Armature'u **aktif yap** (Pose Mode'a gec), sonra `File > Import > Arma 3 animation (.rtm)`: oyundan aldigin **tufek** dosyasi
    `amovpercmstpsraswrfldnon.rtm` (yol: `a3\anims_f\data\anim\sdr\mov\erc\stp\ras\rfl\`). Ayarlar: **Apply Motion** acik, **Mute Constraints** acik,
    **Make Active** acik, Mapping Method **Direct**.
