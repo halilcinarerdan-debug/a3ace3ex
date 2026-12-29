@@ -22,6 +22,11 @@ Mission dosyasına (`initPlayerLocal.sqf`, `description.ext` vb.) **hiçbir şey
 
 Her özelliğin kendi CBA "aktif" ayarı vardır; parça parça test ederken diğerlerini kapatabilirsin.
 
+## TAC 2 (ayrı mod)
+
+`tac2/` klasörü, bu pakete **ek** ayrı bir animasyon modudur (`@TAC2`, kendi PBO'su): hazır pozisyonlar (low / high ready). Yalnızca CBA gerektirir.
+Ayrıntı: [tac2/README.md](tac2/README.md). Ana paketi (`@TAC`) etkilemez.
+
 ## Depo yapısı
 
 Depo kökü, P: sürücüsünde `P:\z\tac` olacak şekilde konumlandırılır (aşağıya bak).
