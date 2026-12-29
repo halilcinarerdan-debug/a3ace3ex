@@ -723,6 +723,10 @@ CBA "TAC - Gerçekçilik Paketi > Recoil": **Recoil güçlendirme** (`TAC_recoil
 
 Güçlendirme varsayılan kategorileri değişti: **SMG / PDW (kat. 1), AR 5.56 (kat. 2) ve AK 7.62x39 (kat. 3) AÇIK; ağır kalibre 7.62x51 (kat. 4), .338 / .50 (kat. 5) ve tabanca KAPALI.** Üst sınırlar kaldırıldı: güçlendirme 30'a, sert tavan 100'e kadar. **Atış sarsıntısı** (`TAC_recoil_kick`, açık, istemci ayarı): her atışta `addCamShake [güç, süre, sıklık]` (`TAC_recoil_kickPower` 5, `TAC_recoil_kickTime` 0.4 sn, `TAC_recoil_kickFreq` 22; güç kategoriye göre SMG x0.7, AR x1, AK x1.3, ağır x1.6, aşırı x2); aynı kategori kutularını ve tabanca kuralını kullanır. Silahın kendi recoil'i sıfır / çok düşükse (başka mod kısıyorsa) recoil çarpanı 0 x N = 0 kaldığından sarsıntı yine de recoil hissi verir. Kamera sarsıntısı silahın nişan yönünü kaldırmaz (motorda piyade nişan yönünü doğrudan ayarlayan bir komut yok); yukarı tırmanma için `TAC_recoil_boost` gerekir.
 
+### 0.51.3: duman ayarlarının maksimumları 1.5 kat
+
+CBA slider üst sınırları 1.5 kat: genel çarpan `TAC_smk_scale` 3 -> 4.5, seri atış / ısı / kir (`TAC_smk_burst` / `_heat` / `_dirt`) 3 -> 4.5, opaklık 8 -> 12, süre 4 -> 6. Yoğunluğun işlevde kıstığı üst sınırlar da 1.5 kat artırıldı (boyut / ömür 1.6 -> 2.4, parça sayısı 3 -> 4.5 ve en çok 12 -> 18, alfa yoğunluk payı 1.5 -> 2.25 ve en çok 4 -> 6), yoksa slider'ı yükseltmek bir noktadan sonra görüntüyü değiştirmezdi. Varsayılan ayarlarda görünüm aynı.
+
 ### 0.51.2: birinci şahıs duman önlemi kaldırıldı
 
 Duman her kamera açısında aynı: 0.55 m ileride doğar, boyut ve alfa birinci şahısta da üçüncü şahıstaki gibi (önceden 1.1 m ileride, x0.55 boyut, x0.6 alfa). Küçük / şeffaf başlayıp büyüyen doğuş eğrisi (ani perde olmasın) tüm açılarda duruyor.

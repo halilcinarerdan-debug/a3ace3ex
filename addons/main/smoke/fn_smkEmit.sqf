@@ -18,13 +18,14 @@ private _dir = _unit weaponDirection _weapon;
 // Konum, boyut ve saydamlik her kamera acisinda ayni (birinci sahis icin ozel onlem yok)
 private _origin = (_unit modelToWorldVisual (_unit selectionPosition "RightHand")) vectorAdd (_dir vectorMultiply 0.55);
 
-private _i = _intensity min 1.6;
+// Ust sinirlar eski degerlerin 1.5 kati (slider maksimumlari da 1.5 kat): varsayilan gorunum ayni, yuksek ayarda gercekten daha cok duman
+private _i = _intensity min 2.4;
 // Opaklik arttikca parca sayisi da artar (ust uste binen parcalar gercek yogunlugu verir; tek parcanin alfasi 1'de doyar)
-private _count = (2 + (floor (_intensity min 3)) + (floor (((TAC_smk_opacity - 1) max 0) * 1.5))) min 12;
+private _count = (2 + (floor (_intensity min 4.5)) + (floor (((TAC_smk_opacity - 1) max 0) * 1.5))) min 18;
 private _life = (0.9 + (1.0 * _i)) * 1.9 * TAC_smk_life;
 private _size = 0.12 + (0.28 * _i);
 // Alfa 1'in uzerine cikabilir; ust sinir 4
-private _alpha = ((0.9 + (0.6 * (_intensity min 1.5))) * TAC_smk_opacity) min 4;
+private _alpha = ((0.9 + (0.6 * (_intensity min 2.25))) * TAC_smk_opacity) min 6;
 private _grey = 0.82 - (0.45 * _dirt);
 private _color = [_grey, _grey * 0.98, _grey * 0.95];
 private _wind = wind;

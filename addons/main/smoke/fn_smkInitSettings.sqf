@@ -23,16 +23,16 @@ private _category = ["TAC - Gerçekçilik Paketi", "Namlu dumanı"];
     "SLIDER",
     ["Genel duman çarpanı", "Tüm duman şiddetinin genel çarpanı. 1 = varsayılan (temiz soğuk silahta tek atışta neredeyse görünmez, seri atışta belirgin). 0 = duman yok, 2 = iki kat. İstemci ayarı."],
     _category,
-    [0, 3, 1, 2],
+    [0, 4.5, 1, 2],
     false
 ] call CBA_settings_fnc_init;
 
 [
     "TAC_smk_opacity",
     "SLIDER",
-    ["Duman opaklığı", "Duman parçacıklarının koyuluğu / saydamsızlığı. 1 = varsayılan, duman çok saydam görünüyorsa artır (en çok 8; yüksek değerlerde atış başına parça sayısı da artar), çok belirginse azalt. İstemci ayarı."],
+    ["Duman opaklığı", "Duman parçacıklarının koyuluğu / saydamsızlığı. 1 = varsayılan, duman çok saydam görünüyorsa artır (en çok 12; yüksek değerlerde atış başına parça sayısı da artar), çok belirginse azalt. İstemci ayarı."],
     _category,
-    [0.2, 8, 1.5, 2],
+    [0.2, 12, 1.5, 2],
     false
 ] call CBA_settings_fnc_init;
 
@@ -41,7 +41,7 @@ private _category = ["TAC - Gerçekçilik Paketi", "Namlu dumanı"];
     "SLIDER",
     ["Duman süresi çarpanı", "Duman parçacıklarının havada kalma süresinin çarpanı. 1 = varsayılan (yoğunluğa göre yaklaşık 1.7 - 4.9 sn), 2 = iki kat uzun. İstemci ayarı."],
     _category,
-    [0.3, 4, 1, 2],
+    [0.3, 6, 1, 2],
     false
 ] call CBA_settings_fnc_init;
 
@@ -50,7 +50,7 @@ private _category = ["TAC - Gerçekçilik Paketi", "Namlu dumanı"];
     "SLIDER",
     ["Seri atış etkisi", "Birkaç saniye içinde art arda atışta duman katsayısının artma oranı (8 atış ~ tam etki). 0 = seri atış etkisiz. İstemci ayarı."],
     _category,
-    [0, 3, 1, 2],
+    [0, 4.5, 1, 2],
     false
 ] call CBA_settings_fnc_init;
 
@@ -59,7 +59,7 @@ private _category = ["TAC - Gerçekçilik Paketi", "Namlu dumanı"];
     "SLIDER",
     ["Namlu ısısı etkisi", "Isınmış namlu daha çok duman verir. Kendi silahında ACE namlu sıcaklığı kullanılır (ACE aşırı ısınma yoksa seri atış sayacı); diğer birimlerde yavaş birikimli atış sayacı. İstemci ayarı."],
     _category,
-    [0, 3, 1, 2],
+    [0, 4.5, 1, 2],
     false
 ] call CBA_settings_fnc_init;
 
@@ -68,7 +68,7 @@ private _category = ["TAC - Gerçekçilik Paketi", "Namlu dumanı"];
     "SLIDER",
     ["Silah kiri etkisi", "Kirli silah (TAC bakım sistemi) daha koyu ve daha çok duman verir. Yalnızca kendi silahında. İstemci ayarı."],
     _category,
-    [0, 3, 1, 2],
+    [0, 4.5, 1, 2],
     false
 ] call CBA_settings_fnc_init;
 
