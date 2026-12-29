@@ -11,7 +11,7 @@ Dışarıda: roketatar, el bombası, dürbün, boş el, **tüm araç koltukları
 | Karar | Seçim | Gerekçe |
 |---|---|---|
 | Animasyon katmanı | **Jest** (`CfgGesturesMale`, kol maskeli, dongulu) | Duruş / hareket animasyonlarının ÜSTÜNE biner: ayakta, çömelik, yürüyüş, koşu için ayrı hareket üretmek gerekmez. Tam hareket (CfgMovesMaleSdr) onlarca RTM ister |
-| Poz tutma | `looped = 1`, 2 kareli aynı poz | Döngü / zamanlayıcı yok; çıkış başka jestle ya da switchMove ile |
+| Poz tutma | `looped = 1`; RTM **tek karelik statik poz** (Object Builder `static_pose`) | Döngü / zamanlayıcı yok; çıkış başka jestle ya da switchMove ile |
 | Çıkış | CBA ayarı: kısa **çıkış jesti** ya da **switchMove(animationState)** | Tutulan jesti sonlandıran komutu doğrulayamadım; ikisi de ayarla seçilebilir, RTM'siz de çalışabilir |
 | Sol tık | Gizli `addAction` (kısayol `DefaultAction`, öncelik 9999), **yalnızca poz sırasında** eklenir | Ana pakette ACE'nin yaptığı hile ile aynı (ateş tuşunu tüketir); ACE bağımlılığı yok; poz dışında hiçbir eylem yok |
 | Duvar algılama | Göz hizasından silah yönünde **tek** `lineIntersectsSurfaces` (0.12 sn, yalnızca gerektiğinde) | Duvar algılamanın sürekli sorgu olmaktan başka yolu yok; döngü yalnızca özellik açık, oyuncu kullanabilir durumda ve (otomatik açık ya da poz tutuluyorsa) çalışır |

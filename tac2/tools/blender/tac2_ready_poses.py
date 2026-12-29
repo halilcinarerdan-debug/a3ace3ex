@@ -7,9 +7,9 @@ Ne yapar:
   2. Sanatci pozu elle verir; "capture" kemik donusunu temelden FARK (delta) olarak yakalar ve
      tac2_poses.json dosyasina yazar. Eksen yonleri rig'e bagli oldugu icin sayilari tahminle
      yazmak yerine pozu Blender'da gozle verip yakalamak tasarim karari.
-  3. "bake" her poz icin ayri bir Blender action'i uretir (tutma pozu: ayni iki kare, 1 ve 2).
-  4. "export" Arma 3 Object Builder yuklu ise RTM dosyalarini yazmayi dener; operator adi
-     dogrulanamadigi icin otomatik arar, bulamazsa elle dislama adimini yazdirir.
+  3. "bake" her poz icin ayri bir Blender action'i uretir (onizleme / elle disa aktarma icin; export bunu GEREKTIRMEZ).
+  4. "export" pozu uygular ve Object Builder'in a3ob.export_rtm operatoruyle TEK KARELIK STATIK POZ olarak yazar
+     (operator adi ve ozellikleri Object Builder kaynak kodundan dogrulandi; iskelet tanimi sart).
 
 Bes cikti (adlar config ile BIREBIR ayni olmali, tac2/addons/ready/CfgMoves.hpp):
   ready_low_rifle, ready_high_rifle, ready_low_pistol, ready_high_pistol, ready_exit
@@ -247,6 +247,9 @@ def bake(arm, names=None):
 
 def discover_rtm_exporter():
     """Object Builder'in RTM dislama operatorunu (adi dogrulanamadi) bpy.ops icinde arar. Dondurur: [(kategori, ad)]."""
+    # Object Builder kaynak kodundan dogrulandi: bpy.ops.a3ob.export_rtm (filepath, static_pose, skeleton_index, ...)
+    if hasattr(bpy.ops, "a3ob") and "export_rtm" in dir(bpy.ops.a3ob):
+        return [("a3ob", "export_rtm")]
     found = []
     for cat in dir(bpy.ops):
         if cat.startswith("_"):
@@ -260,27 +263,31 @@ def discover_rtm_exporter():
 
 
 def export_rtm(arm, name, out_dir):
-    """name action'ini kare araligiyla secer ve bulunan RTM dislama operatoruyle yazar. Dondurur: (basarili, mesaj)."""
-    action = bpy.data.actions.get(name)
-    if action is None:
-        return False, "action yok: %s (once pisir)" % name
+    """Pozu uygular ve TEK KARELIK STATIK POZ olarak RTM yazar (Object Builder: static_pose). Action pisirmek gerekmez.
+    Object Builder disa aktarmasi icin sahnede bir iskelet tanimi (Import Skeletons) sart. Dondurur: (basarili, mesaj)."""
+    poses = load_poses()
+    if name not in poses:
+        return False, "tanimsiz poz: %s" % name
     found = discover_rtm_exporter()
     path = os.path.join(out_dir, name + ".rtm")
     if len(found) != 1:
         return False, (
-            "RTM dislama operatoru otomatik bulunamadi (%d aday: %s). Elle: action'i armature'a ata, "
-            "kare araligini %d-%d yap, File > Export > Arma 3 animation (.rtm) ile '%s' olarak kaydet."
-            % (len(found), found, HOLD_FRAMES[0], HOLD_FRAMES[1], path)
+            "RTM dislama operatoru otomatik bulunamadi (%d aday: %s). Elle: pozu uygula (Onizle), "
+            "File > Export > Arma 3 animation (.rtm) penceresinde 'Static Pose' isaretli, '%s' olarak kaydet."
+            % (len(found), found, path)
         )
-    arm.animation_data.action = action
-    scene = bpy.context.scene
-    scene.frame_start, scene.frame_end = HOLD_FRAMES
+    apply_pose(arm, poses[name])
     cat, op = found[0]
     os.makedirs(out_dir, exist_ok=True)
+    kwargs = {"filepath": path}
+    if (cat, op) == ("a3ob", "export_rtm"):
+        kwargs.update(static_pose=True, skeleton_index=0)
     try:
-        getattr(getattr(bpy.ops, cat), op)(filepath=path)
-    except Exception as exc:  # operator ozellikleri dogrulanamadi
-        return False, "operator %s.%s hata verdi: %s (ozellik adlari farkli olabilir; elle dislayin)" % (cat, op, exc)
+        getattr(getattr(bpy.ops, cat), op)(**kwargs)
+    except Exception as exc:
+        return False, "operator %s.%s hata verdi: %s (iskelet tanimi yuklu mu, armature aktif mi?)" % (cat, op, exc)
+    finally:
+        reset_to_baseline(arm)
     return os.path.isfile(path), path
 
 

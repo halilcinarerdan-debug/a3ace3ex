@@ -9,16 +9,21 @@
 - **Arma 3 Tools** (Binarize), oyunun çıkarılmış verisi `P:\a3`.
 - Vanilla **tüfek bosta animasyonu** (ve tabanca için bir tabanca bosta animasyonu), temel durus olarak.
 
-## 1. Temel durusu hazirla
+## 1. Temel durusu hazirla (Object Builder kaynak koduyla dogrulandi)
 
-1. Object Builder ile oyun iskeletine uygun bir armature kur ya da vanilla bir RTM'i içe aktar (`File > Import`, RTM seçeneği; **yol doğrulanamadı**).
-2. Tüfek için rifle bosta animasyonunun bir karesine armature'ı getir (standart duruş).
-3. Beklenen kemikler: `Spine..Spine3, Neck, Head, Left/RightShoulder, Left/RightArm, Left/RightForeArm, Left/RightHand` (rolls varsa onlar da).
-   Eksik / farklı ad kontrolü:
+Object Builder, RTM'i **yalnizca bir iskelet tanimi yukluyken** disa aktarir ve RTM'i **aktif armature**'a aktarir. Sirayla:
 
-```bash
-blender dosya.blend -b -P tac2/tools/blender/tac2_ready_poses.py -- --armature ARMATUR_ADI --list-bones
-```
+1. **Iskelet tanimi**: `File > Import > Arma 3 skeleton definition` (model.cfg). Vanilla asker iskeleti `OFP2_ManSkeleton`; hangi model.cfg'de oldugunu bulmak icin PowerShell:
+   `Select-String -Path "P:\a3\*\model.cfg" -Pattern "OFP2_ManSkeleton" -List`
+   (listedeki model.cfg'yi sec; `Force Lowercase` acik kalsin). Iskeletler sahnede listelenir.
+2. **Armature**: Object Builder iki yol sunar: iskeleti **pivotlar modelinden** kurmak (`File > Import > Arma 3 armature`, bir `.p3d` ister; yalnizca pivotu
+   olan kemikler kurulur, eksikleri elle konumlandirmak gerekir) ya da zaten kemikleri olan bir armature kullanmak. Kemik konumlari yalnizca onizleme
+   icindir, RTM donusleri tasir. Tam akis icin Object Builder'in kendi belgelerine bak (bu oturumdan erisilemedi).
+3. Armature'u **aktif yap** (Pose Mode'a gec), sonra `File > Import > Arma 3 animation (.rtm)`: oyundan aldigin **tufek** dosyasi
+   `amovpercmstpsraswrfldnon.rtm` (yol: `a3\anims_f\data\anim\sdr\mov\erc\stp\ras\rfl\`). Ayarlar: **Apply Motion** acik, **Mute Constraints** acik,
+   **Make Active** acik, Mapping Method **Direct**.
+4. Zaman cizelgesinde ilk kareye gel; bu tufekli duran temel durustur. Betikte `Temel kaydet`.
+5. Tabanca pozlari icin ayni islemi `amovpercmstpsraswpstdnon.rtm` ile tekrarla ve temeli yeniden kaydet.
 
 ## 2. Poz ver ve yakala
 
@@ -32,18 +37,19 @@ Blender'da `Scripting` sekmesinde betiği çalıştır (`Run Script`), sonra 3B 
 
 Betikteki varsayılan sayılar **yer tutucudur**: eksen yönleri rig'e bağlı, tahminle yazmak yerine pozu gözle verip yakalama kararı bu yüzden.
 
-## 3. Pişir (action üret)
+## 3. (Istege bagli) Pisir
 
-`Hepsini pişir`: her poz için `1` ve `2`. karelerde aynı pozu içeren bir action üretir (tutma pozu, config'te `looped = 1`).
+`Hepsini pisir` her poz icin bir Blender action'i uretir (onizleme icin). RTM disa aktarma bunu **gerektirmez**: betik pozu dogrudan uygular.
 
-## 4. RTM olarak dışa aktar
+## 4. RTM olarak disa aktar
 
-- Betik: `RTM yaz` (ya da `--export KLASOR`). Object Builder'ın dışa aktarma operatörünü **adında "rtm" ve "export" geçen** operatörler arasından
-  kendisi arar; tek aday bulursa `filepath=` ile çağırır. Bulamazsa ya da operatör farklı özellik bekliyorsa nedenini yazdırır.
-- **Elle (her zaman çalışmalı)**: action'ı armature'a ata, sahne kare aralığını `1 - 2` yap, `File > Export > Arma 3 animation (.rtm)`
-  menüsünden (**menü adı doğrulanamadı**) aşağıdaki adla kaydet.
-- Dosya adları config ile **birebir**: `ready_low_rifle.rtm`, `ready_high_rifle.rtm`, `ready_low_pistol.rtm`, `ready_high_pistol.rtm`, `ready_exit.rtm`.
+- Betik: `RTM yaz` (ya da `--export KLASOR`): her poz icin pozu uygular ve **`a3ob.export_rtm`** operatorunu `static_pose=True, skeleton_index=0` ile cagirir
+  (Object Builder kaynak kodundan dogrulandi). Sonuc **tek karelik statik poz**tur: tutma pozu icin ayni iki kare gerekmez.
+- **Elle**: pozu uygula (`Onizle`), `File > Export > Arma 3 animation (.rtm)` penceresinde **Static Pose** isaretle, `Force Lowercase` acik, iskeleti sec, kaydet.
+- Dosya adlari config ile **birebir**: `ready_low_rifle.rtm`, `ready_high_rifle.rtm`, `ready_low_pistol.rtm`, `ready_high_pistol.rtm`, `ready_exit.rtm`.
 - Hedef: `tac2/addons/ready/anim/`.
+- Tek karelik RTM'in `looped = 1` jest olarak oyunda tutunup tutunmadigi dogrulanmadi (TASARIM.md liste madde 3). Tutunmazsa betikte
+  `HOLD_FRAMES` ile iki kare ve action tabanli disa aktarmaya donulur.
 
 ## 5. PBO
 
