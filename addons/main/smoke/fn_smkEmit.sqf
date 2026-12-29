@@ -15,17 +15,16 @@
 params ["_unit", "_weapon", "_intensity", "_dirt"];
 
 private _dir = _unit weaponDirection _weapon;
-// Birinci sahis: duman kameranin onunde gorusu kapatmasin (daha ileride dogar, daha kucuk ve saydam)
-private _fp = (_unit isEqualTo ACE_player) && {cameraView isEqualTo "INTERNAL"};
-private _origin = (_unit modelToWorldVisual (_unit selectionPosition "RightHand")) vectorAdd (_dir vectorMultiply (if (_fp) then {1.1} else {0.55}));
+// Konum, boyut ve saydamlik her kamera acisinda ayni (birinci sahis icin ozel onlem yok)
+private _origin = (_unit modelToWorldVisual (_unit selectionPosition "RightHand")) vectorAdd (_dir vectorMultiply 0.55);
 
 private _i = _intensity min 1.6;
 // Opaklik arttikca parca sayisi da artar (ust uste binen parcalar gercek yogunlugu verir; tek parcanin alfasi 1'de doyar)
 private _count = (2 + (floor (_intensity min 3)) + (floor (((TAC_smk_opacity - 1) max 0) * 1.5))) min 12;
 private _life = (0.9 + (1.0 * _i)) * 1.9 * TAC_smk_life;
-private _size = (0.12 + (0.28 * _i)) * (if (_fp) then {0.55} else {1});
+private _size = 0.12 + (0.28 * _i);
 // Alfa 1'in uzerine cikabilir; ust sinir 4
-private _alpha = (((0.9 + (0.6 * (_intensity min 1.5))) * TAC_smk_opacity) min 4) * (if (_fp) then {0.6} else {1});
+private _alpha = ((0.9 + (0.6 * (_intensity min 1.5))) * TAC_smk_opacity) min 4;
 private _grey = 0.82 - (0.45 * _dirt);
 private _color = [_grey, _grey * 0.98, _grey * 0.95];
 private _wind = wind;
