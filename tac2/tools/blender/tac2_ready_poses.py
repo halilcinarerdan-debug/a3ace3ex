@@ -140,6 +140,182 @@ def pick_armature(name=None):
 
 
 # --------------------------------------------------------------------------------------
+# Tam armature (eksik pivotlari tahmin ederek)
+# --------------------------------------------------------------------------------------
+# Neden: Object Builder "Import Armature" yalnizca modelin Memory LOD'unda pivotu olan kemikleri kurar ve pivotu
+# olmayan bir kemigin tum alt zincirini atlar. Arma 3 Samples karakter modelinde iskeletin (OFP2_ManSkeleton, 103 kemik)
+# yalnizca 23'unun pivotu var (Spine, Spine1, Spine2, LeftArm, RightArm, roller, parmaklar, yuz yok). Ustelik ikili (BMTR)
+# animasyonu duz RTM'e cevirirken Object Builder armature'un TAM hiyerarsisini kullanir. Bu bolum eksik pivotlari tahmin eder.
+#
+# Tahmin kurali (A): eksik kemik, iki bilinen kemik arasindaki zincirdeyse dogrusal ara deger
+#   (Spine/Spine1/Spine2: Pelvis -> Spine3; LeftArm / LeftArmRoll: LeftShoulder -> LeftForeArm; bacak rolleri, neck1 ...).
+# Kural (B): altinda bilinen kemik olmayanlar (parmak, yuz, ayak ucu) ebeveyn pivotunun biraz ilerisine (varsayilan 3 cm).
+# Sonuc TAHMINdir (birkac santim sapabilir); poz onizleme icin yeterli, nihai dogrulama oyunda.
+
+MISSING_STEP = 0.03  # metre, kural (B)
+# Kontrol / proxy kemikleri (silah, roketatar, kamera): konumlari bilinen ama anatomik zincirin parcasi degil; ara deger icin BAGLAYICI sayilmazlar
+NOT_ANCHORS = {"weapon", "launcher", "camera"}
+
+
+def _lc(s):
+    return s.lower() if s else ""
+
+
+def _sub(a, b):
+    return (a[0] - b[0], a[1] - b[1], a[2] - b[2])
+
+
+def _add(a, b):
+    return (a[0] + b[0], a[1] + b[1], a[2] + b[2])
+
+
+def _mul(a, k):
+    return (a[0] * k, a[1] * k, a[2] * k)
+
+
+def _len(a):
+    return (a[0] ** 2 + a[1] ** 2 + a[2] ** 2) ** 0.5
+
+
+def estimate_pivots(bones, known):
+    """bones: [(ad, ebeveyn_ad)] HIYERARSIK sirada; known: {kucuk_harf_ad: (x, y, z)}.
+    Dondurur: ({kucuk_harf_ad: (x, y, z)} tum kemikler icin, {kucuk_harf_ad: "bilinen" | "ara_deger" | "ileri"})."""
+    parent, children, order = {}, {}, []
+    for name, par in bones:
+        n, p = _lc(name), _lc(par)
+        parent[n] = p
+        children.setdefault(p, []).append(n)
+        order.append(n)
+
+    pos = {n: tuple(known[n]) for n in order if n in known}
+    how = {n: "bilinen" for n in pos}
+
+    def nearest_known_descendant(n):
+        frontier, depth = list(children.get(n, [])), 1
+        while frontier:
+            hit = [c for c in frontier if c in known and c not in NOT_ANCHORS]
+            if hit:
+                return hit[0], depth
+            frontier = [g for c in frontier for g in children.get(c, [])]
+            depth += 1
+        return None, 0
+
+    # Kural A
+    for n in order:
+        if n in pos:
+            continue
+        up, k = parent.get(n, ""), 1
+        while up and up not in known:
+            up, k = parent.get(up, ""), k + 1
+        down, m = nearest_known_descendant(n)
+        if up and down:
+            t = k / float(k + m)
+            pos[n] = _add(known[up], _mul(_sub(known[down], known[up]), t))
+            how[n] = "ara_deger"
+
+    # Kural B (hiyerarsik sirada: ebeveyn konumu once hazir)
+    for n in order:
+        if n in pos:
+            continue
+        par = parent.get(n, "")
+        base = pos.get(par, (0.0, 0.0, 0.0))
+        gp = parent.get(par, "")
+        d = _sub(base, pos[gp]) if gp in pos else (0.0, 0.0, 1.0)
+        if _len(d) < 1e-4:
+            d = (0.0, 0.0, 1.0)
+        pos[n] = _add(base, _mul(d, MISSING_STEP / _len(d)))
+        how[n] = "ileri"
+
+    return pos, how
+
+
+def memory_pivots(obj):
+    """Memory LOD nesnesinin kemik adli vertex gruplarindan pivot noktalari: grubun ILK kosesi (en dusuk indeks), dunya uzayi.
+    Object Builder'in kendi armature ice aktarmasi da seciminin ilk kosesini kullanir (bazi gruplar eksen cifti gibi birden cok kose icerir)."""
+    names = {vg.index: vg.name.lower() for vg in obj.vertex_groups}
+    pivots = {}
+    for v in obj.data.vertices:
+        for g in v.groups:
+            nm = names.get(g.group)
+            if nm is not None and nm not in pivots:
+                w = obj.matrix_world @ v.co
+                pivots[nm] = (w.x, w.y, w.z)
+    return pivots
+
+
+def find_memory_object():
+    cands = [o for o in bpy.data.objects if o.type == "MESH" and o.name.lower().startswith("memory") and len(o.vertex_groups) > 0]
+    if not cands:
+        raise RuntimeError("Memory LOD nesnesi bulunamadi: once karakter modelini (.p3d) ice aktar.")
+    return cands[0]
+
+
+def skeleton_from_scene(index=0):
+    """Object Builder'in sahnedeki iskelet tanimi: [(kemik, ebeveyn)] (Rigging paneli > Add OFP2_ManSkeleton)."""
+    props = getattr(bpy.context.scene, "a3ob_rigging", None)
+    if props is None or len(props.skeletons) == 0:
+        raise RuntimeError("Iskelet tanimi yok: Rigging paneli > Skeleton Specials > Add OFP2_ManSkeleton.")
+    sk = props.skeletons[index]
+    return sk.name, [(b.name, b.parent) for b in sk.bones]
+
+
+def build_full_armature(name, bones, pivots):
+    """Tum kemikleri pivotlariyla kurar (Object Builder'in armature insasiyla ayni mantik: kuyruk = cocuklarin ortalamasi,
+    yaprak kemik = +Z, tek cocuk ebeveyne bagli). Dondurur: armature nesnesi."""
+    from mathutils import Vector
+
+    lc_pos = {n: Vector(p) for n, p in pivots.items()}
+    kids = {}
+    for b, p in bones:
+        kids.setdefault(_lc(p), []).append(b)
+
+    arm_data = bpy.data.armatures.new(name)
+    obj = bpy.data.objects.new(name, arm_data)
+    bpy.context.view_layer.active_layer_collection.collection.objects.link(obj)
+    bpy.context.view_layer.objects.active = obj
+    obj.select_set(True)
+    bpy.ops.object.mode_set(mode="EDIT")
+
+    for b, p in bones:
+        eb = arm_data.edit_bones.new(b)
+        eb.head = lc_pos[_lc(b)]
+        ch = kids.get(_lc(b), [])
+        if ch:
+            tail = sum((lc_pos[_lc(c)] for c in ch), Vector()) / len(ch)
+        else:
+            sib = kids.get(_lc(p), [])
+            if len(sib) == 1 and _lc(p) in lc_pos:
+                tail = eb.head + Vector((0, 0, 1)) * (lc_pos[_lc(b)] - lc_pos[_lc(p)]).length
+            else:
+                tail = eb.head + Vector((0, 0, 0.2))
+        if (tail - eb.head).length < 0.005:
+            tail = eb.head + Vector((0, 0, 0.05))
+        eb.tail = tail
+
+    for b, p in bones:
+        if p:
+            eb = arm_data.edit_bones[b]
+            eb.parent = arm_data.edit_bones[p]
+            if len(kids.get(_lc(p), [])) == 1:
+                eb.use_connect = True
+
+    bpy.ops.object.mode_set(mode="OBJECT")
+    return obj
+
+
+def rebuild_armature_from_scene(skeleton_index=0):
+    """Sahnedeki iskelet tanimi + Memory LOD pivotlari + tahmin -> tam armature. Dondurur: (obj, rapor_metni)."""
+    name, bones = skeleton_from_scene(skeleton_index)
+    known = memory_pivots(find_memory_object())
+    pivots, how = estimate_pivots(bones, known)
+    obj = build_full_armature(name, bones, pivots)
+    sayac = {}
+    for v in how.values():
+        sayac[v] = sayac.get(v, 0) + 1
+    return obj, "%d kemik: %s" % (len(bones), ", ".join("%s %d" % (k, v) for k, v in sorted(sayac.items())))
+
+
+# --------------------------------------------------------------------------------------
 # Temel (baseline), poz uygulama, yakalama
 # --------------------------------------------------------------------------------------
 
@@ -296,6 +472,19 @@ def export_rtm(arm, name, out_dir):
 # --------------------------------------------------------------------------------------
 
 def _make_ui():
+    class TAC2_OT_armature(bpy.types.Operator):
+        bl_idname = "tac2.build_armature"
+        bl_label = "Tam armature kur (eksik pivotlari tahminle)"
+
+        def execute(self, context):
+            try:
+                obj, rapor = rebuild_armature_from_scene()
+            except RuntimeError as exc:
+                self.report({"ERROR"}, str(exc))
+                return {"CANCELLED"}
+            self.report({"INFO"}, "%s: %s" % (obj.name, rapor))
+            return {"FINISHED"}
+
     class TAC2_OT_baseline(bpy.types.Operator):
         bl_idname = "tac2.baseline"
         bl_label = "Temel kaydet"
@@ -358,6 +547,7 @@ def _make_ui():
 
         def draw(self, context):
             col = self.layout.column(align=True)
+            col.operator("tac2.build_armature")
             col.operator("tac2.baseline")
             for n in POSE_NAMES:
                 row = col.row(align=True)
@@ -367,7 +557,7 @@ def _make_ui():
             col.operator("tac2.bake")
             col.operator("tac2.export")
 
-    return [TAC2_OT_baseline, TAC2_OT_preview, TAC2_OT_capture, TAC2_OT_bake, TAC2_OT_export, TAC2_PT_panel]
+    return [TAC2_OT_armature, TAC2_OT_baseline, TAC2_OT_preview, TAC2_OT_capture, TAC2_OT_bake, TAC2_OT_export, TAC2_PT_panel]
 
 
 _UI_CLASSES = []

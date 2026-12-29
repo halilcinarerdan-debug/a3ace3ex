@@ -16,13 +16,17 @@ Object Builder, RTM'i **yalnizca bir iskelet tanimi yukluyken** disa aktarir ve 
 1. **Iskelet tanimi**: model.cfg ARAMAYA GEREK YOK (vanilla asker iskeleti model.cfg dosyasinda durmuyor). Object Builder'da hazir dugme var:
    3B gorunumde `N` paneli > **Object Builder** sekmesi > **Rigging** paneli > **Skeleton Specials** menusu > **Add OFP2_ManSkeleton**
    (Object Builder kaynak kodunda `a3ob.rigging_skeletons_ofp2manskeleton`). Listede `OFP2_ManSkeleton` gorunmeli. `Validate For RTM` ile dogrulayabilirsin.
-2. **Armature**: `File > Import > Arma 3 armature` (kaynak kodda `a3ob.import_armature`, etiketi "Import Pivots"), bir **pivot `.p3d`** ister ve iskeletle eslestirir:
-   Memory LOD'daki, kemik adini tasiyan secimlerin ilk noktasini pivot olarak alir. Pivotu olmayan kemikler yer tutucu konuma konur.
-   **Object Builder yalnizca MLOD (acik) P3D okur; oyunun vanilla `.p3d` dosyalari ikilidir (ODOL), onlari OKUYAMAZ.** Elinde kemik adli Memory secimleri olan
-   bir MLOD karakter modeli (ornegin kiyafet projen ya da Arma 3 Samples icindeki bir karakter) gerekir. Klasorde MLOD olanlari bulmak icin (salt okunur):
-
-   `Get-ChildItem "KLASOR" -Recurse -Filter *.p3d | Where-Object { $fs=[IO.File]::OpenRead($_.FullName); $b=New-Object byte[] 4; [void]$fs.Read($b,0,4); $fs.Close(); [Text.Encoding]::ASCII.GetString($b) -eq 'MLOD' } | Select-Object -ExpandProperty FullName`
-
+2. **Armature**: Object Builder'in `Import Armature` ozelligi BU MODELDE ISE YARAMAZ (Arma 3 Samples `A3_character_example.p3d` icin denendi): modelin Memory LOD'unda
+   iskeletin 103 kemiginden yalniz 23'unun pivotu var (Spine, Spine1, Spine2, LeftArm, RightArm, roller, parmaklar yok), bir pivotu olmayan kemigin tum alt zinciri atlanir,
+   sonuc armature'da tek kemik kalir. Ustelik ikili (BMTR) animasyon duz RTM'e cevrilirken Object Builder armature'un TAM hiyerarsisini kullanir.
+   Bu yuzden betik kendi armature'unu kurar: **N paneli > TAC2 sekmesi > "Tam armature kur"**. Adimlar:
+   - Karakter modelini (`.p3d`) ice aktar (outliner'da `Memory` nesnesi gorunur) ve iskelet tanimini ekle (yukaridaki 1. adim).
+   - Daha once `Import Armature` ile kurulan bozuk armature varsa sil.
+   - Scripting sekmesinde `tac2_ready_poses.py` dosyasini ac, `Run Script`. N panelinde **TAC2** sekmesi cikar.
+   - **Tam armature kur**: iskelet tanimindaki 103 kemigin hepsi kurulur. Pivotu Memory LOD'da olanlar (23) oldugu gibi kullanilir; eksikler TAHMIN edilir:
+     iki bilinen kemik arasindaki zincirde dogrusal ara deger (Spine, Spine1, Spine2: Pelvis -> Spine3; LeftArm, LeftArmRoll: LeftShoulder -> LeftForeArm; bacak rolleri; neck1),
+     zincirin ucundaki parmak / yuz / ayak ucu kemikleri ebeveynin 3 cm ilerisine. Gercek verilerle denendi: hiyerarsi 103 / 103 dogru, ara degerler agirlik merkezlerine ~2 cm yakin.
+   - **Bu bir tahmindir**: eklem konumlari birkac santim sapabilir. Poz onizlemesi ve RTM icin yeterli, ama nihai dogrulama oyunda yapilmali.
 3. Armature'u **aktif yap** (Pose Mode'a gec), sonra `File > Import > Arma 3 animation (.rtm)`: oyundan aldigin **tufek** dosyasi
    `amovpercmstpsraswrfldnon.rtm` (yol: `a3\anims_f\data\anim\sdr\mov\erc\stp\ras\rfl\`). Ayarlar: **Apply Motion** acik, **Mute Constraints** acik,
    **Make Active** acik, Mapping Method **Direct**.
