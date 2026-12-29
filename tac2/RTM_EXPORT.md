@@ -25,7 +25,8 @@ Object Builder, RTM'i **yalnizca bir iskelet tanimi yukluyken** disa aktarir ve 
    - Scripting sekmesinde `tac2_ready_poses.py` dosyasini ac, `Run Script`. N panelinde **TAC2** sekmesi cikar.
    - **Tam armature kur**: iskelet tanimindaki 103 kemigin hepsi kurulur. Pivotu Memory LOD'da olanlar (23) oldugu gibi kullanilir; eksikler TAHMIN edilir:
      iki bilinen kemik arasindaki zincirde dogrusal ara deger (Spine, Spine1, Spine2: Pelvis -> Spine3; LeftArm, LeftArmRoll: LeftShoulder -> LeftForeArm; bacak rolleri; neck1),
-     zincirin ucundaki parmak / yuz / ayak ucu kemikleri ebeveynin 3 cm ilerisine. Gercek verilerle denendi: hiyerarsi 103 / 103 dogru, ara degerler agirlik merkezlerine ~2 cm yakin.
+     zincirin ucundaki parmak / yuz / ayak ucu kemikleri ebeveynin 3 cm ilerisine.
+     Kafa pivotu da hesaplanir (boyun ile goz noktasi arasinin yarisi): modeldeki `Head` secimi yuzun onundeki bir efekt noktasini da icerdigi icin dogrudan kullanilmaz. Gercek verilerle denendi: hiyerarsi 103 / 103 dogru, ara degerler agirlik merkezlerine ~2 cm yakin.
    - **Bu bir tahmindir**: eklem konumlari birkac santim sapabilir. Poz onizlemesi ve RTM icin yeterli, ama nihai dogrulama oyunda yapilmali.
 3. Armature'u **aktif yap** (Pose Mode'a gec), sonra `File > Import > Arma 3 animation (.rtm)`: oyundan aldigin **tufek** dosyasi
    `amovpercmstpsraswrfldnon.rtm` (yol: `a3\anims_f\data\anim\sdr\mov\erc\stp\ras\rfl\`). Ayarlar: **Apply Motion** acik, **Mute Constraints** acik,

@@ -155,6 +155,13 @@ def pick_armature(name=None):
 MISSING_STEP = 0.03  # metre, kural (B)
 # Kontrol / proxy kemikleri (silah, roketatar, kamera): konumlari bilinen ama anatomik zincirin parcasi degil; ara deger icin BAGLAYICI sayilmazlar
 NOT_ANCHORS = {"weapon", "launcher", "camera"}
+# Bu modelin Memory LOD'unda bazi kemik adli secimler BIRDEN COK nokta icerir ve ilk nokta kemik pivotu degildir
+# (Samples A3_character_example.p3d, dosyadan okundu):
+#   Head      -> [BubblesEffect, BubblesDir, pilot] (ilk nokta yuzun onundeki baloncuk efekti noktasi: kafa kemigi one kayardi;
+#                head_axis ise boyunla ayni yerde. Kafa pivotu boyun ile goz noktasi (pilot) arasindan hesaplanir, bkz. memory_pivots)
+#   LeftFoot  -> [footstepL (zemin izi, z=-1.01), lankle (bilek, z=-0.90)] ve ayni sekilde RightFoot
+# Bu yuzden pivot, kemigin KENDI ADLI noktasindan (varsa) alinir: {kemik: nokta}
+POINT_ALIASES = {"leftfoot": "lankle", "rightfoot": "rankle"}
 
 
 def _lc(s):
@@ -240,6 +247,13 @@ def memory_pivots(obj):
             if nm is not None and nm not in pivots:
                 w = obj.matrix_world @ v.co
                 pivots[nm] = (w.x, w.y, w.z)
+    for bone, point in POINT_ALIASES.items():
+        if point in pivots:
+            pivots[bone] = pivots[point]
+    # Kafa: boynun tepesi ile goz noktasi arasinin yarisi yukarida; ileri-geri (y) boyunla ayni, yani kafa one kaymaz
+    if "neck" in pivots and "pilot" in pivots:
+        n, e = pivots["neck"], pivots["pilot"]
+        pivots["head"] = (n[0], n[1], n[2] + 0.5 * (e[2] - n[2]))
     return pivots
 
 
